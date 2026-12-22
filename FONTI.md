@@ -13,6 +13,8 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 - Piazza del Brandale: torre su sei archi acuti con stalla, anelli e scala; palazzo degli Anziani con loggia e storie dei Romani dipinte; San Pietro sul lato destro; loggetta del 1484; Madonna affrescata nel 1513; grande olmo. Torre, palazzo e torri Corsi e Riario esistono ancora: archi, muratura e proporzioni sono confrontati con le foto di oggi.
 - Porta Bellaria: ponte levatoio sul fosso e saracinesca; le fondamenta sono state ritrovate sotto corso Italia.
 - Arsenale: capace di 25-30 galee, a più archi, cinto di mura, con porta sotto San Giorgio e cisterna; in gran parte diroccato nel 1516-1518.
+- San Giacomo in Valloria: esiste ancora; posizione dall'edificio attuale, misure e volumi dallo studio di Venturino.
+- Un organo nella cattedrale: il Comune ne pagò riparazioni e accordature nel 1521 e nel 1527, e Giuliano Della Rovere vi aveva speso una grossa somma.
 
 ## Pezzi autentici, posizione documentata
 
@@ -25,6 +27,8 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 ## Ipotesi
 
 - Volte, sedili, scale e terrazza della loggia absidale; muri esterni del chiostro; altezze, porta e corte del castello dello Sperone.
+- Organo: posto, cassa, canne, cantoria, scala e mantici. San Giacomo: finiture, convento e chiostro. San Domenico: altezze, finestre, campanile e chiostro in alzato.
+- Paesi lontani (Albissola Marina, Albisola Superiore, Celle, Lavagnola, Legino, Zinola, Valleggia, Quiliano, Vado): esistevano, ma forma e numero delle case sono supposti, perché non abbiamo trovato piante così antiche. Per Legino Giustiniani contava 275 famiglie; qui ne è mostrata una parte.
 - Cattedrale: altezze, rosone e vetrate, portali strombati, lunette, tarsie e archetti della facciata, colonnine dei chiostri, campanile, battistero, soffitto dipinto, affreschi, altari laterali, lampade. Anche conci, archetti laterali, doccioni, capochiavi, lastre smosse e segni di usura sono ipotesi.
 - Alzati dei castelli, delle porte, di San Domenico e degli altri edifici religiosi.
 - Tutte le circa 1.280 case e i lotti; 15 delle 27 torri; l'altezza delle torri. Le stanze dietro le finestre sono inventate; i vetri a tondi e a losanghe, allora costosi, sono messi solo nelle case agiate.
@@ -53,6 +57,9 @@ Le piante storiche, sovrapposte tra loro, non coincidono: gli scarti misurati va
 
 ## Fonti storiche
 
+- G.B.M. Venturino, [Una chiesa dimenticata: San Domenico il Vecchio](https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-la-chiesa-di-S.-Domenico-il-vecchio.pdf), 2015.
+- G.B.M. Venturino, [Savona, S. Giacomo: la chiesa fantasma](https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-S.-Giacomo-la-chiesa-fantasma.pdf); Amici del San Giacomo, [la ricostruzione](https://amicidelsangiacomo.org/ricostruzionesangiacomo/)
+- Paesi vicini: voci di Wikipedia su [Albissola Marina](https://it.wikipedia.org/wiki/Albissola_Marina), [Albisola Superiore](https://it.wikipedia.org/wiki/Albisola_Superiore), [Celle Ligure](https://it.wikipedia.org/wiki/Celle_Ligure), [Vado Ligure](https://it.wikipedia.org/wiki/Vado_Ligure), [Quiliano](https://it.wikipedia.org/wiki/Quiliano) e [Legino](https://it.wikipedia.org/wiki/Legino) (che cita gli Annali di Agostino Giustiniani, 1537)
 - [Storia di Savona](https://it.wikipedia.org/wiki/Storia_di_Savona) (Wikipedia), per lo scoppio del 1648
 - Il Letimbro: la foce una ventina di metri più a levante di oggi, gli stagni, il ponte delle Pile, gli orti e i borghi fuori porta Bellaria vengono dagli Atti della Società Savonese di Storia Patria e dalla descrizione di Ottobono Giordano; il corso segue la mappa attuale di OpenStreetMap
 - C. Varaldo, [Lo scavo della cattedrale medievale di Savona](https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Lo-scavo-della-cattedrale-medievale-di-Savona.pdf)
