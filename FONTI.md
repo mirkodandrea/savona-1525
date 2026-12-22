@@ -24,6 +24,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Ipotesi
 
+- Volte, sedili, scale e terrazza della loggia absidale; muri esterni del chiostro; altezze, porta e corte del castello dello Sperone.
 - Cattedrale: altezze, rosone e vetrate, portali strombati, lunette, tarsie e archetti della facciata, colonnine dei chiostri, campanile, battistero, soffitto dipinto, affreschi, altari laterali, lampade. Anche conci, archetti laterali, doccioni, capochiavi, lastre smosse e segni di usura sono ipotesi.
 - Alzati dei castelli, delle porte, di San Domenico e degli altri edifici religiosi.
 - Tutte le circa 1.280 case e i lotti; 15 delle 27 torri; l'altezza delle torri. Le stanze dietro le finestre sono inventate; i vetri a tondi e a losanghe, allora costosi, sono messi solo nelle case agiate.
