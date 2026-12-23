@@ -8,4 +8,4 @@ Il filmato di sfondo si rigira da solo con `strumenti/gira.mjs` (Chrome, `npm i 
 
 ## Modalità gioco
 
-Il pulsante "Gioca" fa entrare in una città abitata: gente con mestieri, case e orari, e un personaggio da guidare con tastiera, gamepad o tocco. Si corre, si salta da un tetto all'altro, ci si arrampica sugli appigli dei muri e si fanno consegne per le botteghe. Dove girano gli uccelli c'è una torre: dalla cima si disegna quella parte della mappa. Il sole intanto fa il suo giro.
+Il gioco ha una pagina sua, https://mirkodandrea.github.io/savona-1525/gioco.html: si entra in una città abitata, gente con mestieri, case e orari, e un personaggio da guidare con tastiera, gamepad o tocco. Si corre, si salta da un tetto all'altro, ci si arrampica sugli appigli dei muri e si fanno consegne per le botteghe. Dove girano gli uccelli c'è una torre: dalla cima si disegna quella parte della mappa. Le partite, tre, si salvano da sole nel browser. Il sole intanto fa il suo giro.

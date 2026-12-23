@@ -27,7 +27,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Ipotesi
 
-- Le persone, che compaiono solo giocando: volti, abiti, mestieri, orari e percorsi sono inventati in modo verosimile, e nessuna figura ritrae qualcuno vissuto davvero. Il personaggio che si guida, i pagliai ai piedi delle torri, le arrampicate e gli appigli nei muri (conci sporgenti e buche da ponteggio) servono solo al gioco. Anche le consegne, con clienti, merci e tempi, sono inventate; i fatti raccontati all’arrivo no. La mappa è un disegno ricavato da questa ricostruzione, non una veduta antica.
+- Le persone, che compaiono solo giocando: volti, abiti, mestieri, orari e percorsi sono inventati in modo verosimile, e nessuna figura ritrae qualcuno vissuto davvero. Il personaggio che si guida, i pagliai ai piedi delle torri, le arrampicate e gli appigli nei muri (conci sporgenti e buche da ponteggio) servono solo al gioco. Anche le consegne, con le persone, le loro battute, le merci e i tempi, sono inventate; quello che raccontano del loro mestiere no. La mappa è un disegno ricavato da questa ricostruzione, non una veduta antica.
 - Volte, sedili, scale e terrazza della loggia absidale; muri esterni del chiostro; altezze, porta e corte del castello dello Sperone.
 - Organo: posto, cassa, canne, cantoria, scala e mantici. San Giacomo: finiture, convento e chiostro. San Domenico: altezze, finestre, campanile e chiostro in alzato.
 - Paesi lontani (Albissola Marina, Albisola Superiore, Celle, Lavagnola, Legino, Zinola, Valleggia, Quiliano, Vado): esistevano, ma forma e numero delle case sono supposti, perché non abbiamo trovato piante così antiche. Per Legino Giustiniani contava 275 famiglie; qui ne è mostrata una parte.
@@ -90,6 +90,10 @@ Da Wikimedia Commons, tutte modificate: ritaglio, raddrizzamento, correzione del
 - [Polittico di Vincenzo Foppa e Ludovico Brea](https://commons.wikimedia.org/wiki/File:Savona-oratorio_di_Nostra_Signora_di_Castello-polittico.jpg), pubblico dominio, modificata
 
 Le versioni modificate delle foto CC BY-SA restano sotto la stessa licenza.
+
+## Musica del gioco
+
+Composizione originale, scritta per questo gioco. Strumenti registrati dal vero: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) e [Versilian Community Sample Library](https://github.com/sgossner/VCSL) di Versilian Studios (CC0).
 
 ## Suoni del gioco
 
