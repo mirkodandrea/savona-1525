@@ -31,7 +31,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 - Paesi lontani (Albissola Marina, Albisola Superiore, Celle, Lavagnola, Legino, Zinola, Valleggia, Quiliano, Vado): esistevano, ma forma e numero delle case sono supposti, perché non abbiamo trovato piante così antiche. Per Legino Giustiniani contava 275 famiglie; qui ne è mostrata una parte.
 - Cattedrale: altezze, rosone e vetrate, portali strombati, lunette, tarsie e archetti della facciata, colonnine dei chiostri, campanile, battistero, soffitto dipinto, affreschi, altari laterali, lampade. Anche conci, archetti laterali, doccioni, capochiavi, lastre smosse e segni di usura sono ipotesi.
 - Alzati dei castelli, delle porte, di San Domenico e degli altri edifici religiosi.
-- Tutte le circa 1.280 case e i lotti; 15 delle 27 torri; l'altezza delle torri. Le stanze dietro le finestre sono inventate; i vetri a tondi e a losanghe, allora costosi, sono messi solo nelle case agiate.
+- Tutte le circa 1.280 case e i lotti; 15 delle 27 torri; l'altezza delle torri. Le stanze dietro le finestre sono inventate; i vetri a tondi e a losanghe, allora costosi, sono messi solo nelle case agiate. Telai, impannate e scuri a doghe sono supposti; le persiane a stecche non ci sono perché arrivarono più tardi.
 - Strade: botteghe, insegne, tende, panni stesi, edicole, pozzi, archi fra le case, comignoli, canalette, sporco. Sono pensati per analogia con altri borghi liguri.
 - Mura e porte: merli, feritoie, piombatoi, stemmi, battenti, rappezzi, edera e segni di usura; larghezza e profondità del fosso di Bellaria.
 - Campagna: ondulazioni, scarpate, fasce, muretti a secco, confini dei campi e posizione degli alberi. Il rilievo generale segue la quota attuale del terreno.
@@ -45,7 +45,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Immagini generate
 
-Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre e le texture delle spiagge, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
+Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, i capi stesi ad asciugare e le texture delle spiagge, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
 
 ## Tour narrato
 
