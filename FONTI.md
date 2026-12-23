@@ -15,6 +15,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 - Arsenale: capace di 25-30 galee, a più archi, cinto di mura, con porta sotto San Giorgio e cisterna; in gran parte diroccato nel 1516-1518.
 - San Giacomo in Valloria: esiste ancora; posizione dall'edificio attuale, misure e volumi dallo studio di Venturino.
 - Un organo nella cattedrale: il Comune ne pagò riparazioni e accordature nel 1521 e nel 1527, e Giuliano Della Rovere vi aveva speso una grossa somma.
+- I mestieri delle botteghe: berrettai, lanaioli, calzolai, bottai, speziali, barbieri-cerusici, ferrari, fornai, osti e venditori di stoviglie sono attestati dagli statuti delle arti e dagli atti dei notai. Le berrette di lana, spesso rosse, si vendevano in tutto il Mediterraneo. Le fornaci da ceramica erano vietate dentro le mura: qui il pignattaro vende soltanto.
 
 ## Pezzi autentici, posizione documentata
 
@@ -26,13 +27,16 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Ipotesi
 
+- Le persone, che compaiono solo giocando: volti, abiti, mestieri, orari e percorsi sono inventati in modo verosimile, e nessuna figura ritrae qualcuno vissuto davvero. Il personaggio che si guida, i pagliai ai piedi delle torri, le arrampicate e gli appigli nei muri (conci sporgenti e buche da ponteggio) servono solo al gioco. Anche le consegne, con clienti, merci e tempi, sono inventate; i fatti raccontati all’arrivo no. La mappa è un disegno ricavato da questa ricostruzione, non una veduta antica.
 - Volte, sedili, scale e terrazza della loggia absidale; muri esterni del chiostro; altezze, porta e corte del castello dello Sperone.
 - Organo: posto, cassa, canne, cantoria, scala e mantici. San Giacomo: finiture, convento e chiostro. San Domenico: altezze, finestre, campanile e chiostro in alzato.
 - Paesi lontani (Albissola Marina, Albisola Superiore, Celle, Lavagnola, Legino, Zinola, Valleggia, Quiliano, Vado): esistevano, ma forma e numero delle case sono supposti, perché non abbiamo trovato piante così antiche. Per Legino Giustiniani contava 275 famiglie; qui ne è mostrata una parte.
 - Cattedrale: altezze, rosone e vetrate, portali strombati, lunette, tarsie e archetti della facciata, colonnine dei chiostri, campanile, battistero, soffitto dipinto, affreschi, altari laterali, lampade. Anche conci, archetti laterali, doccioni, capochiavi, lastre smosse e segni di usura sono ipotesi.
 - Alzati dei castelli, delle porte, di San Domenico e degli altri edifici religiosi.
 - Tutte le circa 1.280 case e i lotti; 15 delle 27 torri; l'altezza delle torri. Le stanze dietro le finestre sono inventate; i vetri a tondi e a losanghe, allora costosi, sono messi solo nelle case agiate. Telai, impannate e scuri a doghe sono supposti; le persiane a stecche non ci sono perché arrivarono più tardi.
-- Strade: botteghe, insegne, tende, panni stesi, edicole, pozzi, archi fra le case, comignoli, canalette, sporco. Sono pensati per analogia con altri borghi liguri.
+- Interni a piano terra: quale mestiere stava in quale casa, la forma delle stanze e tutti gli arredi sono supposti. Seguono pitture e raccolte italiane fra il 1480 e il 1530 (in particolare le lunette del castello di Issogne), non un inventario savonese. Le stanze modellate sono dodici e si ripetono con misure diverse.
+- Insegne: per Savona non ne abbiamo trovata nessuna documentata. Sono figure senza scritte, secondo l'uso di altre città italiane. Anche i bandi affissi sono supposti.
+- Strade: botteghe, tende, panni stesi, edicole, pozzi, archi fra le case, comignoli, canalette, sporco. Sono pensati per analogia con altri borghi liguri.
 - Mura e porte: merli, feritoie, piombatoi, stemmi, battenti, rappezzi, edera e segni di usura; larghezza e profondità del fosso di Bellaria.
 - Campagna: ondulazioni, scarpate, fasce, muretti a secco, confini dei campi e posizione degli alberi. Il rilievo generale segue la quota attuale del terreno.
 - Fonte battesimale: la fronte è scolpita ricalcando la fotografia; gli altri tre lati ripetono lo stesso disegno, i gradini sono ipotetici.
@@ -45,7 +49,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Immagini generate
 
-Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, i capi stesi ad asciugare e le texture delle spiagge, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
+Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, le superfici di stoffe, ceramiche e pavimenti nelle botteghe, i capi stesi ad asciugare e le texture delle spiagge, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
 
 ## Tour narrato
 
@@ -57,6 +61,8 @@ Le piante storiche, sovrapposte tra loro, non coincidono: gli scarti misurati va
 
 ## Fonti storiche
 
+- Botteghe e mestieri: [Statuti corporativi savonesi](https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-13-1931.pdf), Società Savonese di Storia Patria, 1931; A. Nicolini, [I Savonesi e l'ascesa della Spagna](https://storiapatriagenova.eu/Docs/Biblioteca_Digitale/SB/396b22c37e8bbc6c44c30828fc127900/Estratti/8f3ee9c312e87963456b876aead50f9b.pdf), 2015, e Quattrocento savonese, 2009; A. Cameirana, Contributo per una topografia delle antiche fornaci ceramiche savonesi; G. Pesce, I vasi da farmacia del secolo XVI; E. Poleggi, Casa-bottega e città portuale di antico regime, 2001 (tutti in Società Ligure di Storia Patria)
+- Aspetto delle botteghe: [le lunette del castello di Issogne](https://valledaostaheritage.com/en/focus-en/the-lunettes/), circa 1500
 - G.B.M. Venturino, [Una chiesa dimenticata: San Domenico il Vecchio](https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-la-chiesa-di-S.-Domenico-il-vecchio.pdf), 2015.
 - G.B.M. Venturino, [Savona, S. Giacomo: la chiesa fantasma](https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-S.-Giacomo-la-chiesa-fantasma.pdf); Amici del San Giacomo, [la ricostruzione](https://amicidelsangiacomo.org/ricostruzionesangiacomo/)
 - Paesi vicini: voci di Wikipedia su [Albissola Marina](https://it.wikipedia.org/wiki/Albissola_Marina), [Albisola Superiore](https://it.wikipedia.org/wiki/Albisola_Superiore), [Celle Ligure](https://it.wikipedia.org/wiki/Celle_Ligure), [Vado Ligure](https://it.wikipedia.org/wiki/Vado_Ligure), [Quiliano](https://it.wikipedia.org/wiki/Quiliano) e [Legino](https://it.wikipedia.org/wiki/Legino) (che cita gli Annali di Agostino Giustiniani, 1537)
@@ -85,6 +91,10 @@ Da Wikimedia Commons, tutte modificate: ritaglio, raddrizzamento, correzione del
 
 Le versioni modificate delle foto CC BY-SA restano sotto la stessa licenza.
 
+## Suoni del gioco
+
+Registrazioni vere, tutte CC0. Passi: [Fantozzi](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), [Different steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud), [Kenney](https://opengameart.org/content/50-rpg-sound-effects). Atterraggi: [Jump landing](https://opengameart.org/content/jump-landing-sound). Lastre dei tetti: [Vrymaa](https://freesound.org/s/734610/). Vento: [IgnasD](https://opengameart.org/content/wind). Taccole: [northern87](https://freesound.org/s/736975/). Brusio della gente, da piazze e mercati italiani di oggi col traffico filtrato via: [nicotep, Trieste](https://freesound.org/s/843240/), [bassimat, Padova](https://freesound.org/s/832691/), [bassimat, Scorrano](https://freesound.org/s/861594/), [emanuele.caro, Pinerolo](https://freesound.org/s/384052/), [matthiasmorgenroth, Cagliari](https://freesound.org/s/786665/).
+
 ## Materiali
 
-Texture e cieli [Poly Haven](https://polyhaven.com) (CC0). Rilievo: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Terrarium). Coordinate di riferimento, corso del Letimbro e contorno dell'isola di Bergeggi © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Visualizzatore: three.js.
+Texture e cieli [Poly Haven](https://polyhaven.com) (CC0). Rilievo: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Terrarium). Coordinate di riferimento, corso del Letimbro e contorno dell'isola di Bergeggi © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Corpi, capelli, cappuccio, saio e stivali: [MakeHuman](https://static.makehumancommunity.org) (CC0); movimenti: [Quaternius](https://quaternius.com) (CC0) e catture dal vero della [Carnegie Mellon University](https://mocap.cs.cmu.edu) (dati ottenuti da mocap.cs.cmu.edu; archivio creato con fondi NSF EIA-0196217; versione BVH di Bruce Hahne), adattati; gli altri abiti sono modellati per questa scena. Visualizzatore: three.js.
