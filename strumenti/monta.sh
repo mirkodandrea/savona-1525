@@ -14,4 +14,4 @@ ffmpeg -hide_banner -loglevel warning -y "${ing[@]}" -filter_complex "$filtro" -
 q(){ ffmpeg -hide_banner -loglevel warning -y -i "$1" -vf "scale=$2:flags=lanczos${4:-}" -q:v 3 "$3"; }
 [ -f "$F/foto_copertina.jpg" ] && { q "$F/foto_copertina.jpg" 1920:-2 "$O/copertina.jpg"; q "$F/foto_copertina.jpg" 1200:-2 "$O/anteprima.jpg" ",crop=1200:630"; }
 [ -f "$F/foto_cammina.jpg" ] && q "$F/foto_cammina.jpg" 1280:-2 "$O/cammina.jpg"
-q "$F/f01_0100.jpg" 1280:-2 "$O/tour.jpg"; q "$F/f03_0105.jpg" 1280:-2 "$O/volo.jpg"
+q "$F/f01_0100.jpg" 1280:-2 "$O/tour.jpg"; q "$F/f02_0060.jpg" 1280:-2 "$O/volo.jpg"

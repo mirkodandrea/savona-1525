@@ -20,6 +20,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 - Un organo nella cattedrale: il Comune ne pagò riparazioni e accordature nel 1521 e nel 1527, e Giuliano Della Rovere vi aveva speso una grossa somma.
 - I mestieri delle botteghe: berrettai, lanaioli, calzolai, bottai, speziali, barbieri-cerusici, ferrari, fornai, osti e venditori di stoviglie sono attestati dagli statuti delle arti e dagli atti dei notai. Le berrette di lana, spesso rosse, si vendevano in tutto il Mediterraneo. Le fornaci da ceramica erano vietate dentro le mura: qui il pignattaro vende soltanto.
 - Il verde stava dietro i muri, non nelle vie. Gli orti presso le mura erano cintati: nel settembre 1528 si abbatterono «le caze e muragie de li orti». Il vescovo aveva sul Priamàr un giardino da frutto; i dieci oratori avevano ciascuno un giardinetto con cisterna; in mezzo a piazza del Duomo c'era «un altissimo e grosso albero»; olmi stavano al Brandale, alla Maddalena e alla Madonna dell'Olmo; conventi e ospedale avevano orti. Gli agrumi in città sono attestati dal 1372. Da Abate, Giordano, Verzellino e dai regesti dell'Archivio di Stato.
+- Il convento di S. Agostino alla Quarda, la parrocchia di S. Andrea, le chiese di S. Erasmo, S. Nicolò e il borgo di case al Molo: esistenza e, in modo approssimato, posto. Il piede della Torretta in mare, la spiaggia della Quarda e il gioco di carte e dadi al Brandale e alla Maddalena.
 
 ## Pezzi autentici, posizione documentata
 
@@ -50,18 +51,23 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 - Brandale: parte alta della torre, facciata del palazzo, forma di San Pietro e della loggetta, vessillo di rame, posizione di olmo e pozzo. I dipinti originali sono perduti: quelli che si vedono sono immagini generate. Il palazzo di Giustizia non è ricostruito, perché manca una posizione sicura.
 - Arsenale: campate rimaste in piedi, scafo in costruzione, corderia, magazzini, attrezzi.
 - Porto: navi, gru a ruota, botti, balle, reti e altre merci.
-- Paesaggio: boschi, orti, campi, erba, forma minuta della rocca e massi al suo piede, dune e ciottoli delle spiagge. Larghezza e anse del Letimbro, stagni, forma del ponte, colture della piana, S. Agostino e il borgo.
+- Paesaggio: boschi, orti, campi, erba, forma minuta della rocca e massi al suo piede, dune e ciottoli delle spiagge. Larghezza e anse del Letimbro, stagni, forma del ponte, colture della piana.
+- Alzati di S. Agostino, S. Andrea, S. Erasmo e S. Nicolò, case del borgo del Molo, cuspidi dei campanili.
+- La parete del Priamàr, la scogliera a levante della Torretta, strade, fasce di Valloria, pontili, pavimentazione della calata e cappella di S. Lucia.
+- Tavoli, sedie e carte da gioco; numero, misure e posto delle scale a pioli. La caracca del tour è un tipo di nave del tempo, non una nave precisa.
 - Le tre torri sul ciglio verso il mare: le fonti parlano di mura e torri, ma numero e posto sono supposti.
 -  Le colline lontane usano il rilievo di oggi. La scena è senza abitanti.
 - Il disegno di ogni orto, quanti erano, le singole colture, pergole, cortili, vasi, edera ed erbe tra le pietre; la specie dell'albero del Duomo (qui un olmo) e il punto esatto degli olmi. Mancano di proposito le piante arrivate dopo, come fico d'India, agave e pomodoro.
 
 ## Immagini generate
 
-Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, le superfici di stoffe, ceramiche e pavimenti nelle botteghe, i capi stesi ad asciugare e le texture delle spiagge, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
+Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, le superfici di stoffe, ceramiche e pavimenti nelle botteghe, i capi stesi ad asciugare le texture delle spiagge, le carte da gioco e le superfici della caracca, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
 
 ## Tour narrato
 
-La voce è sintetica (Google Gemini). La musica è un brano originale generato dal programma, non un pezzo d'epoca. I testi seguono le fonti elencate qui sotto; una nota in alto elenca le ipotesi di ogni capitolo e un'etichetta distingue ciò che è documentato, ciò che sostengono gli studiosi e ciò che è ipotesi nostra. Nei capitoli dopo il 1528 la città resta quella del 1525: demolizioni, fortezza e scoppio della polveriera sono raccontati, non ricostruiti. «Una nave su tre» si riferisce alle navi di grosso tonnellaggio citate negli atti notarili savonesi fra il 1500 e il 1528. Il palazzo di Giulio II non è ricostruito come edificio a sé: quando viene nominato si vede il quartiere. La descrizione di Giordano è citata in italiano moderno ed è datata intorno al 1525. Le fondazioni mostrate quando si parla degli scavi sono quelle del modello, non il rilievo archeologico.
+La voce è sintetica (Google Gemini). La musica è un brano originale generato dal programma, non un pezzo d'epoca. I testi seguono le fonti elencate qui sotto; una nota in alto elenca le ipotesi dei capitoli e un'etichetta distingue ciò che è documentato, ciò che sostengono gli studiosi e ciò che è ipotesi nostra. La città resta quella del 1525: l'affondamento delle navi e le demolizioni sono raccontati, non ricostruiti. La descrizione di Giordano è citata in italiano moderno ed è datata intorno al 1525.
+
+Acqua e legno: registrazioni di oggi da Freesound, tutte CC0: [Pfannkuchn](https://freesound.org/people/Pfannkuchn/sounds/360631/), [richardemoore](https://freesound.org/people/richardemoore/sounds/260263/), [craigsmith](https://freesound.org/people/craigsmith/sounds/480838/), [PimFeijen](https://freesound.org/people/PimFeijen/sounds/195193/), [Walter_Odington](https://freesound.org/people/Walter_Odington/sounds/31574/).
 
 ## Margine d'errore
 
@@ -111,4 +117,4 @@ Registrazioni vere, tutte CC0. Passi: [Fantozzi](https://opengameart.org/content
 
 ## Materiali
 
-Texture, cieli e modelli degli alberi [Poly Haven](https://polyhaven.com) (CC0). Foglie ed erbe: [ambientCG](https://ambientcg.com) (CC0). Rilievo: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Terrarium). Coordinate di riferimento, corso del Letimbro e contorno dell'isola di Bergeggi © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Corpi, capelli, cappuccio, saio e stivali: [MakeHuman](https://static.makehumancommunity.org) (CC0); movimenti: [Quaternius](https://quaternius.com) (CC0) e catture dal vero della [Carnegie Mellon University](https://mocap.cs.cmu.edu) (dati ottenuti da mocap.cs.cmu.edu; archivio creato con fondi NSF EIA-0196217; versione BVH di Bruce Hahne), adattati; gli altri abiti sono modellati per questa scena. Visualizzatore: three.js.
+Texture, cieli e modelli degli alberi [Poly Haven](https://polyhaven.com) (CC0). Roccia del Priamàr e della scogliera: [Mountainside](https://polyhaven.com/a/mountainside) (Dario Barresi, fotografia; Rico Cilliers, elaborazione), [Rock Face 02](https://polyhaven.com/a/rock_face_02) (Dario Barresi e Rico Cilliers) e [Boulder 01](https://polyhaven.com/a/boulder_01) (Rico Cilliers), Poly Haven (CC0). Foglie ed erbe: [ambientCG](https://ambientcg.com) (CC0). Rilievo: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Terrarium). Coordinate di riferimento, corso del Letimbro e contorno dell'isola di Bergeggi © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Corpi, capelli, cappuccio, saio e stivali: [MakeHuman](https://static.makehumancommunity.org) (CC0); movimenti: [Quaternius](https://quaternius.com) (CC0) e catture dal vero della [Carnegie Mellon University](https://mocap.cs.cmu.edu) (dati ottenuti da mocap.cs.cmu.edu; archivio creato con fondi NSF EIA-0196217; versione BVH di Bruce Hahne), adattati; gli altri abiti sono modellati per questa scena. Visualizzatore: three.js.

@@ -1,0 +1,51 @@
+{
+  "prua": {
+    "file": "prua.flac",
+    "durata": 25,
+    "loop": true,
+    "fonte": 360631,
+    "inizio": 1
+  },
+  "darsena": {
+    "file": "darsena.flac",
+    "durata": 25,
+    "loop": true,
+    "fonte": 260263,
+    "inizio": 1
+  },
+  "sciabordio": {
+    "file": "sciabordio.flac",
+    "durata": 2.4,
+    "loop": false,
+    "fonte": 480838,
+    "inizio": 0
+  },
+  "legno1": {
+    "file": "legno1.flac",
+    "durata": 1.34,
+    "loop": false,
+    "fonte": 195193,
+    "inizio": 0
+  },
+  "legno2": {
+    "file": "legno2.flac",
+    "durata": 1.78,
+    "loop": false,
+    "fonte": 195193,
+    "inizio": 3.38
+  },
+  "legno3": {
+    "file": "legno3.flac",
+    "durata": 2.48,
+    "loop": false,
+    "fonte": 195193,
+    "inizio": 7.17
+  },
+  "legno4": {
+    "file": "legno4.flac",
+    "durata": 2.18,
+    "loop": false,
+    "fonte": 31574,
+    "inizio": 0.02
+  }
+}

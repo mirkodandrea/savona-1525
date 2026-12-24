@@ -3,7 +3,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const A=Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map(s=>{ const [k,...v]=s.trim().split(' '); return [k,v.join(' ')||true]; }));
 const sito=path.resolve(A.sito||'.'), esce=path.resolve(A.esce||'fotogrammi'), q=A.q||'piena', [parte,parti]=(A.parte||'0/1').split('/').map(Number), prova=+A.prova||0, scalda=+A.scalda||50, blocco=+A.blocco||10; fs.mkdirSync(esce,{recursive:true});
 // [capitolo, dal secondo, al secondo]
-const RIPRESE=[[0,.3,7],[1,1,6],[1,18.5,22],[2,1.5,6.5],[2,56.5,60.5],[3,6,11],[4,2,7.5],[5,14,19],[6,1,5.2],[7,8,16.5]];
+const RIPRESE=[[0,.5,7.5],[0,42,47],[1,2,7],[2,30,35],[2,45,49.5],[3,12.5,18],[3,28,33.5],[4,24,29],[5,18,23],[6,10,15],[7,19,27]];
 const TIPI={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',png:'image/png',jpg:'image/jpeg',mp3:'audio/mpeg',mp4:'video/mp4',vtt:'text/vtt',svg:'image/svg+xml',webp:'image/webp',wasm:'application/wasm'};
 const srv=http.createServer((r,o)=>{ const u=new URL(r.url,'http://x'); if(r.method==='POST'){ const n=path.basename(u.pathname), f=fs.createWriteStream(path.join(esce,n)); r.pipe(f); f.on('finish',()=>o.end('ok')); return; }
   const p=path.join(sito,decodeURIComponent(u.pathname)); if(!p.startsWith(sito)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){ o.statusCode=404; return o.end(); } o.setHeader('content-type',TIPI[p.split('.').pop()]||'application/octet-stream'); o.setHeader('content-length',fs.statSync(p).size); fs.createReadStream(p).pipe(o); }).listen(0,'127.0.0.1');
