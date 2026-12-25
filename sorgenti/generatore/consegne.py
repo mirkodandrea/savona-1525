@@ -29,8 +29,13 @@ def banco(t, x, z):
 def fuori(nome, x, z, dx, dz, largo=13):      # il punto libero piu' vicino, con un po' di spazio attorno
     q = np.hypot(X0+(P[:, 1]+.5)*.5-x, Z0+(P[:, 0]+.5)*.5-z)+(C[P[:, 0], P[:, 1]] < largo)*50; k = int(q.argmin()); assert q[k] < 6, (nome, q[k]); return [nome, round(X0+(P[k, 1]+.5)*.5, 2), round(Z0+(P[k, 0]+.5)*.5, 2), dx, dz]
 def bottega(m, x, z): p = min(posti[m], key=lambda p: np.hypot(p[0]-x, p[1]-z)); return [m, round(p[0], 1), round(p[1], 1)]
+# [x, z, verso]: Castello Nuovo, S. Giorgio, darsena, Sperone, porta della Foce, Quarda, piede del Brandale, Torretta
+CN = 20, -116, 0, -1; SG = 172, -192, 0, 1; DA = 188, -497, -.6, .8; SP = 62, -712, 0, 1; FO = -178, -66, 1, 0; QU = 205, -600, -.7, .7; BR = 88, -327, 1, 0; TO = 214, -552, -.5, .85
 rete = min(reti, key=lambda a: np.hypot(a[1]-160, a[3]+420))
 for id, a, b in (('ceri', banco('candele', -23, -44), fuori('convento', -38.2, -156.6, -.714, -.70)), ('laggioni', bottega('pignattaro', 13, -302), fuori('palazzo', 62, -449, 0, -1)),
-                 ('pesce', fuori('banchina', rete[1], rete[3], 0, 1, 11), banco('pesci', 172, -296)), ('semplici', fuori('convento', -11.5, -410, 1, 0), bottega('speziale', 25, -229))):
+                 ('pesce', fuori('banchina', rete[1], rete[3], 0, 1, 11), banco('pesci', 172, -296)), ('semplici', fuori('convento', -11.5, -410, 1, 0), bottega('speziale', 25, -229)),
+                 # una almeno per ogni torre che si scala: prima qui sotto non c'era nessuno
+                 ('stivali', fuori('convento', *CN), bottega('calzolaio', -15, -301)), ('chiodi', fuori('banchina', *SG), fuori('banchina', *DA)), ('avviso', fuori('convento', *SP), bottega('fondaco', 97, -445)),
+                 ('verdura', fuori('banchina', *FO), banco('ortaggi', 122, -342)), ('libro', fuori('convento', *QU), fuori('palazzo', *BR)), ('pepe', fuori('banchina', *TO), bottega('speziale', 35, -498))):
     out[id] = dict(da=a, a=b, strada=round(float(dijkstra(G, directed=False, indices=k_(a[1], a[2]))[k_(b[1], b[2])]))); print(id, out[id])
 json.dump(out, open(R+'consegne.json', 'w'))

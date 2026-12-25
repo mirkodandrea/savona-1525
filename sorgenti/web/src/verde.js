@@ -23,7 +23,7 @@ function vertici(ombra,tinta){ return s=>{ if(tinta) s.uniforms.uTinta={value:ti
    if(!ombra) s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;')
    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
     #if NUM_DIR_LIGHTS>0
-     { vec3 L=directionalLights[NUM_DIR_LIGHTS-1].direction; float nl=dot(normal,L), die=pow(max(0.,dot(-normalize(vViewPosition),L)),3.); vec3 tr=diffuseColor.rgb*vec3(1.15,1.18,.62)*RECIPROCAL_PI*vP.w*(.30*clamp(.55-nl*.55,0.,1.)+.55*die)*vP.x; reflectedLight.directDiffuse=reflectedLight.directDiffuse*mix(.55,1.,vP.x)+directLight.color*tr; reflectedLight.directSpecular*=.45*vP.x; }
+     { vec3 L=directionalLights[NUM_DIR_LIGHTS-1].direction; float nl=dot(normal,L), die=pow(max(0.,dot(-normalize(vViewPosition),L)),3.); vec3 tr=diffuseColor.rgb*vec3(1.15,1.18,.62)*RECIPROCAL_PI*vP.w*(.30*clamp(.55-nl*.55,0.,1.)+.55*die+.23*die*(1.-smoothstep(8.,30.,length(vViewPosition))))*vP.x; reflectedLight.directDiffuse=reflectedLight.directDiffuse*mix(.55,1.,vP.x)+directLight.color*tr; reflectedLight.directSpecular*=.45*vP.x; }
     #endif`)
    .replace('#include <aomap_fragment>','{ float ao=vP.x*mix(.34,1.45,vI.y); reflectedLight.indirectDiffuse*=ao; reflectedLight.indirectSpecular*=ao*.4; }'); }; }
 vertici.c={value:null};

@@ -10,7 +10,7 @@ export async function pista({r,mondo,camera,figura,F}){
     <a href="animazioni.html">Libreria</a>
     <select aria-label="Partenza"><option>1 · Rettilineo</option><option>2 · Ostacoli</option>
     <option>3 · Gradini</option><option>4 · Vasca</option><option>5 · Parete</option><option>6 · Pioli</option>
-    <option>7 · Fune tesa</option><option>8 · Canapo</option><option>9 · Stanga</option><option>0 · Muro (dimostrazione)</option></select><button>Riparti · R</button><button id="vettori" aria-pressed="false">Vettori · F</button>`;
+    <option>7 · Fune tesa</option><option>8 · Canapo</option><option>9 · Stanga</option><option>0 · Muro (dimostrazione)</option><option>Scale ripide · 35° (T)</option><option>Scale ripide · 45° (T)</option><option>Scale ripide · 52° (T)</option></select><button>Riparti · R</button><button id="vettori" aria-pressed="false">Vettori · F</button>`;
   $('footer').innerHTML=`<output></output><button id="lato">Vista laterale · V</button><button id="lento">Rallenta · L</button><span id="pad"></span><p>WASD per muoverti · Maiusc per correre · Spazio per saltare · C per abbassarti · Trascina per guardarti attorno · 1–9 per cambiare prova</p>`;
   const solidi=[],tasti=new Set(),sguardo={yaw:0,pit:0};
   mondo.children.find(o=>o.isGridHelper||o.type==='GridHelper')?.removeFromParent();
@@ -42,6 +42,9 @@ export async function pista({r,mondo,camera,figura,F}){
   }
   blocco(6,1.2,9,3,1.2,3.75,0x619c99);
   blocco(0,-3,33,22,.5,14,fondo);
+  // tre scalette corte e ripide, alzata .20: ?scaletta=0|1|2 (35, 45 e 52 gradi). In cima un pianerottolo, poi si riscende
+  blocco(-20,0,6,14,.55,30,fondo);
+  [.285,.20,.155].forEach((d,k)=>{ const x=-16-k*4,z1=5+9*d; for(let i=0;i<9;i++){ const h=(i+1)*.20; blocco(x,h,5+(i+.5)*d,2,h,d,i%2?0x619c99:0x78b6ac); blocco(x,h,z1+3+(9-i-.5)*d,2,h,d,i%2?0x619c99:0x78b6ac); } blocco(x,1.8,z1+1.5,2,1.8,3,0x619c99); });
   const acqua=blocco(0,-.08,33,22,.04,14,0x259eb1,false);
   Object.assign(acqua.material,{transparent:true,opacity:.48,depthWrite:false,side:T.DoubleSide});
   for(const z of [1,6,11,16,21,25])blocco(-6,.006,z,5.8,.01,.09,z===1?ocra:gesso,false);
@@ -80,6 +83,7 @@ export async function pista({r,mondo,camera,figura,F}){
     ingresso:{tasti,joy,trascina:()=>drag||pad.guarda},
     P:{j:{fieno:[]},quota:()=>0,largo:()=>10},
     gente:{G:[],ostacoli:[],chiesa:()=>false}});
+  window.pista_=e;
   const debug=creaVettori(mondo,e);
   $('#vettori').onclick=()=>debug.tasto('KeyF');
   const profilo=new T.PerspectiveCamera(42,1,.05,60);
@@ -92,14 +96,14 @@ export async function pista({r,mondo,camera,figura,F}){
     lento=!lento;
     $('#lento').textContent=lento?'Velocità 1× · L':'Rallenta · L';
   };
-  const partenze=[[-6,0],[0,0],[6,0],[-6,22],[14,2],[20,2],[26,1,1.5],[32,2.3],[38,2],[-9.29,1.3]], menu=$('select');
-  const consigli=['Rettilineo di 25 m','Tieni W + Maiusc per scavalcare','Avanza sui gradini','Entra in acqua','W + Maiusc per aggrapparti, poi W','Sali con W, scendi con S','Avanza con W e bilanciati con A/D','W e Spazio per afferrare, poi W','Salta verso la stanga, poi W per oscillare','Avanza con W e fermati vicino al muro'];
+  const partenze=[[-6,0],[0,0],[6,0],[-6,22],[14,2],[20,2],[26,1,1.5],[32,2.3],[38,2],[-9.29,1.3],[-16,1.5],[-20,1.5],[-24,1.5]], menu=$('select');
+  const consigli=['Rettilineo di 25 m','Tieni W + Maiusc per scavalcare','Avanza sui gradini','Entra in acqua','W + Maiusc per aggrapparti, poi W','Sali con W, scendi con S','Avanza con W e bilanciati con A/D','W e Spazio per afferrare, poi W','Salta verso la stanga, poi W per oscillare','Avanza con W e fermati vicino al muro',...Array(3).fill('Sali e scendi con W, prova anche di corsa e di traverso')];
   function riparti(){
     debug.azzera();
     tasti.clear();
     const [x,z,y=0]=partenze[menu.selectedIndex];
     e.entra(new V(x,y+.05,z),0);
-    $('p').textContent=consigli[menu.selectedIndex]+' · WASD · Maiusc corsa · Spazio salto · C giù · R riparti · 0–9 prova';
+    $('p').textContent=consigli[menu.selectedIndex]+' · WASD · Maiusc corsa · Spazio salto · C giù · R riparti · 0–9 prova · T scale ripide';
   }
   const pad=creaGamepad({
     tasti,joy,gioco:()=>true,eroe:()=>e,esci:riparti,zoom:d=>e.zoom(d),
@@ -125,6 +129,7 @@ export async function pista({r,mondo,camera,figura,F}){
   menu.onchange=riparti;$('button').onclick=riparti;
   window.addEventListener('keydown',ev=>{
     if(ev.target===menu&&ev.code!=='Escape'&&!ev.code.startsWith('Digit'))return;
+    if(ev.code==='KeyT'&&!ev.repeat){ const m=menu.selectedIndex; menu.selectedIndex=m>=10&&m<12?m+1:10; riparti(); return; }
     if(/^Digit[0-9]$/.test(ev.code)){menu.selectedIndex=(+ev.code.at(-1)+9)%10;riparti();return;}
     if(!ev.repeat)debug.tasto(ev.code);
     if(!ev.repeat&&ev.code==='KeyV')$('#lato').click();
@@ -146,6 +151,7 @@ export async function pista({r,mondo,camera,figura,F}){
   };
   const query=new URLSearchParams(location.search);
   if(/^[0-9]$/.test(query.get('partenza')))menu.selectedIndex=(+query.get('partenza')+9)%10;
+  if(query.has('scaletta')){ menu.selectedIndex=10+Math.min(2,Math.max(0,+query.get('scaletta')||0)); }
   if(query.has('vettori'))debug.attiva(true);
   if(query.has('lato'))$('#lato').click();
   if(query.has('lento'))$('#lento').click();
@@ -218,14 +224,14 @@ export async function pista({r,mondo,camera,figura,F}){
     aiutoPad.textContent=attivo?'Leva '+Math.round(Math.hypot(joy.x,joy.y)*100)+'% · '+pad.nome(7)+' '+Math.round(joy.spinta*100)+'%':'Premi un tasto del gamepad per attivarlo';
     const guida=attivo?
       [pad.nome(0)+' salto',pad.nome(1)+' giù',pad.nome(4)+' / '+pad.nome(5)+' prova',pad.nome(9)+' riparti',pad.nome(2)+' rallenta',pad.nome(8)+' profilo',pad.nome(3)+' centra',pad.nome(6)+' vettori'].join(' · '):
-      consigli[menu.selectedIndex]+' · WASD · Maiusc corsa · Spazio salto · C giù · R riparti · 0–9 prova';
+      consigli[menu.selectedIndex]+' · WASD · Maiusc corsa · Spazio salto · C giù · R riparti · 0–9 prova · T scale ripide';
     if($('p').textContent!==guida)$('p').textContent=guida;
     tempo+=dt;ultimo=now;
     for(let i=0;i<n;i++){
       e.passo(dt/n);
       debug.misura(dt/n);
     }
-    if(e.pos.x< -11||e.pos.x>41||e.pos.z< -7||e.pos.z>40||e.pos.y< -4)riparti();
+    if(e.pos.x< -28||e.pos.x>41||e.pos.z< -7||e.pos.z>40||e.pos.y< -4)riparti();
     a.applica(e.U);a.corpo.position.copy(e.pos);a.corpo.rotation.y=e.yaw;
     for(const nome of ['mercante','popolana']){
       const npc=figura(nome);npc.campiona(npc.clip,tempo);

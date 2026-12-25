@@ -2,99 +2,188 @@
 
 consegna pane
 cosa Pane per la taverna | Bread for the tavern
+sporta 80%
 bottega Fornaio | Baker
 da popolana: Bianchina, fornaia | Bianchina, baker
-  «Giusto te: hai l’aria di chi sa correre.» | “Just the one I need: you look like a runner.”
-  «Queste pagnotte vanno alla taverna, e devono arrivarci calde. Me le porti?» | “These loaves are for the tavern, and they must get there warm. Will you take them?”
+  «Sei di strada per la taverna? Dimmi di sì, che ho il forno pieno e mio figlio è sparito un’altra volta.» | “Are you headed past the tavern? Say yes. The oven’s full and my boy has vanished again.”
+  «Questo è di Oberto. Lui lo vuole caldo, e se non è caldo poi viene qui a dirmelo.» | “This is Oberto’s. He wants it hot, and when it isn’t he comes round to tell me so.”
 a popolano: Oberto, oste | Oberto, innkeeper
-  in tempo «Ancora calde! Di’ a Bianchina che domani ne voglio il doppio.» | “Still warm! Tell Bianchina I want twice as many tomorrow.”
-  tardi «Si sono freddate per strada. Ma il pane è pane: grazie.» | “They went cold on the way. But bread is bread: thank you.”
-  «Un forno qui da me? Mangia legna e può dar fuoco alle case vicine. Meglio pochi e sorvegliati: molti ci portano a cuocere il pane impastato in casa.» | “An oven of my own? It eats wood and can set the neighbours’ houses on fire. Better to have few, and watched: many people take their home-made dough there to be baked.”
+  in tempo «Ah, senti che caldo. Mettilo lì, lontano da quelli, se no non arriva a cena.» | “Ah, feel that, still hot. Put it there, away from that lot, or it won’t last till supper.”
+  tardi «È freddo. No, non è colpa tua, lo so com’è Bianchina quando attacca a parlare.» | “It’s cold. No, not your fault, I know what Bianchina’s like once she starts talking.”
+  «Il ragazzo, piuttosto, l’ha ritrovato? Perché stamattina era qui sotto a guardare le barche.» | “Did she find the boy, by the way? He was down here this morning, watching the boats.”
 
 consegna unguento
 cosa Un unguento per il barbiere | An ointment for the barber
+sporta 25%
 bottega Speziale | Apothecary
 da mercante: Mastro Antonio, speziale | Master Antonio, apothecary
-  «Cera, olio e qualche erba che tengo per me: ecco l’unguento per il barbiere.» | “Wax, oil and a few herbs I keep to myself: here is the barber’s ointment.”
-  «Ha un ferito sulla sedia e lo sta aspettando. Ci pensi tu?» | “He has a wounded man in his chair and is waiting for it. Will you see to it?”
+  «Ecco, è pronto. No, non toccarlo, è ancora tenero.» | “There, it’s ready. No, don’t touch, it hasn’t set yet.”
+  «Giacomo, il barbiere, ha di là uno che si è aperto una mano. Mi ha già mandato a chiamare due volte. Portaglielo tu, che fai prima di me.» | “Giacomo the barber has a man there who’s split his hand open. He’s sent for me twice already. You take it, you’re quicker than I am.”
 a artigiano: Giacomo, barbiere | Giacomo, barber
-  in tempo «Appena in tempo: il mio ferito cominciava a lamentarsi.» | “Just in time: my wounded man was starting to complain.”
-  tardi «Finalmente. Il mio ferito, intanto, ha imparato tre preghiere nuove.» | “At last. My wounded man has learned three new prayers in the meantime.”
-  «Credevi che facessi solo barbe? Cavo denti, curo ferite e faccio salassi. Gli unguenti però li prepara lo speziale, che vende anche spezie, cera e colori.» | “Did you think I only cut beards? I pull teeth, dress wounds and let blood. But the ointments come from the apothecary, who also sells spices, wax and pigments.”
+  in tempo «Oh, bravo. Tieni, reggigli il polso un momento. Ecco, il peggio è passato.» | “Oh, well done. Here, hold his wrist a moment. There, that’s the worst of it.”
+  tardi «L’ho fasciato come potevo. Lascialo qui, glielo metto stasera quando torna.» | “I bandaged him as best I could. Leave it here, I’ll put it on tonight when he comes back.”
+  «È un maestro d’ascia, figurati. Trent’anni con l’ascia in mano, e si è tagliato affettando il pane.» | “He’s a shipwright, would you believe. Thirty years with an axe, and he cut himself slicing bread.”
 
 consegna scarpe
 cosa Scarpe per il mercante | Shoes for the merchant
+sporta 70%
 bottega Calzolaio | Shoemaker
 da artigiano: Battista, calzolaio | Battista, shoemaker
-  «Cuoio buono, suola doppia. Le ha ordinate un mercante che riparte presto.» | “Good leather, double soles. A merchant ordered them, and he leaves soon.”
-  «Lo trovi al fondaco. Gliele porti prima che s’imbarchi?» | “You will find him at the warehouse. Can you get them to him before he sails?”
+  «Finite adesso. Guarda che mani, sono nere fino al gomito.» | “Just finished. Look at my hands, black to the elbow.”
+  «Sono per Lazzaro, giù al fondaco. Parte oggi, e io gliele avevo promesse per ieri.» | “They’re for Lazzaro, down at the warehouse. He sails today, and I’d promised them for yesterday.”
+  «Se ti chiede qualcosa, tu non sai niente. Vai?» | “If he asks, you know nothing. Off you go?”
 a mercante: Lazzaro, mercante | Lazzaro, merchant
-  in tempo «Proprio quelle che aspettavo, e la nave è ancora in porto.» | “Just what I was waiting for, and the ship is still in port.”
-  tardi «Ancora un poco e partivo con quelle vecchie.» | “A little longer and I would have left in my old ones.”
-  «Un fondaco è magazzino e ufficio insieme. Savona è il secondo porto della Liguria: da qui la merce risale verso il Piemonte e la pianura padana.» | “A fondaco is a warehouse and an office in one. Savona is the second port of Liguria: from here goods travel up to Piedmont and the Po valley.”
+  in tempo «Finalmente. Aspetta che le provo... Sì. Sì, vanno bene.» | “At last. Wait, let me try them... Yes. Yes, they fit.”
+  tardi «Avevo già rimesso le vecchie. Va bene, dammele, le provo a bordo.» | “I’d already put the old ones back on. All right, hand them over, I’ll try them aboard.”
+  «Erano pronte ieri, vero? Lascia stare, non dirmelo. Tanto quando torno gliene ordino un altro paio.» | “They were ready yesterday, were they? No, don’t tell me. I’ll only order another pair when I’m back.”
 
 consegna lana
 cosa Lana per il berrettaio | Wool for the cap maker
+sporta piena
 bottega Lanaiolo | Wool worker
 da popolana: Pietrina, lanaiola | Pietrina, wool worker
-  «Lana lavata e filata, pronta da lavorare a maglia.» | “Wool, washed and spun, ready for knitting.”
-  «Il berrettaio l’aspetta dall’altra parte della città. È un bel pezzo di strada: te la senti?» | “The cap maker is waiting for it on the other side of the city. It is a long way: are you up for it?”
+  «Tu vai dalle parti di Stefano, il berrettaio? È un bel pezzo di strada, te lo dico subito.» | “Are you going anywhere near Stefano, the cap maker? It’s a fair walk, I’ll tell you now.”
+  «Gli ho filato questa. Se dice che è troppo grossa, digli che l’ha voluta lui così.» | “I spun this for him. If he says it’s too thick, tell him that’s how he asked for it.”
 a artigiano: Stefano, berrettaio | Stefano, cap maker
-  in tempo «Morbida come dev’essere. E si vede che hai corso.» | “As soft as it should be. And I can see you ran.”
-  tardi «Stavo per disfare un berretto vecchio pur di averne un po’.» | “I was about to unravel an old cap just to have some.”
-  «Noi berrettai abbiamo un’arte tutta nostra. Il berretto si fa a maglia, di lana, e poi si infeltrisce.» | “We cap makers have a guild of our own. A cap is knitted from wool, and then felted.”
+  in tempo «Già qui? Fa’ vedere. Mah, un po’ grossa.» | “Here already? Let me see. Hm, a bit thick.”
+  tardi «Ti aspettavo prima, ho dovuto mettermi a fare altro. Fa’ vedere. Un po’ grossa.» | “I expected you sooner, I’ve had to start on something else. Let me see. A bit thick.”
+  «L’ho chiesta io così? Può darsi. Allora va bene, dille che va bene.» | “I asked for it like this? Maybe I did. Then it’s fine, tell her it’s fine.”
 
 consegna lettera
 cosa Una lettera sigillata | A sealed letter
+sporta 10%
 bottega Fondaco | Warehouse
 da mercante: Nicolò, mercante | Nicolò, merchant
-  «Prezzi, navi in arrivo, un ordine di pagamento: in questa lettera c’è un mese di affari.» | “Prices, ships due in, a payment order: there is a month of business in this letter.”
-  «Va consegnata alla taverna, da un capo all’altro della città. Posso fidarmi?» | “It goes to the tavern, right across the city. Can I trust you with it?”
+  «Sapete dov’è la taverna di Argenta? Dall’altra parte, sì. Questa va data a lei, in mano.» | “Do you know Argenta’s tavern? On the far side, yes. This goes to her, into her own hand.”
+  «C’è un padrone di nave che la aspetta per partire. Non a lui, però: a lei. Lui la perderebbe.» | “There’s a ship’s master waiting on it before he sails. But not to him, to her. He’d lose it.”
+  «Ce la fate ad andare subito?» | “Can you go at once?”
 a popolana: Argenta, ostessa | Argenta, innkeeper
-  in tempo «Il sigillo è intero e la nave parte stasera. Ben fatto.» | “The seal is whole and the ship leaves tonight. Well done.”
-  tardi «La nave aspettava soltanto questa.» | “This was the last thing the ship was waiting for.”
-  «Ne avranno mandata un’altra copia per un’altra strada. Gli affari viaggiano per lettera, e almeno una deve arrivare.» | “They will have sent another copy by another route. Business travels by letter, and at least one must arrive.”
+  in tempo «Di Nicolò? Dai qua. Quello che la aspetta è là in fondo, sta ancora mangiando.» | “From Nicolò? Give it here. The man waiting for it is down there, still at his food.”
+  tardi «Di Nicolò? Eh, quello che la aspettava è sceso alla barca. Mando la ragazza a rincorrerlo.» | “From Nicolò? Ah, the man it’s for has gone down to his boat. I’ll send the girl running.”
 
 consegna ceri
 cosa Ceri per San Domenico | Candles for San Domenico
+sporta 60%
 bottega Ceraiolo | Candle maker
 da anziana: Caterina, ceraiola | Caterina, candle maker
-  «Cera d’api, tutta buona: niente sego, per un altare.» | “Beeswax, all of it good: no tallow, not for an altar.”
-  «Vanno ai frati di San Domenico, prima del vespro. Tienili dritti e non scaldarli. Li porti tu?» | “They go to the friars of San Domenico, before vespers. Keep them upright and out of the heat. Will you take them?”
+  «Vieni un momento, che io con questo ginocchio non mi alzo.» | “Come here a moment, I’m not getting up with this knee.”
+  «Questi vanno a San Domenico. Sono dodici, li ho contati due volte, perché Fra Tommaso dice sempre che ne manca uno.» | “These go to San Domenico. There are twelve, I counted them twice, because Fra Tommaso always says one’s missing.”
+  «Ci vai tu? Io fin lassù non ci arrivo più.» | “Will you go? I can’t get all the way up there any more.”
 a frate: Fra Tommaso, sagrestano di San Domenico | Fra Tommaso, sacristan of San Domenico
-  in tempo «Tutti interi, e il vespro non è ancora suonato. Dio te ne renda merito.» | “All in one piece, and vespers has not yet rung. God reward you.”
-  tardi «Abbiamo cominciato con i mozziconi di ieri. Questi serviranno domani.» | “We began with yesterday’s stubs. These will do for tomorrow.”
-  «Siamo Predicatori, e stiamo quassù dal 1288. I cerai, in città, hanno perfino un vicolo che porta il nome della cera.» | “We are Preachers, and we have been up here since 1288. In the city, the candle makers even have an alley named after wax.”
+  in tempo «Oh, i ceri. Credevo che Caterina si fosse scordata di noi. Da’ qui, piano.» | “Oh, the candles. I thought Caterina had forgotten us. Give them here, gently.”
+  tardi «Eh, il vespro è finito. Abbiamo cantato quasi al buio, e padre Luca si è perso due volte.» | “Ah, vespers is over. We sang half in the dark, and Father Luca lost his place twice.”
+  «Dieci, undici, dodici. Ci sono tutti. Strano.» | “Ten, eleven, twelve. All here. How odd.”
+  «E lei come sta, sempre il ginocchio? Dille che domenica passo a trovarla.» | “And how is she, still the knee? Tell her I’ll come by on Sunday.”
 
 consegna laggioni
-cosa Piastrelle dipinte per un palazzo | Painted tiles for a palace
+cosa Piastrelle di prova per un palazzo | Sample tiles for a palace
+sporta 65%
 bottega Vasaio | Potter
 da artigiano: Mastro Bartolomeo, vasaio | Master Bartolomeo, potter
-  «Piano con quella cassa: dentro ci sono i laggioni, piastrelle dipinte, appena tornate dalla fornace fuori le mura.» | “Easy with that crate: there are laggioni in there, painted tiles, just back from the kiln outside the walls.”
-  «Li aspettano in piazza della Maddalena, per rivestire una scala. Corri pure, ma senza saltelli. Li prendi?» | “They are wanted in Piazza della Maddalena, to face a staircase. Run if you like, but no hopping about. Will you take them?”
+  «Piano con quel panno, dentro ci sono quattro piastrelle. Una l’ho già rifatta due volte.» | “Easy with that cloth, there are four tiles in it. One I’ve already made twice over.”
+  «Messer Geronimo le vuole provare sulla scala, in piazza della Maddalena, prima di ordinare il resto. Ha il muratore in casa, e il muratore si paga a giornata.» | “Messer Geronimo wants to try them on his staircase, in Piazza della Maddalena, before he orders the rest. He’s got the mason in, and a mason’s paid by the day.”
+  «Le porti tu, nella sporta? Se senti un rumore, non dirmelo.» | “Will you take them, in your bag? If you hear a crack, don’t tell me.”
 a nobile: Messer Geronimo, nobile | Messer Geronimo, nobleman
-  in tempo «Nemmeno uno scheggiato. Domani il muratore può cominciare.» | “Not a single chip. The mason can start tomorrow.”
-  tardi «Il muratore se n’è già andato. Tornerà domani, spero.» | “The mason has already left. He will be back tomorrow, I hope.”
-  «Li fanno qui, a Savona, da quando sono arrivati maestri dalla Toscana. Nelle case dei nobili ormai li vogliono tutti, sulle scale e nelle sale.» | “They make them here in Savona, since masters came from Tuscany. Every noble house wants them now, on the stairs and in the halls.”
+  in tempo «Oh, eccole. Aprite, aprite, voglio vederle alla luce.» | “Ah, here they are. Open it, open it, I want to see them in the light.”
+  tardi «Il muratore è andato via. Pazienza, intanto fatemele vedere.» | “The mason has left. Never mind, let me see them at least.”
+  «Più azzurre di come le ricordavo. Mia moglie le voleva verdi. Be’, ormai.» | “Bluer than I remember. My wife wanted green. Well, too late now.”
 
 consegna pesce
 cosa Pesce fresco per la piazza | Fresh fish for the square
+sporta 70%
 bottega Pescatore | Fisherman
 da marinaio: Bacciccia, pescatore | Bacciccia, fisherman
-  «Pescato stanotte. Guarda l’occhio: è ancora lucido.» | “Caught last night. Look at the eye: still bright.”
-  «In piazza dei Pesci lo vogliono prima che il sole scaldi i lastroni. Ce la fai?» | “They want it in Piazza dei Pesci before the sun warms the slabs. Can you make it?”
+  «Hai le mani libere? Prendi. No, da sotto, che scivola.» | “Are your hands free? Take this. No, from underneath, it’s slippery.”
+  «Portalo a Maddalena, in piazza dei Pesci. Svelto, che col caldo non dura.» | “Take it to Maddalena, in Piazza dei Pesci. Be quick, it won’t keep in this heat.”
 a pescivendola: Maddalena, pescivendola | Maddalena, fishwife
-  in tempo «Questo sì che sa di mare! Lo vendo prima di mezzogiorno.» | “Now this smells of the sea! I will sell it before noon.”
-  tardi «Mmh. Questo lo vendo per la zuppa.» | “Hmm. I will sell this one for soup.”
-  «Vedi la chiapa, là, col muretto attorno? Il pesce si espone lì, sui lastroni. Finché si vende, i cittadini devono restare fuori.» | “See the chiapa over there, with the low wall around it? Fish is laid out there, on the slabs. While it is being sold, citizens must stay outside.”
+  in tempo «Bello. E fresco, per una volta. Mettilo sul marmo.» | “Lovely. And fresh, for once. Put it on the slab.”
+  tardi «Hm. Annusa tu. No, annusa. Lo tengo per noi, va’, a venderlo mi vergogno.» | “Hm. You smell it. No, go on, smell it. I’ll keep it for us, I’d be ashamed to sell that.”
+  «Uno solo te ne ha dato? Ieri diceva che ne aveva la barca piena.» | “Only the one, he gave you? Yesterday he told me the boat was full of them.”
 
 consegna semplici
 cosa Erbe dell’orto per lo speziale | Garden herbs for the apothecary
+sporta 45%
 bottega Frate | Friar
 da frate: Fra Ludovico, frate di San Francesco | Fra Ludovico, friar of San Francesco
-  «Salvia, ruta e assenzio, colti stamattina nel nostro orto.» | “Sage, rue and wormwood, picked this morning in our garden.”
-  «Lo speziale le vuole prima che appassiscano. Gliele porti, per carità?» | “The apothecary wants them before they wilt. Will you take them to him, out of charity?”
+  «Attento a dove metti i piedi, ho appena seminato.» | “Mind where you step, I’ve just sown there.”
+  «Mi porteresti queste a Benedetta, la speziale? C’è la salvia, la ruta, e un po’ di assenzio che non mi aveva chiesto.» | “Would you take these to Benedetta, the apothecary? There’s sage, and rue, and a little wormwood she didn’t ask for.”
 a popolana: Benedetta, speziale | Benedetta, apothecary
-  in tempo «Ancora fresche di rugiada. Le metto subito a seccare.» | “Still fresh with dew. I will hang them up to dry at once.”
-  tardi «Un po’ appassite. Per un decotto andranno bene lo stesso.» | “A little wilted. They will still do for a decoction.”
-  «Le erbe da medicina si chiamano semplici, perché ogni pianta è un rimedio da sola. Mescolarle, poi, tocca allo speziale.» | “Medicinal herbs are called simples, because each plant is a remedy on its own. Mixing them is the apothecary’s job.”
+  in tempo «Che buon odore. Le ha tagliate adesso, si sente.» | “What a good smell. He’s only just cut them, you can tell.”
+  tardi «Si sono un po’ ammosciate per strada. Le metto in acqua, vediamo se si riprendono.» | “They’ve wilted a bit on the way. I’ll put them in water, see if they pick up.”
+  «E questo? Assenzio? Io non gliel’ho chiesto. Ogni volta ci mette dentro qualcosa, e poi aspetta che lo ringrazi.» | “And this? Wormwood? I never asked for it. He slips something in every time, then waits to be thanked.”
+  «Ringrazialo, va’.» | “Oh, go on, thank him.”
+
+consegna stivali
+cosa Stivali da risuolare | Boots to be resoled
+sporta 90%
+bottega Soldato | Soldier
+da soldato: Baldo, soldato del Castello Nuovo | Baldo, soldier of the Castello Nuovo
+  «Senti, tu che giri. Lo conosci Simone, il calzolaio?» | “Listen, you get about. Do you know Simone, the shoemaker?”
+  «Portagli questi, che ci entra l’acqua. Io sono di guardia fino a domani e non posso muovermi.» | “Take him these, they let the water in. I’m on watch till tomorrow and can’t leave.”
+  «Sì, lo so che puzzano.» | “Yes, I know they smell.”
+a artigiano: Simone, calzolaio | Simone, shoemaker
+  in tempo «Sono di Baldo, questi. No, non me l’ha detto nessuno. Lasciali fuori, vicino alla porta.» | “These are Baldo’s. No, nobody told me. Leave them outside, by the door.”
+  tardi «A quest’ora? Stavo chiudendo. Sono di Baldo, vero? Lasciali fuori, vicino alla porta.» | “At this hour? I was closing up. Baldo’s, aren’t they? Leave them outside, by the door.”
+  «Glieli ho risuolati a Natale. Ma che ci fa, lassù, balla?» | “I resoled them at Christmas. What does he do up there, dance?”
+
+consegna chiodi
+cosa Chiodi dell’arsenale | Nails from the arsenal
+sporta 40%
+bottega Calafato | Caulker
+da artigiano: Luchino, calafato | Luchino, caulker
+  «Vedi questi? Li ho presi dalle macerie dell’arsenale. Un po’ storti, ma li ho battuti e sono buoni.» | “See these? I got them out of the rubble at the arsenal. A bit bent, but I’ve hammered them out and they’re good.”
+  «Giobatta ne ha bisogno per la barca, giù alla darsena. È da stamattina che la svuota. Glieli porti?» | “Giobatta needs them for his boat, down at the harbour. He’s been bailing since morning. Will you take them?”
+a marinaio: Giobatta, barcaiolo | Giobatta, boatman
+  in tempo «Meno male. Dammene due subito, il resto mettilo all’asciutto. Se lo trovi, un posto asciutto.» | “Thank goodness. Give me two now, put the rest somewhere dry. If you can find somewhere dry.”
+  tardi «Sono qui col secchio da non so quanto. Dammi, dammi.» | “I’ve been here with this bucket I don’t know how long. Give them here.”
+  «Mio padre ci lavorava, all’arsenale. E adesso guarda, ci andiamo a prendere i chiodi.» | “My father worked there, at the arsenal. And now look, we go there for the nails.”
+
+consegna avviso
+cosa Un avviso dallo Sperone | Word from the Sperone
+sporta vuota
+bottega Sentinella | Sentry
+da soldato: Corrado, sentinella dello Sperone | Corrado, sentry at the Sperone
+  «Guarda là. No, più a destra. La vedi la vela?» | “Look there. No, further right. See the sail?”
+  «È grossa, e viene qui. Ambrogio, quello del fondaco, mi dà qualcosa se lo sa per primo, ma io non posso scendere.» | “She’s big, and she’s coming in. Ambrogio, from the warehouse, gives me something if he’s first to know, but I can’t leave my post.”
+  «Vai tu? Poi facciamo a metà.» | “Will you go? We’ll split it.”
+a mercante: Ambrogio, mercante | Ambrogio, merchant
+  in tempo «Una vela? Grossa quanto? Ah, non lo sapete. Va bene, scendo a vedere.» | “A sail? How big? Ah, you don’t know. All right, I’ll go down and see.”
+  tardi «Sì, l’ho vista, sta già calando l’ancora. Mi ha avvisato mia suocera, dalla finestra.» | “Yes, I’ve seen her, she’s already dropping anchor. My mother-in-law told me, from the window.”
+  «A Corrado dite che passo io. E che la prossima volta mi dica almeno di che paese è.» | “Tell Corrado I’ll come by. And that next time he might at least tell me what country she’s from.”
+
+consegna verdura
+cosa Verdura per piazza delle Erbe | Greens for Piazza delle Erbe
+sporta piena
+bottega Contadino | Farmer
+da contadino: Bernardo, ortolano | Bernardo, market gardener
+  «L’asino non si muove. Ho provato con le buone, ho provato con le carote, niente.» | “The donkey won’t budge. I’ve tried being nice, I’ve tried carrots, nothing.”
+  «Mia sorella è in piazza delle Erbe col banco vuoto. Quello che ti sta nella sporta portaglielo tu, così almeno comincia.» | “My sister’s in Piazza delle Erbe with an empty stall. Take her whatever fits in your bag, so she can at least get started.”
+a popolana: Marietta, ortolana | Marietta, greengrocer
+  in tempo «E mio fratello? L’asino, ho capito. Metti qui, che c’è gente che aspetta.» | “And my brother? The donkey, I see. Put it here, there are people waiting.”
+  tardi «Oh, adesso arriva. Hanno già comprato tutti da quella là di fronte.» | “Oh, now it turns up. They’ve all bought from her across the way.”
+  «Gliel’avevo detto di non comprarlo, quell’asino. Costava poco. Chissà perché.» | “I told him not to buy that donkey. It was cheap. I wonder why.”
+
+consegna libro
+cosa Un libro stampato | A printed book
+sporta 55%
+bottega Frate | Friar
+da frate: Fra Agostino, frate alla Quarda | Fra Agostino, friar at the Quarda
+  «Avete le mani pulite? Fate vedere. Va bene.» | “Are your hands clean? Show me. Good.”
+  «È il Boezio per Ser Raffaele, il notaio. Sta sotto il Brandale. Me lo chiede da un mese, e abbiamo solo questo.» | “It’s the Boethius for Ser Raffaele, the notary. He’s below the Brandale. He’s been asking for a month, and it’s the only one we have.”
+  «Glielo portate? È un prestito, ricordateglielo.» | “Will you take it to him? It’s a loan, do remind him.”
+a togato: Ser Raffaele, notaio | Ser Raffaele, notary
+  in tempo «Il Boezio! Date, date. No, aspettate, prima sposto l’inchiostro.» | “The Boethius! Give it here. No, wait, let me move the ink first.”
+  tardi «Il Boezio, finalmente. Avevo quasi smesso di aspettarlo.» | “The Boethius, at last. I’d nearly stopped waiting.”
+  «Un prestito, sì, certo. L’ha detto anche dell’altro. A proposito, non ditegli che l’avete visto lì sullo scaffale.» | “A loan, yes, of course. He said that about the other one too. By the way, don’t tell him you saw it there on the shelf.”
+
+consegna pepe
+cosa Pepe per lo speziale | Pepper for the apothecary
+sporta 25%
+bottega Marinaio | Sailor
+da marinaio: Gaspare, marinaio | Gaspare, sailor
+  «Senti qua che odore. Tre settimane che ci dormo accanto, ormai lo sento anche nel vino.» | “Smell that. Three weeks I’ve slept next to it, I can even taste it in my wine.”
+  «Va a Mastro Damiano, lo speziale. Pesalo in mano, così poi non dice che ne mancava. Vai?» | “It goes to Master Damiano, the apothecary. Feel the weight, so he can’t say it was short. Will you go?”
+a mercante: Mastro Damiano, speziale | Master Damiano, apothecary
+  in tempo «Il pepe di Gaspare? Un momento, lo metto sulla bilancia. Non è che non mi fido.» | “Gaspare’s pepper? One moment, I’ll put it on the scales. It’s not that I don’t trust him.”
+  tardi «Vi siete fermati per strada? No, dico così. Un momento, lo metto sulla bilancia.» | “Did you stop on the way? No, I’m only saying. One moment, I’ll put it on the scales.”
+  «È giusto. Anzi, ce n’è un po’ di più. Non diteglielo.» | “It’s right. In fact there’s a little over. Don’t tell him.”

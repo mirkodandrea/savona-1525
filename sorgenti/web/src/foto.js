@@ -1,7 +1,7 @@
 // Modalita' foto: il mondo si ferma, la camera si stacca e si regola come una macchina vera (focale, diaframma, fuoco, esposizione, ora, tono, taglio). Si apre giocando, volando o camminando.
 import * as THREE from 'three';
 const FOCALI=[16,200], DIAF=[1.2,1.4,2,2.8,4,5.6,8,11,16], TONI={naturale:{},caldo:{caldo:.75,sat:1.04},freddo:{caldo:-.65,sat:.94},tenue:{sat:.68,contr:.95},bn:{sat:0,contr:1.06}}, TAGLI={pieno:0,'3:2':1.5,'16:9':16/9,'21:9':21/9,'1:1':1,'4:5':.8,'9:16':9/16};
-export function creaFoto({cam,R,cinema,tasti,joy,vista,lancia,pronti,soggetti,imposta,ora,limiti,misura,rendi,leggera,riduci,dici,apertura,chiusura}){
+export function creaFoto({cam,R,cinema,tasti,joy,vista,lancia,pronti,soggetti,imposta,ora,limiti,misura,rendi,leggera,grana,riduci,dici,apertura,chiusura}){
   const $=s=>document.querySelector(s), B=document.body, V=(...a)=>new THREE.Vector3(...a), E=$('#foto'), cornice=$('#fcornice'), lim=THREE.MathUtils.clamp;
   let attiva=false, v=null, prima=null, giro=0, occupata=false, scritto=null, puntato=null; const passoV=V(), o_=V(), d_=V();
   const base=()=>({foc:Math.round(12/Math.tan(cam.fov*Math.PI/360)),dia:4,auto:true,fuoco:10,ev:0,rollio:0,tono:'naturale',taglio:'pieno',io:true,gente:true,ui:true});
@@ -27,7 +27,7 @@ export function creaFoto({cam,R,cinema,tasti,joy,vista,lancia,pronti,soggetti,im
   function punta(x,y){ if(!attiva) return; v.auto=false; puntato=null; v.fuoco=Math.min(900,distanza(x/innerWidth*2-1,1-y/innerHeight*2)); const s=$('#fpunto'); s.style.left=x+'px'; s.style.top=y+'px'; s.classList.remove('su'); void s.offsetWidth; s.classList.add('su'); }
   const zoom=d=>{ v.foc=Math.round(lim(v.foc*Math.exp(-d*.0011)+(d<0?.5:-.5),...FOCALI)); };
   // lo scatto si ridisegna piu' grande dello schermo, si ritaglia e si salva
-  async function scatta(){ if(!attiva||occupata) return null; occupata=true; const c=R.domElement, pr=R.getPixelRatio(), lato=Math.max(innerWidth,innerHeight), vuole=(leggera()?2560:3840)/lato, k=Math.max(pr,Math.min(vuole,R.capabilities.maxTextureSize/lato)); let img=null;
+  async function scatta(){ if(!attiva||occupata) return null; occupata=true; const c=R.domElement, pr=grana(), lato=Math.max(innerWidth,innerHeight), vuole=(leggera()?2560:3840)/lato, k=Math.max(pr,Math.min(vuole,R.capabilities.maxTextureSize/lato)); let img=null;
     try{ if(k>pr){ riduci(k); } applica(c.height); cam.updateProjectionMatrix(); rendi(0); rendi(0); const r=riquadro(c.width,c.height); img=document.createElement('canvas'); img.width=r.w; img.height=r.h; img.getContext('2d').drawImage(c,r.x,r.y,r.w,r.h,0,0,r.w,r.h); } finally { if(k>pr) riduci(pr); applica(); cam.updateProjectionMatrix(); rendi(0); scritto=null; occupata=false; }
     const l=$('#flampo'); l.classList.remove('su'); void l.offsetWidth; l.classList.add('su'); const blob=await new Promise(q=>img.toBlob(q,'image/jpeg',.94)); if(!blob){ avviso('Non riesco a salvare la foto'); return null; } const t=new Date(), z=n=>String(n).padStart(2,'0'), nome=`savona-1525-${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}${z(t.getSeconds())}.jpg`;
     const file=new File([blob],nome,{type:'image/jpeg'}); if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){ try{ await navigator.share({files:[file]}); return {nome,w:img.width,h:img.height,blob}; }catch(e){ if(e.name==='AbortError') return null; } }

@@ -22,18 +22,14 @@ La città arriva a pezzi, prima quelli vicini. Alla seconda visita i file già s
 
 Il filmato di sfondo si rigira da solo con `strumenti/gira.mjs` (Chrome, `npm i playwright-core`) e si monta con `strumenti/monta.sh` (ffmpeg).
 
-## Novità della 2.5
+## Novità della 2.6
 
-- Rondini al posto delle taccole, con modello, volo e voci nuovi.
-- Bussola che ruota con lo sguardo; mappa grande da esplorare e ingrandire col gamepad, con segnaposto.
-- Consegne in qualunque ordine nelle zone scoperte.
-- «Nuovo gioco» in un posto libero.
-- Animazioni del personaggio riviste e una piccola introduzione al gioco.
-- Nella corsa, più inerzia nelle curve.
-- Corrette le braccia della gente quando parla.
-- Menu di pausa e pad PS5 migliorati.
-- Qualche blocco in meno durante il gioco.
-- Nel tour, gabbiani e campane più bassi.
+- Protagonista con un abito nuovo, cinta e materiali rifatti, stoffe con inerzia e sporta a tracolla.
+- Salti, svolte, corsa, scale e nuoto rifatti.
+- Cani da accarezzare e galline per le strade.
+- Dialoghi delle consegne riscritti.
+- Rocca di San Giorgio con più dettaglio.
+- Ottimizzazioni.
 
 ## Sorgenti
 
@@ -76,6 +72,7 @@ Poi si apre http://localhost:8525.
 - la cache della generazione, compresi i modelli `.glb` e il rilievo del terreno (`dem.npz`) e dell'orizzonte (`generatore/geo/lontano.npz`);
 - i file generati `.npz`, `.glb`, `.blend` (piante scansionate, botteghe e insegne di Blender, caracca);
 - le foto originali di `riferimenti/foto/` (restano l'elenco e gli indirizzi in `crediti.json`) e le immagini di studio di `ricerca/`;
+- il modello originale dei cani, di [FeralMotion](https://feralmotion.itch.io/labrador);
 - i materiali di terzi da scaricare a parte: scansioni di [Poly Haven](https://polyhaven.com), catture di movimento della [Carnegie Mellon](http://mocap.cs.cmu.edu), movimenti di Quaternius, pezzi di MakeHuman per i corpi.
 
 Le voci del tour si rifanno solo con una chiave propria del servizio di sintesi, passata nell'ambiente.
@@ -96,5 +93,6 @@ Chi contribuisce accetta che il codice sia distribuito con licenza MIT e gli alt
 
 - **Codice**: licenza MIT, testo in [LICENSE](LICENSE). Vale per i programmi in `sorgenti/` e `strumenti/`, per le pagine, i fogli di stile e gli script del sito.
 - **Contenuti nostri**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it), testo in [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt). Vale per testi, copione, voci, musica, immagini, filmato e modelli fatti per questo progetto. Si possono riusare e modificare citando "Savona, 1525 di mirkodandrea", con il collegamento a questa pagina e l'indicazione delle modifiche.
+- **Eccezione, i cani**: `data/animali.*` e `tex/animali/` (in `sorgenti/`, quando ci sono, `web/data/animali.*` e `web/tex/animali/`) derivano da un modello di [FeralMotion](https://feralmotion.itch.io/labrador). Restano sotto la licenza dell'autore, **sono esclusi dalla CC BY 4.0** e non vanno estratti né ridistribuiti.
 - **Materiali di altri**: restano sotto la loro licenza, elencata con gli autori in [FONTI.md](FONTI.md) e nei file `crediti.json` di `sorgenti/riferimenti/`. In particolare le immagini ricavate da foto CC BY-SA (coro, pulpito) restano CC BY-SA, e i dati di OpenStreetMap sono sotto [ODbL](https://www.openstreetmap.org/copyright).
 - **Librerie** dentro `app.js` e `operaio.js`: three.js e three-mesh-bvh (MIT), postprocessing (Zlib), n8ao (CC0).

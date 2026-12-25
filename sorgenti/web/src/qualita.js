@@ -16,3 +16,4 @@ export async function manda(t){ coda.file.push(t); if(coda.attiva) return; coda.
 // dopo l'invio alla scheda video le copie dei vertici non servono piu', tranne posizioni e indici di cio' che si puo' urtare
 const libera=function(){ if(!this.tieni) this.array=null; };       // due modelli possono condividere lo stesso indice: chi serve agli urti lo tiene per tutti
 export function alleggerisci(g,urta){ if(!g.boundingSphere) g.computeBoundingSphere(); if(urta){ const p=g.attributes.position; (p.data||p).tieni=true; if(g.index) g.index.tieni=true; } for(const k in g.attributes){ if(urta&&k==='position') continue; const a=g.attributes[k]; (a.data||a).onUpload(libera); } if(!urta&&g.index) g.index.onUpload(libera); }
+export const conCaustiche=false;      // spente finche' non arriva il ciclo precalcolato: quelle a formula si riconoscono

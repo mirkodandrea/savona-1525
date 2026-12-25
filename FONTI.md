@@ -4,6 +4,10 @@
 
 Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione dell'epoca danno la posizione di molte cose; altezze, facciate e colori sono in gran parte dedotti.
 
+## Fatto con agenti AI
+
+Tutto il lavoro è stato realizzato da agenti di intelligenza artificiale, soprattutto Claude (Anthropic) e Codex (OpenAI), sotto la direzione di una persona che ha scelto, provato e corretto: ricerca delle fonti, codice, modelli, immagini, testi, traduzione, musica e voci. Fanno eccezione i materiali di altri autori, come foto, scansioni e registrazioni, citati qui sotto. Nessuno storico ha rivisto l’insieme: possono esserci errori, e non va usato come fonte storica. Chi ne trova uno può [segnalarlo](https://github.com/mirkodandrea/savona-1525/issues).
+
 ## Documentato
 
 - Il selciato. Nel 1971 lo scavo di S. Domenico il Vecchio, sul Priamàr, ha riportato alla luce due strade una sopra l'altra: una trecentesca in mattoni a spina di pesce e una successiva in mattoni posati in costa, con un canaletto in mezzo. Da lì vengono i carruggi in mattoni. Fuori dalle vie principali la selciatura toccava a chi vi abitava: per questo la posa cambia lungo la via. Le lastre della Chiappinata sono dedotte dal nome. Piazze, calata, salite a cordoli, vicoli in ciottoli e borghi in terra sono ipotesi. Le lastre di oggi non provano nulla sul 1525.
@@ -61,7 +65,7 @@ Non esiste un rilievo della Savona del 1525. Piante, scavi e una descrizione del
 
 ## Immagini generate
 
-Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, le superfici di stoffe, ceramiche e pavimenti nelle botteghe, i capi stesi ad asciugare le texture delle spiagge, le carte da gioco e le superfici della caracca, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
+Affreschi, pale degli altari laterali, vetrate, lunette, insegne ed edicole non riproducono opere esistenti: sono immagini create con un generatore (Codex), come gli interni visibili dalle finestre, le superfici di stoffe, ceramiche e pavimenti nelle botteghe, i capi stesi ad asciugare, le texture delle spiagge, le carte da gioco e le superfici della caracca, o disegnate dal programma, nello stile della Liguria fra Quattro e Cinquecento.
 
 ## Tour narrato
 
@@ -118,6 +122,10 @@ Composizione originale, scritta per questo gioco. Strumenti registrati dal vero:
 ## Suoni del gioco
 
 Registrazioni vere, tutte CC0. Passi: [Fantozzi](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), [Different steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud), [Kenney](https://opengameart.org/content/50-rpg-sound-effects). Atterraggi: [Jump landing](https://opengameart.org/content/jump-landing-sound). Lastre dei tetti: [Vrymaa](https://freesound.org/s/734610/). Vento: [IgnasD](https://opengameart.org/content/wind). Rondini: [P.Romeijn](https://freesound.org/s/819880/) e [inspire153](https://freesound.org/s/865746/). Brusio della gente, da piazze e mercati italiani di oggi col traffico filtrato via: [nicotep, Trieste](https://freesound.org/s/843240/), [bassimat, Padova](https://freesound.org/s/832691/), [bassimat, Scorrano](https://freesound.org/s/861594/), [emanuele.caro, Pinerolo](https://freesound.org/s/384052/), [matthiasmorgenroth, Cagliari](https://freesound.org/s/786665/).
+
+## Animali
+
+Cani: modello di partenza e animazioni di [FeralMotion](https://feralmotion.itch.io/labrador), rimodellati come meticci e ridotti. Il modello resta di FeralMotion e non è compreso nella licenza CC BY di questo progetto: non va estratto né ridistribuito. Piumaggi e mantelli sono immagini generate.
 
 ## Materiali
 

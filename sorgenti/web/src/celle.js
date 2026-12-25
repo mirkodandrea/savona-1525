@@ -50,11 +50,12 @@ export async function creaCelle({S,mats,cam,altezza,avanti}){
   C.forEach(c=>{ c.lb=c.b.lv; });
   function scegli(soglia,Kk){ for(const c of celle){ const lim=Math.min(9,c.d*soglia/Kk); let n=0; while(n+1<c.e.length&&c.e[n+1]<=lim*(n+1>c.n?.88:1)) n++; metti(c,n); } }
   let vecchia=new THREE.Vector3(1e9,0,0), vs=-1, dentroV=null, ultimo=0, primoT=new Map(), era=new Int8Array(0), tOmbra=0;
-  const vicine=(p,r)=>{ for(const c of C) if(!c.solido&&F[c.file[c.t[0]]].stato!==4&&(c.v||(c.v=new THREE.Vector3(...c.c))).distanceTo(p)-c.r<r&&(!INTERNI.test(I.forme[c.f].n)||p.distanceTo(DUO)<120)) return false; return true; };
+  // solo le forme che si urtano: gli stampi delle navi stanno nell'origine, cioe' addosso alla cattedrale, e non diventano mai solidi
+  const vicine=(p,r)=>{ for(const c of C) if(!c.solido&&I.urta[c.f]&&F[c.file[c.t[0]]].stato!==4&&(c.v||(c.v=new THREE.Vector3(...c.c))).distanceTo(p)-c.r<r&&(!INTERNI.test(I.forme[c.f].n)||p.distanceTo(DUO)<120)) return false; return true; };
   // i file senza i quali non si puo' stare in p
   const bordo=(f,p)=>{ let d=1e9; for(const c of f.s) d=Math.min(d,Math.hypot(p.x-c[0],p.y-c[1],p.z-c[2])-c[3]); return d; };
   const blocca=(f,p,s)=>f.f&&f.stato!==2&&f.stato!==4&&(!f.interno||p.distanceTo(DUO)<(io.svelto?30:40))&&(piano(f,p)<(io.svelto&&f.f===FINE?-37:-25)||dove(f,p,s)<-(f.f===FINE?25:170)&&bordo(f,p)<(f.f===FINE?35:80));
-  const io=cuore={ casa:null, strette:null, svelto:false, nomi:Object.fromEntries(I.forme.map(f=>[f.n,f.m])), tutteCelle:C, forme, leggera, prepara, celle, maglie, stato:st, file:F, solidi, tutto, get K(){return K()},
+  const io=cuore={ casa:null, rozzo:7, strette:null, svelto:false, nomi:Object.fromEntries(I.forme.map(f=>[f.n,f.m])), tutteCelle:C, forme, leggera, prepara, celle, maglie, stato:st, file:F, solidi, tutto, get K(){return K()},
     anticipa(P){ fuochi=P.map(punto); ultimo=0; },
     // si puo' stare qui? forma intera a portata di mano e fascia media nei dintorni; dopo venti secondi si va comunque, col livello leggero
     pronta(p){ p=punto(p); const s=ERR/K(); let ok=true; for(const f of F) if(blocca(f,p,s)){ ok=false; break; } const k=`${Math.round(p.x/4)},${Math.round(p.y/4)},${Math.round(p.z/4)}`; if(ok){ primoT.clear(); return true; } const t=performance.now(); if(!primoT.has(k)) primoT.set(k,t); return t-primoT.get(k)>PAZIENZA*2.5; },
@@ -72,7 +73,7 @@ export async function creaCelle({S,mats,cam,altezza,avanti}){
     // le ombre si disegnano con le forme fini anche lontano da chi guarda; bit: solo quel gruppo (ombre.js)
     perOmbre(f,bit=0){ const era=[], s=1.3*(st.kk||1)/(st.K||1000); for(const c of celle){ if(!c.m.castShadow||bit&&!(c.m.layers.mask&bit)) continue; const lim=Math.min(GRANA,c.d*s); let n=0; while(n+1<c.e.length&&c.e[n+1]<=lim*(n+1>c.n?.88:1)) n++; if(n!==c.n){ era.push(c,c.n); metti(c,n); } } try{ f(); } finally { for(let i=0;i<era.length;i+=2) metti(era[i],era[i+1]); } },
     // il riflesso nel mare e' piccolo e mosso: basta la versione grossolana
-    grezzo(f){ if(era.length!==celle.length) era=new Int8Array(celle.length); celle.forEach((c,i)=>{ era[i]=c.n; const lim=c.d*7/(st.K||1000), gr=c.gr??0; let n=c.n; while(n+1<c.e.length&&c.e[n+1]<=lim*(n+1>gr?.8:1.15)) n++; c.gr=n; metti(c,n); }); try{ f(); } finally { celle.forEach((c,i)=>metti(c,era[i])); } } };
+    grezzo(f){ if(era.length!==celle.length) era=new Int8Array(celle.length); celle.forEach((c,i)=>{ era[i]=c.n; const lim=c.d*io.rozzo/(st.K||1000), gr=c.gr??0; let n=c.n; while(n+1<c.e.length&&c.e[n+1]<=lim*(n+1>gr?.8:1.15)) n++; c.gr=n; metti(c,n); }); try{ f(); } finally { celle.forEach((c,i)=>metti(c,era[i])); } } };
   // gli appigli si cercano solo dove i muri sono gia' quelli veri
   solidi.intero=(x,y,z,r)=>vicine(_p.set(x,y,z),r); return io; }
 const _p=new THREE.Vector3();

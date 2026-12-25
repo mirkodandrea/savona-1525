@@ -1,7 +1,8 @@
+import { caustiche } from './caustiche.mjs'
 // PBR condiviso da carena, roccia e muratura. Quote in metri sopra il mare.
 const tipi={carena:[.26,.115,.26],roccia:[.54,.21,.23],banchina:[.33,.24,.21],legno:[.29,.17,.22]}
 const attivi=new WeakMap()
-export function bagna(material,tipo,clock){
+export function bagna(material,tipo,clock,luce=true){
   if(attivi.has(material))return attivi.get(material)
   const cfg=tipi[tipo]
   if(!cfg)throw new Error('Profilo di bagnatura sconosciuto')
@@ -17,7 +18,7 @@ export function bagna(material,tipo,clock){
     }
     for(let i=0;i<4;i++)passato.value.set(storia[Math.min(storia.length-1,[1,4,8,16][i])].row,i*4)
   }
-  material.customProgramCacheKey=()=>key+'|acqua2-'+tipo
+  material.customProgramCacheKey=()=>key+'|acqua3-'+tipo+luce
   material.onBeforeCompile=function(s,r){
     original.call(this,s,r)
     s.uniforms.svOra=clock
@@ -36,7 +37,7 @@ export function bagna(material,tipo,clock){
       ${barca?'for(int i=0;i<4;i++) svMin=min(svMin,dot(svAssetti[i],svPos)+.055*float(i));':''}`)
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 svP; varying vec3 svLocale; varying float svMin;
-      uniform float svOra;`)
+      uniform float svOra; ${luce?caustiche:''}`)
       .replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
       if(svMin<1.6){
         float att=1.-smoothstep(70.,190.,length(cameraPosition-svP));
@@ -51,6 +52,17 @@ export function bagna(material,tipo,clock){
         diffuseColor.rgb*=1.-umido*${cfg[2]};
         roughnessFactor=mix(roughnessFactor,${cfg[1]},film*.88+umido*.12);
       }`)
+    // Rimbalzo azzurro sulle superfici verticali. Riusa la luce diretta già in ombra.
+    if(luce)s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+      if(svP.y>0. && svP.y<1.8 && length(cameraPosition-svP)<40.){
+        float quota=svP.y;
+        float k=smoothstep(.0,.12,quota)*(1.-smoothstep(.25,1.8,quota));
+        k*=1.-smoothstep(16.,40.,length(cameraPosition-svP));
+        k*=1.-smoothstep(.45,.95,abs((vec4(normal,0.)*viewMatrix).y));
+        vec2 punto=svP.xz+vec2(.43,.91)*quota;
+        outgoingLight+=reflectedLight.directDiffuse*vec3(.19,.42,.49)*k*svCaustica(punto,svOra);
+      }
+      #include <opaque_fragment>`)
   }
   material.needsUpdate=true
   attivi.set(material,update)

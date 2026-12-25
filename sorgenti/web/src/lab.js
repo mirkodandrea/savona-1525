@@ -5,6 +5,8 @@ import {MeshBVH} from 'three-mesh-bvh';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {pausaPassante} from './riposo.js';
 import {creaEroe} from './eroe.js';
+import {VESTI,STOFFA,DRAPPO} from './vesti.js';
+import {cingiManichino} from './cintura.js';
 import {ossatura} from './vincoli.js';
 import {fasePasso,pesoNuoto,ritmoNuoto} from './andature.js';
 
@@ -37,8 +39,10 @@ const cache=new Map();
 function figura(nome){
   if(cache.has(nome)) return cache.get(nome);
   const c=j.corpi.find(x=>x.n===nome), [o,n,i,ni]=c.liv[0];
-  const pos=[],ind=[],pesi=[],b=new Uint8Array(mesh,o,n*24),v=new Int16Array(mesh,o,n*12);
+  const pos=[],ind=[],pesi=[],tipo=[],tinta=[],b=new Uint8Array(mesh,o,n*24),v=new Int16Array(mesh,o,n*12);
   for(let k=0;k<n;k++){
+    const ti=new Int8Array(mesh,o+k*24+11,1)[0], vo=(v[k*12+3]>>8)+128, cap=ti===5&&vo===10;
+    tipo.push(ti,vo); { const c=nome!=='eroe'?1:cap?.62:ti===5?.80:ti===4?.70:1; tinta.push(c,c,c); }
     for(let h=0;h<3;h++)pos.push(v[k*12+h]/16000);
     for(let h=0;h<4;h++){ind.push(b[k*24+16+h]);pesi.push(b[k*24+20+h]/255);}
   }
@@ -47,10 +51,18 @@ function figura(nome){
   geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(ind,4));
   geo.setAttribute('skinWeight',new T.Float32BufferAttribute(pesi,4));
   geo.setIndex(new T.BufferAttribute(new Uint16Array(mesh,i,ni),1));
+  geo.setAttribute('aTi',new T.Float32BufferAttribute(tipo,2));
+  geo.setAttribute('color',new T.Float32BufferAttribute(tinta,3));
   geo.computeVertexNormals();
   const corpo=new T.SkinnedMesh(geo,new T.MeshStandardMaterial({
-    color:nome==='eroe'?0xe9b477:0x9ccac8,side:T.DoubleSide,roughness:.82
+    color:nome==='eroe'?0xe9b477:0x9ccac8,side:T.DoubleSide,roughness:.82,vertexColors:true
   }));
+  // la stoffa del gioco anche sul manichino
+  if(nome==='eroe') corpo.material.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,VESTI);
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nattribute vec2 aTi;\n#define DIR(x) (mS*(x))\n${STOFFA}`)
+      .replace('#include <skinning_vertex>',`#include <skinning_vertex>\n{ mat3 mS=mat3(bindMatrixInverse*(skinWeight.x*boneMatX+skinWeight.y*boneMatY+skinWeight.z*boneMatZ+skinWeight.w*boneMatW)*bindMatrix); vec3 rP=position, nS=normal, qP=transformed; int tS=int(aTi.x+.5), kS=int(aTi.y+.5);\n${DRAPPO}\ntransformed=qP; }`);
+  };
   corpo.frustumCulled=false;
   const rip=j.riposo[c.s].map(p=>new T.Vector3(...p)), bones=rip.map(p=>{
     const osso=new T.Bone(); osso.position.copy(p); corpo.add(osso); return osso;
@@ -58,6 +70,7 @@ function figura(nome){
   // I quaternioni nel file sono globali. Le posizioni vengono dalla stessa
   // cinematica diretta del gioco, quindi le ossa qui sono sorelle.
   corpo.bind(new T.Skeleton(bones));
+  if(nome==='eroe') cingiManichino(corpo);
   const {J,giunti}=ossatura({rip,PAD,ORD,IX}), base=c.s==='donna'?nf*(N*8+6):0;
   const q=new Int16Array(mov,base,nf*N*4),bac=new Int16Array(mov,base+nf*N*8,nf*3);
   const D=new Float32Array(N*4),p=new T.Vector3(),tmp=new T.Quaternion(),u=new T.Vector3();

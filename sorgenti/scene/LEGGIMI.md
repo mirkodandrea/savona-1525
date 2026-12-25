@@ -65,12 +65,13 @@ Un volo è un solo movimento lungo più riprese, anche a cavallo di due capitoli
 consegna pane
 cosa Pane per la taverna | Bread for the tavern
 bottega Fornaio | Baker
+sporta 80%                                             # quanto si gonfia la sporta: vuota, piena o una percentuale
 da popolana: Bianchina, fornaia | Bianchina, baker      # popolana = tipo di figura (TIPI in web/src/gente.js)
   «…» | “…”                                             # l'ultima battuta fa la proposta
 a popolano: Oberto, oste | Oberto, innkeeper
   in tempo «…» | “…”
   tardi «…» | “…”
-  «…» | “…”                                             # poi racconta qualcosa del mestiere
+  «…» | “…”                                             # se ha altro da dire; si puo' anche togliere
 ```
 
 Una consegna nuova ha bisogno anche di un posto in città, in `generatore/consegne.py`.

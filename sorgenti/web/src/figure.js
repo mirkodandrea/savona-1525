@@ -1,5 +1,5 @@
 // Le figure umane: corpi, stoffe e movimenti disegnati dalla scheda video. Ogni ossatura ha i suoi fotogrammi gia' calcolati in una tessitura; ogni persona ne legge due e li sfuma.
-import * as THREE from 'three'; import { vv } from './versione.js'; import { leggera, piena } from './qualita.js'; import { uD, GLSL_TESTA } from './duomo.js'; import { NODI, nodi, ossatura, creaVincoli } from './vincoli.js'; import { maglia, BATTITO, VISO_V, VISO_F } from './viso.js';
+import * as THREE from 'three'; import { vv } from './versione.js'; import { leggera, piena } from './qualita.js'; import { uD, GLSL_TESTA } from './duomo.js'; import { NODI, nodi, ossatura, creaVincoli } from './vincoli.js'; import { maglia, BATTITO, VISO_V, VISO_F } from './viso.js'; import { VESTI, STOFFA, DRAPPO } from './vesti.js'; import { panniEroe } from './panni_eroe.js';
 export const OMB={uOmbP:{value:null},uOmbM:{value:new THREE.Matrix4()},uOmbK:{value:0},uOmqM:{value:new THREE.Matrix4()},uOmqK:{value:0},uOmqD:{value:new THREE.Vector2()},uOmcP:{value:null},uOmcC:{value:new THREE.Vector4(0,0,0,0)},uPie:{value:Array.from({length:20},()=>new THREE.Vector4())},uPieN:{value:0}};      // ombre delle persone: una mappa piccola e fitta che segue chi guarda
 const RC=14, RQ=11, LQ_=80, GOMB=`uniform highp sampler2DShadow uOmbP; uniform mat4 uOmbM; uniform float uOmbK; uniform mat4 uOmqM; uniform float uOmqK; uniform vec2 uOmqD;
 float ombraP(vec3 w,vec3 n){ if(uOmbK<.01) return 1.; vec4 q=uOmbM*vec4(w+n*.012,1.); vec3 c=q.xyz*.5+.5; if(any(lessThan(c.xy,vec2(.002)))||any(greaterThan(c.xy,vec2(.998)))||c.z>1.) return 1.; float a=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))), s=0.; for(int i=0;i<${leggera?4:8};i++){ float r=sqrt((float(i)+.5)/${leggera?'4.':'8.'})*${leggera?'1.6':'2.4'}/float(textureSize(uOmbP,0).y), t=a+float(i)*2.39996; s+=texture(uOmbP,vec3((c.xy+r*vec2(cos(t),sin(t)))*vec2(.6666667,1.),c.z-.0006)); } s/=${leggera?'4.':'8.'}; vec2 e=smoothstep(vec2(0.),vec2(.06),min(c.xy,1.-c.xy)); return mix(1.,s,uOmbK*e.x*e.y); }
@@ -36,6 +36,9 @@ mat3x4 pelle(){ mat3x4 m=mat3x4(0.); for(int i=0;i<OSSI;i++){ float w=aW[i]; if(
  // copricapi sciolti: una forma sola per tutti, portata sul capo di ognuno (misure nella tinta: quota e centro, larghezza e lunghezza)
  vec3 capo(vec3 p){ vec2 a=vec2(floor(iCol.y/4096.),mod(iCol.y,4096.))/2000., b=vec2(floor(iCol.z/4096.),mod(iCol.z,4096.))/2000.; return vec3(p.x*b.x,p.y+a.x,p.z*b.y+a.y-1.); }
 #endif
+#ifdef VESTE
+#define DIR(x) (vec4(x,0.)*mP)
+${STOFFA}#endif
 vec3 volgi(vec3 v){ float s=sin(iPos.w),c=cos(iPos.w); return vec3(v.x*c+v.z*s,v.y,-v.x*s+v.z*c); }`;
 // ---- il volto. uOc: occhio (x,y,z) e mezza larghezza del cranio; uBo: bocca y, mento y, naso y, naso z; uCr: cima y, centro z; uCh: donna, bambino, eta', taglio (1 tonsura, 2 calvizie)
 // chi guardano: posizione della testa di chi gioca (w=1 se c'e')
@@ -85,6 +88,9 @@ const PONI=`mat3x4 mP=pelle(); vec3 rP=aP.xyz/16000.;
 #endif
  vec3 qP=vec4(rP,1.)*mP;
  { float t=aN.w; if((t>3.5&&t<5.5)&&rP.y<1.){ float k=(1.-rP.y)*(1.-rP.y); qP.xz+=k*.016*vec2(sin(uTe*2.1+iPos.x*3.+rP.x*9.+rP.y*5.),cos(uTe*1.7+iPos.z*3.+rP.z*9.)); } }
+#ifdef VESTE
+ vec3 nS=aN.xyz/127.; int tS=int(aN.w+.5), kS=int(floor(aP.w/256.))+128;
+${DRAPPO}#endif
  vec3 transformed=volgi(qP*iMov.w)+iPos.xyz;`;
 export async function creaFigure({R,uni}){
   const [J,B,Mb]=await Promise.all([fetch(vv('data/gente.json')).then(r=>r.json()),fetch(vv('data/gente.bin')).then(r=>r.arrayBuffer()),fetch(vv('data/gente_mov.bin')).then(r=>r.arrayBuffer())]);
@@ -121,8 +127,8 @@ export async function creaFigure({R,uni}){
   const palpebra=c=>{ const [o,n]=c.liv[0], a=new Int16Array(B,o,n*12), b=new Uint16Array(B,o,n*12), t=new Int8Array(B,o,n*24), v=c.viso; let m=1e9,k0=0; for(let k=0;k<n;k++){ if(t[k*24+11]!==0) continue; const d=Math.hypot(a[k*12]/16000-v[0],a[k*12+1]/16000-v[1]+.026,a[k*12+2]/16000-v[2]-.004); if(d<m){ m=d; k0=k; } } return new THREE.Vector2(b[k0*12+6]/65535,b[k0*12+7]/65535); };
   // chi esce da una porta aperta sta ancora dietro il muro: finche' non ha passato la soglia si vede solo attraverso il vano (intro.js). uPv: acceso, distacco dal piano, luce nella stanza; uPg: quanto e' girato il battente (cerniera a x=+.54); fuori: quanto pesa la sua ombra a terra, che dal di dentro non deve filtrare in strada
   const PORTA={uPm:{value:new THREE.Matrix4()},uPv:{value:new THREE.Vector3(0,0,1)},uPg:{value:0},fuori:1};
-  function materia(c,l,mov,stoffe=[0,0],cappello=false){ const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,metalness:0,side:THREE.DoubleSide}), def=(cappello?'#define CAPPELLO\n':'')+(l<2?'#define SFUMA\n':'')+`#define OSSI ${l<2?4:2}\n`+(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:''), vic=l===0;
-    m.onBeforeCompile=s=>{ Object.assign(s.uniforms,uD,U,{uMov:{value:mov},uGu:GUARDA,uPal:{value:palpebra(c)}},volti(c),c.n==='eroe'?PORTA:{}); s.vertexShader=def+s.vertexShader.replace('#include <common>',`#include <common>\n${VPAR}\n${DEFORMA}\n${BATTITO}\n${VISO_V}\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec4 uGu; uniform vec3 uSD;`)
+  function materia(c,l,mov,stoffe=[0,0],cappello=false){ const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,metalness:0,side:THREE.DoubleSide}), def=(cappello?'#define CAPPELLO\n':'')+(c.n==='eroe'?'#define VESTE\n':'')+(l<2?'#define SFUMA\n':'')+`#define OSSI ${l<2?4:2}\n`+(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:''), vic=l===0;
+    m.onBeforeCompile=s=>{ Object.assign(s.uniforms,uD,U,{uMov:{value:mov},uGu:GUARDA,uPal:{value:palpebra(c)}},volti(c),c.n==='eroe'?{...PORTA,...VESTI}:{}); s.vertexShader=def+s.vertexShader.replace('#include <common>',`#include <common>\n${VPAR}\n${DEFORMA}\n${BATTITO}\n${VISO_V}\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec4 uGu; uniform vec3 uSD;`)
         .replace('#include <beginnormal_vertex>',`${PONI.replace('vec3 qP=vec4(rP,1.)*mP;','vec3 nV=aN.xyz/127.; vec3 qV=volto(rP,nV,int(aN.w+.5));\n#ifdef VISO\n qV=espressione(rP,qV,nV,int(aN.w+.5));\n#endif\n vec3 qP=vec4(qV,1.)*mP;')}\nvec3 rN=nV; vec3 objectNormal=volgi(vec4(rN,0.)*mP); vRip=rP; vRn=rN; vUv2=aU; vC=iCol; vVa=vec4(mod(iVar.x,2.),iVar.yzw); vL=iLuc; vSuo=vec4(0.); vSg=vec4(0.,uOc.y,9.,0.); vLm=vec4(0.);
  if(int(aN.w+.5)==1){ // lo sguardo, nello spazio della testa: verso chi gioca se e' vicino, altrimenti qua e la'; ogni tanto le palpebre battono
   mat3x4 T=osso(${IX.head},iMov.x); float sn=sin(iPos.w),cs=cos(iPos.w); vec4 h=sorte(iCol.w,iVar.y,iVar.z,7.); if(uPe.y<.5&&uCh.y<.5) h=vec4(.31,.62,.17,.5);
@@ -138,7 +144,12 @@ export async function creaFigure({R,uni}){
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
  vSuo=directionalShadowMatrix[0]*vec4(iPos.xyz+vec3(0.,.12,0.)+vec3(1.,0.,1.)*normalize(objectNormal+vec3(1e-4))*.8,1.);
 #endif
- { int k=int(floor(aP.w/256.))+128; vInf=vec3(float(int(aP.w)&255)/255.,0.,0.); vTip=ivec2(int(aN.w+.5),k); }`).replace('#include <begin_vertex>','');
+ { int k=int(floor(aP.w/256.))+128; vInf=vec3(float(int(aP.w)&255)/255.,0.,0.); vTip=ivec2(int(aN.w+.5),k);
+#ifdef VESTE
+  // la vecchia fascia non c'e' piu': via l'ombra che lasciava sul corpetto; ne resta un filo sopra la cintura e sotto l'orlo
+  if(vTip.x==4){ float y=aP.y/16000.; vInf.x=max(vInf.x,smoothstep(.98,1.02,y)*(1.-smoothstep(1.15,1.20,y))*mix(.55,.90,smoothstep(1.055,1.10,y))); }
+#endif
+ }`).replace('#include <begin_vertex>','');
       ombreggia(s,'geometryNormal*0.','1.'); s.fragmentShader=(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:'')+s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec2 uPal; ${GLSL_TESTA}
 ${VOLTO}
 ${VISO_F}
@@ -292,6 +303,13 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
    reflectedLight.indirectDiffuse*=vL.x*max(fo,.04)*oc; reflectedLight.indirectSpecular*=vL.x*oc*min(1.,fo+.2);
    if(vL.y>.001){ vec3 lF=normalize(vec3(vL.z,-.12,vL.w)+1e-4); float nl=dot(wN,lF); reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.50,.19)*vL.y*(.10+max(0.,(nl+.25)/1.25))*(gPelle>.5?1.15:1.); }
    #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
+   // Bordo della stoffa in controluce, attenuato dalla stessa ombra del corpo.
+   if(gPelle<.5 && gM<.5 && uSD.y>.02 && length(vViewPosition)<20.){
+     vec3 V=normalize(vViewPosition);
+     float bordo=pow(1.-saturate(dot(normal,V)),3.)*smoothstep(.15,.95,dot(-V,directionalLights[0].direction));
+     float k=1.-smoothstep(10.,20.,length(vViewPosition));
+     reflectedLight.indirectDiffuse+=sqrt(max(diffuseColor.rgb,vec3(0.)))*directionalLights[0].color*bordo*k*oc*.065;
+   }
    { float gi=(1.-su); gi*=gi;
 
 #ifdef VISO
@@ -304,7 +322,7 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
      reflectedLight.indirectDiffuse=diffuseColor.rgb*(1.-gM)*E*oc; reflectedLight.directDiffuse*=vetrata(qF); } }
    reflectedLight.indirectDiffuse*=gPelle>.5?pow(vec3(.16+.84*om),vec3(.88,1.,1.05)):vec3(.16+.84*om); /* nelle pieghe della pelle l'ombra e' calda, non grigia */ reflectedLight.indirectSpecular*=om*om; reflectedLight.directDiffuse*=mix(.72,1.,om); reflectedLight.directSpecular*=om;
    if(gOcchio>.5){ reflectedLight.indirectSpecular*=.25; reflectedLight.directSpecular*=.35; reflectedLight.indirectSpecular+=gLuc*(.16+.75*min(1.,dot(reflectedLight.indirectDiffuse+reflectedLight.directDiffuse,vec3(2.5)))); } }`); };
-    if(c.n==='eroe'){ const prima=m.onBeforeCompile; m.onBeforeCompile=s=>{ prima(s); const cambia=(k,a,b)=>s[k]=s[k].replace(a,()=>b); cambia('vertexShader','#include <common>','#include <common>\nuniform mat4 uPm; uniform vec3 uPv; varying vec3 vPd,vPo;'); cambia('vertexShader','#include <project_vertex>',`#include <project_vertex>
+    if(c.n==='eroe'){ const prima=m.onBeforeCompile; m.onBeforeCompile=s=>{ prima(s); panniEroe(s); const cambia=(k,a,b)=>s[k]=s[k].replace(a,()=>b); cambia('vertexShader','#include <common>','#include <common>\nuniform mat4 uPm; uniform vec3 uPv; varying vec3 vPd,vPo;'); cambia('vertexShader','#include <project_vertex>',`#include <project_vertex>
  vPd=vec3(0.,0.,-9.); vPo=vec3(0.); if(uPv.x>.5){ vPd=(uPm*vec4(transformed,1.)).xyz; vPo=(uPm*vec4(cameraPosition,1.)).xyz; float d=vPd.z-.19, z=.19-(d>0.?uPv.y*(.4+.6*exp(-d)):uPv.y-d); vec4 q=projectionMatrix*viewMatrix*vec4(mix(transformed,cameraPosition,clamp((vPd.z-z)/max(vPd.z-vPo.z,.1),0.,.9)),1.); gl_Position.z=q.z/q.w*gl_Position.w; }`);
       cambia('fragmentShader','#include <common>','#include <common>\nuniform vec3 uPv; uniform mat4 uPm; uniform float uPg; varying vec3 vPd,vPo;'); cambia('fragmentShader','#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
  if(vPd.z>.19){ vec3 d=vPd-vPo; vec2 p=vPo.xy+d.xy*(.19-vPo.z)/d.z; if(abs(p.x)>.535||p.y<.13||p.y>2.10) discard; vec2 u=vec2(-cos(uPg),sin(uPg)), m=vec2(u.y,-u.x), o=vec2(.54,.25); float t=dot(o-vPo.xz,m)/dot(d.xz,m); vec3 q=vPo+d*t; float s=dot(q.xz-o,u); if(t>0.&&t<1.&&s>0.&&s<1.08) discard; }`); cambia('fragmentShader','#include <opaque_fragment>','if(uPv.x>.5){ float d=smoothstep(-.30,.62,vPd.z-.19+.52*(vPd.y-.75)); vec3 l=vec3(-1.15,.62,2.95)-vPd, n=mat3(uPm)*(vec4(normal,0.)*viewMatrix).xyz; float r=dot(l,l); outgoingLight=mix(outgoingLight,min(outgoingLight,vec3(.35))*uPv.z,d)+diffuseColor.rgb*vec3(1.,.40,.13)*d*1.5*pow(max(dot(n,l)/sqrt(r),0.),1.3)/(r+.35); }\n#include <opaque_fragment>'); }; }
@@ -312,9 +330,9 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
   // ---- ombra propria: camera ortogonale lungo il sole
   const lato=piena?2048:1024, sO=new THREE.Scene(), cO=new THREE.OrthographicCamera(-26,26,26,-26,1,220), rt=new THREE.WebGLRenderTarget(lato*1.5,lato,{depthTexture:new THREE.DepthTexture(lato*1.5,lato,THREE.UnsignedIntType)}), cQ=new THREE.OrthographicCamera(-RQ,RQ,RQ,-RQ,1,LQ_); rt.depthTexture.compareFunction=THREE.LessEqualCompare; rt.depthTexture.minFilter=rt.depthTexture.magFilter=THREE.LinearFilter; OMB.uOmbP.value=rt.depthTexture;
   const rc=new THREE.WebGLRenderTarget(512,512,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter}), cC=new THREE.OrthographicCamera(-RC,RC,RC,-RC,1,60), uY0={value:0}, nero=new THREE.Color(0,0,0), cp0=new THREE.Color(); OMB.uOmcP.value=rc.texture; /* pronte da subito: finche' nessuno e' vicino non vengono disegnate, e una mappa d'ombra mai nata fa saltare chi la legge */ R.initRenderTarget(rt); R.initRenderTarget(rc); cC.up.set(0,0,-1);
-  const mO=(mov,os=2,cappello)=>new THREE.ShaderMaterial({uniforms:{uMov:{value:mov},uTe:uni.uTempo,uY0},defines:cappello?{OSSI:os,CAPPELLO:1}:{OSSI:os},side:THREE.DoubleSide,vertexShader:VPAR+`\nvarying float vY; uniform float uY0; void main(){ ${PONI} vY=transformed.y-uY0; gl_Position=projectionMatrix*viewMatrix*vec4(transformed,1.); }`,fragmentShader:'varying float vY; void main(){ gl_FragColor=vec4(vY,1.,0.,1.); }'});
+  const mO=(mov,os=2,cappello,veste)=>new THREE.ShaderMaterial({uniforms:{uMov:{value:mov},uTe:uni.uTempo,uY0,...(veste?VESTI:{})},defines:{OSSI:os,...(cappello?{CAPPELLO:1}:{}),...(veste?{VESTE:1}:{})},side:THREE.DoubleSide,vertexShader:VPAR+`\nvarying float vY; uniform float uY0; void main(){ ${PONI} vY=transformed.y-uY0; gl_Position=projectionMatrix*viewMatrix*vec4(transformed,1.); }`,fragmentShader:'varying float vY; void main(){ gl_FragColor=vec4(vY,1.,0.,1.); }'});
   const STO={nobile:[3,0],dama:[3,3],mercante:[0,3],eroe:[0,0],soldato:[1,0]}, corpi={};
-  function monta(c,max,mov,scena){ const q={c,liv:[0,1,2,3].map(l=>{ const me=new THREE.Mesh(istanze(geo(c,l),max),materia(c,l,mov,STO[c.n])); me.frustumCulled=false; me.receiveShadow=true; me.castShadow=false; me.matrixAutoUpdate=false; me.name='gente'; me.visible=false; scena.add(me); return me; })}; q.omb=new THREE.Mesh(istanze(geo(c,max===1?1:2),max),mO(mov,max===1?4:2)); q.omb.frustumCulled=false; q.omb.visible=false; q.omb.userData.eroe=c.n==='eroe'; sO.add(q.omb); return q; }
+  function monta(c,max,mov,scena){ const q={c,liv:[0,1,2,3].map(l=>{ const me=new THREE.Mesh(istanze(geo(c,l),max),materia(c,l,mov,STO[c.n])); me.frustumCulled=false; me.receiveShadow=true; me.castShadow=false; me.matrixAutoUpdate=false; me.name='gente'; me.visible=false; scena.add(me); return me; })}; q.omb=new THREE.Mesh(istanze(geo(c,max===1?1:2),max),mO(mov,max===1?4:2,false,c.n==='eroe')); q.omb.frustumCulled=false; q.omb.visible=false; q.omb.userData.eroe=c.n==='eroe'; sO.add(q.omb); return q; }
   // ---- copricapi che ognuno puo' portare al posto del suo: profilo girato attorno al capo (raggio e quota, capo di raggio .1), tipo 4 = tinta, 10 = paglia
   const FOGGE={tagliere:[4,[[.093,-.012],[.104,-.014],[.109,.004],[.108,.022],[.124,.030],[.134,.042],[.126,.060],[.062,.082],[.022,.086],[.001,.084]],-.13,.022], cuffia:[4,[[.0965,-.030],[.0990,-.031],[.1000,-.014],[.1000,.012],[.0965,.044],[.084,.073],[.058,.093],[.028,.101],[.001,.103]],-.17,.014], feltro:[4,[[.0985,-.004],[.140,-.016],[.182,-.012],[.186,-.005],[.142,-.008],[.112,.004],[.104,.020],[.099,.055],[.088,.090],[.054,.106],[.001,.106]],-.09,.030], paglia:[10,[[.0985,-.004],[.160,-.016],[.222,-.024],[.227,-.017],[.175,-.004],[.128,.006],[.105,.014],[.099,.050],[.083,.086],[.046,.101],[.001,.104]],-.08,.020], berretto:[4,[[.097,-.018],[.103,-.021],[.106,-.010],[.103,.002],[.101,.008],[.107,.034],[.105,.060],[.090,.083],[.060,.097],[.024,.098],[.001,.094]],-.19,.036]};
   const capi={}, misure={}; function foggia(n){ const [tipo,pr,inc,onda]=FOGGE[n], K=36, M=pr.length, P=new Float32Array(M*K*3), I=[]; for(let i=0;i<M;i++) for(let k=0;k<K;k++){ const a=k/K*Math.PI*2, r=pr[i][0]*(1+onda*(Math.sin(a*5+i*.7)*Math.min(1,i/3)+.7*Math.sin(a*3+i*.5+n.length)*Math.min(1,i/3))), x=r*Math.sin(a), y=pr[i][1]+onda*.10*Math.sin(a*3+1)*Math.min(1,i/2), z=r*Math.cos(a), o=(i*K+k)*3; P[o]=x; P[o+1]=y*Math.cos(inc)-z*Math.sin(inc); P[o+2]=y*Math.sin(inc)+z*Math.cos(inc); if(i<M-1){ const q=i*K+(k+1)%K, u=i*K+k; I.push(u,q,q+K,u,q+K,u+K); } }
@@ -323,7 +341,7 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
   function preparaCapi(S,max){ const c0=J.corpi.find(c=>c.n==='popolano'), mov=sch.uomo.t; for(const n in FOGGE){ const g=foggia(n), me=new THREE.Mesh(istanze(g,max),materia(c0,0,mov,[0,0],true)), om=new THREE.Mesh(istanze(g.clone(),max),mO(mov,2,true)); me.name='gente'; me.receiveShadow=true; for(const o of [me,om]){ o.frustumCulled=false; o.matrixAutoUpdate=false; o.visible=false; } S.add(me); om.userData.eroe=false; sO.add(om); capi[n]={me,om}; }
     // quanto e' largo e lungo ogni capo, letto dalla maglia all'altezza della fronte
     for(const c of J.corpi){ if(c.s!=='uomo') continue; const [o,n]=c.liv[0], a=new Int16Array(B,o,n*12), t=new Int8Array(B,o,n*24), y0=c.viso[8]-.095; let x=0,z0=9,z1=-9; for(let k=0;k<n;k++){ if(t[k*24+11]!==0||Math.abs(a[k*12+1]/16000-y0)>.014) continue; const X=Math.abs(a[k*12]/16000), Z=a[k*12+2]/16000; if(X>.12) continue; x=Math.max(x,X); z0=Math.min(z0,Z); z1=Math.max(z1,Z); } const q=v=>Math.max(0,Math.min(4095,Math.round(v*2000))); misure[c.n]=[q(y0+.017)*4096+q((z0+z1)/2-.004+1),q((x*1.05+.007)/.1)*4096+q(((z1-z0)/2+.007)/.1)]; } }
-  const F={PORTA,istanze,capi,misure,GUARDA,SP:1/8000,J,IX,MOV,NB,NX,ORD,sch,quat,bac,LQ,matrici,fonde,fuse,corpi,sO,monta,def:Object.fromEntries(J.corpi.map(c=>[c.n,c])),
+  const F={PORTA,uY0,istanze,capi,misure,GUARDA,SP:1/8000,J,IX,MOV,NB,NX,ORD,sch,quat,bac,LQ,matrici,fonde,fuse,corpi,sO,monta,def:Object.fromEntries(J.corpi.map(c=>[c.n,c])),
     prepara(S,max){ for(const c of J.corpi) if(c.n!=='eroe') corpi[c.n]=monta(c,max,sch[c.s].t,S); preparaCapi(S,max); },
     scrivi(me,n,a){ const g=me.geometry; me.visible=n>0; g.instanceCount=n; if(!n) return; let k=0; for(const nome of ['iPos','iMov','iCol','iVar','iLuc','iEsp','iEs2']){ const t=g.attributes[nome]; if(!a[k]){ k++; continue; } t.array.set(a[k].subarray(0,n*4)); t.clearUpdateRanges(); t.addUpdateRange(0,n*4); t.needsUpdate=true; k++; } },
     mostraOmbre(gente,io){ for(const o of sO.children) if(!(o.userData.eroe?io:gente)) o.visible=false; },

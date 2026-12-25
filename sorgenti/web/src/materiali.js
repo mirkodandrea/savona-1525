@@ -2,7 +2,7 @@ import { bagna } from './bagnato.mjs';
 import * as THREE from 'three';
 import { trama, tramaStrati, gemella } from './trame.js';
 import { vF, uD, GLSL_TESTA, GLSL_LUCE } from './duomo.js';
-import { leggera, piena, via, manda } from './qualita.js'; import { vieU, GLSL_VIE, GLSL_SELCIATO, stratiSelciato } from './selciati.js'; import { CAPI } from './panni.js';
+import { leggera, piena, via, manda, conCaustiche } from './qualita.js'; import { vieU, GLSL_VIE, GLSL_SELCIATO, stratiSelciato } from './selciati.js'; import { CAPI } from './panni.js';
 const L = new THREE.TextureLoader(); const est=n=>/_(diff|arm)$/.test(n)?'.webp':'.jpg';   // le normali restano in JPEG 4:4:4: WebP ne dimezzerebbe la definizione
 // un solo pixel non numerico, sfumato dalle riprese dei riflessi, diventa una macchia bianca: si azzera all'uscita di ogni materiale
 THREE.ShaderChunk.opaque_fragment+=`
@@ -137,7 +137,7 @@ function vento(m,telo){ const ob=m.onBeforeCompile, kb=m.customProgramCacheKey; 
    .replace('#include <begin_vertex>',`#include <begin_vertex>
     transformed+=(giro-perno)*qV.x/length(mat3(mV)*nV); transformed+=nV*dV/length(mat3(mV)*nV); ${telo?'':`transformed-=(tV*(dA*dA)*.18*min(qV.x,3.)+vec3(0.,1.,0.)*(.028*qV.x*qV.x*(1.+.5*sin(uTe*.6+fV))))/length(mat3(mV)*nV);`}`);
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vTe; uniform vec3 uSL,uSC;')
-   .replace('float aoI=.10',`{ vec2 tr=vTe*420.; float lon=smoothstep(.25,.02,length(fwidth(tr))*.12); diffuseColor.rgb*=1.; reflectedLight.directDiffuse*=1.-lon*.16*(.5+.5*sin(tr.x)*sin(tr.y)); ${telo?'':`vec3 lV=normalize((viewMatrix*vec4(uSL,0.)).xyz); reflectedLight.directDiffuse+=diffuseColor.rgb*uSC*max(-dot(normal,lV),0.)*.13;`} }
+   .replace('float aoI=.10',`{ vec2 tr=vTe*420.; float lon=smoothstep(.25,.02,length(fwidth(tr))*.12); diffuseColor.rgb*=1.; reflectedLight.directDiffuse*=1.-lon*.16*(.5+.5*sin(tr.x)*sin(tr.y)); ${telo?'':`vec3 lV=normalize((viewMatrix*vec4(uSL,0.)).xyz); reflectedLight.directDiffuse+=diffuseColor.rgb*uSC*max(-dot(normal,lV),0.)*(.13+.075*pow(max(0.,dot(-normalize(vViewPosition),lV)),4.));`} }
    float aoI=.10`); }; m.customProgramCacheKey=()=>'vento'+telo+kb(); return m; }
 
 // teloni di banchi e botteghe: canapa cucita a strisce, controluce, lembi che si muovono. uv in metri; le centinaia di uv.y dicono quanto il punto e' libero (generatore/teloni.py)
@@ -344,9 +344,9 @@ export function materiali(){
         diffuseColor.rgb=mix(vec3(Lp)*vec3(1.05,1.,.92),diffuseColor.rgb,.45)*1.20;`);
     };
     m.customProgramCacheKey=()=>'pareteScansione';
-    bagna(m,'roccia',uni.uTempo);
+    bagna(m,'roccia',uni.uTempo,!leggera&&conCaustiche);
   }
-  for(const [k,profilo] of Object.entries({roccia:'roccia',pietra:'banchina',muratura:'banchina',legno:'legno',scafo:'legno'})) bagna(M[k],profilo,uni.uTempo);
+  for(const [k,profilo] of Object.entries({roccia:'roccia',pietra:'banchina',muratura:'banchina',legno:'legno',scafo:'legno'})) bagna(M[k],profilo,uni.uTempo,!leggera&&conCaustiche);
   M.carte=base(new THREE.MeshStandardMaterial({map:atlante('carte_diff',true),roughness:.62}),{macro:.1,colature:0,sporco:.1});      // carte da gioco (generatore/gioco.py)
   M.scacchi_e=M.scacchi;      // il sagrato: stesse lastre, ma fuori dagli interni (celle.js li spegne da lontano)
   // superfici sullo stesso piano: vince sempre la stessa, invece di contendersi i pixel (sfarfallio). Dal fondo verso chi guarda.

@@ -24,11 +24,27 @@ function polvere(S){
       for(let i=0;i<n;i++){ const m=L[i].material.uniforms; if(visti!==r) u.uM.value[i].copy(m.M.value).invert(); u.uC.value[i].copy(m.uC.value).multiplyScalar(26); } visti=r; }, o }; }
 
 // ---------------------------------------------------------------- foschia: banchi bassi sull'acqua, attraversati lungo lo sguardo fino alla prima superficie
-class Foschia extends Effect{ constructor(){ super('Foschia',`uniform mat4 uIVP; uniform vec3 uOcchio,uTinta,uSoleC,uSoleD; uniform float uQ,uT; uniform sampler2D uFondale; uniform vec4 uFondBox;
+class Foschia extends Effect{ constructor(){ super('Foschia',`uniform mat4 uLuce;
+   uniform highp sampler2DShadow uMappaSole;
+   uniform mat4 uIVP; uniform vec3 uOcchio,uTinta,uSoleC,uSoleD; uniform float uQ,uT; uniform sampler2D uFondale; uniform vec4 uFondBox;
    float c2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
    float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(c2(i),c2(i+vec2(1,0)),f.x),mix(c2(i+vec2(0,1)),c2(i+vec2(1,1)),f.x),f.y); }
    float mareQ(vec2 p){ vec2 u=(p-uFondBox.xy)/uFondBox.zw; if(u.x<=0.||u.x>=1.||u.y<=0.||u.y>=1.) return p.y>0.||p.x>500.?1.:0.; float t=textureLod(uFondale,u,0.).r*2.-1.; return smoothstep(7.,-1.5,40.*sign(t)*t*t); }
    void mainImage(const in vec4 i,const in vec2 uv,const in float depth,out vec4 o){ o=i; vec4 h=uIVP*vec4(uv*2.-1.,depth*2.-1.,1.); vec3 r=h.xyz/h.w-uOcchio; float l=length(r); r/=l; l=min(l,2600.);
+    // Integra soltanto i tratti illuminati del primo piano, fino alla superficie visibile.
+    float fase=max(dot(r,uSoleD),0.);
+    if(uSoleD.y>.01 && uOcchio.y<65.){
+      float tratto=min(90.,l), luce=0.;
+      float jitter=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+      vec3 inizio=(uLuce*vec4(uOcchio,1.)).xyz;
+      vec3 passo=(uLuce*vec4(r*tratto/12.,0.)).xyz;
+      for(int j=0;j<12;j++){
+        vec3 q=inizio+passo*(float(j)+jitter);
+        if(all(greaterThan(q,vec3(0.))) && all(lessThan(q,vec3(1.))))
+          luce+=texture(uMappaSole,q);
+      }
+      o.rgb+=uSoleC*uQ*(.00016+.00135*pow(fase,6.))*luce*(tratto/12.)*(1.-smoothstep(32.,65.,uOcchio.y));
+    }
     const float H=17.; float a=0.,b=l; if(abs(r.y)>1e-5){ float t0=(0.-uOcchio.y)/r.y, t1=(H-uOcchio.y)/r.y; a=max(a,min(t0,t1)); b=min(b,max(t0,t1)); } else if(uOcchio.y>H) return; if(b<=a) return;
     // in altezza ogni tratto e' integrato esatto: niente campioni a caso, che lasciavano un retino fermo sullo schermo sopra i riflessi
     float tau=0., ry=abs(r.y)<1e-4?1e-4:r.y; const int K=PASSI;
@@ -36,8 +52,8 @@ class Foschia extends Effect{ constructor(){ super('Foschia',`uniform mat4 uIVP;
       // i banchi piu' fini del tratto valgono la loro media
       float banco=n2(q*.0052)*.62+mix(.5,n2(q*.017+vec2(3.1,uT*.012)),smoothstep(75.,25.,dt))*.26+mix(.5,n2(q*.061-vec2(uT*.03,0.)),smoothstep(18.,6.,dt))*.12, alto=mix(2.2,7.5,n2(q*.0038+7.)), y0=uOcchio.y+ry*t0, y1=uOcchio.y+ry*t1;
       tau+=(.20+.80*smoothstep(.30,.66,banco))*mareQ(p.xz)*max(0.,alto/ry*(exp(-max(y0,0.)/alto)-exp(-max(y1,0.)/alto))); }
-    float op=1.-exp(-tau*uQ*.026); op*=.80; float vs=max(dot(r,uSoleD),0.); vec3 c=uTinta+uSoleC*(.035+.10*pow(vs,5.)+.16*pow(vs,40.)); o=vec4(mix(i.rgb,c,op),i.a); }`.replace('PASSI',piena?12:8),
-   {attributes:EffectAttribute.DEPTH,uniforms:new Map([['uIVP',new THREE.Uniform(new THREE.Matrix4())],['uOcchio',new THREE.Uniform(new THREE.Vector3())],['uTinta',new THREE.Uniform(new THREE.Color())],['uSoleC',new THREE.Uniform(new THREE.Color())],['uSoleD',new THREE.Uniform(new THREE.Vector3())],['uQ',new THREE.Uniform(0)],['uT',new THREE.Uniform(0)],['uFondale',new THREE.Uniform(null)],['uFondBox',new THREE.Uniform(new THREE.Vector4())]])}); } }
+    float op=1.-exp(-tau*uQ*.026); op*=.80; float vs=max(dot(r,uSoleD),0.); vec3 c=uTinta+uSoleC*(.035+.10*pow(vs,5.)+.16*pow(vs,40.)); o=vec4(mix(o.rgb,c,op),i.a); }`.replace('PASSI',piena?12:8),
+   {attributes:EffectAttribute.DEPTH,uniforms:new Map([['uLuce',new THREE.Uniform(new THREE.Matrix4())],['uMappaSole',new THREE.Uniform(null)],['uIVP',new THREE.Uniform(new THREE.Matrix4())],['uOcchio',new THREE.Uniform(new THREE.Vector3())],['uTinta',new THREE.Uniform(new THREE.Color())],['uSoleC',new THREE.Uniform(new THREE.Color())],['uSoleD',new THREE.Uniform(new THREE.Vector3())],['uQ',new THREE.Uniform(0)],['uT',new THREE.Uniform(0)],['uFondale',new THREE.Uniform(null)],['uFondBox',new THREE.Uniform(new THREE.Vector4())]])}); } }
 const SS=THREE.MathUtils.smoothstep;
 // piena all'alba, sciolta a meta' mattina, un velo verso sera
 export const quantaFoschia=ora=>Math.max(1-SS(ora,7.1,9.6),.55*SS(ora,17.9,19.2));
@@ -73,10 +89,10 @@ function gabbiani(S){ const V=[], I=[], tri=(...q)=>{ for(const v of q){ I.push(
    fragmentShader:`uniform vec3 uS,uA,uD; varying vec3 vW; varying float vX,vZ; void main(){ vec3 n=normalize(cross(dFdx(vW),dFdy(vW))); if(dot(n,cameraPosition-vW)<0.) n=-n; vec3 c=mix(vec3(.78),n.y>0.?vec3(.40,.43,.47):vec3(.70),smoothstep(.07,.12,vX)); c=mix(c,vec3(.05),smoothstep(.80,.86,vX)); if(vX<.03&&vZ<-.31) c=vec3(.75,.42,.05);
     float d=dot(n,uD); gl_FragColor=vec4(c*(uS*(max(d,0.)+.30*max(-d,0.))+uA*(.75+.25*n.y))/3.1416,1.); }`})); o.frustumCulled=false; S.add(o); return o; }
 
-export function creaAria({S,cam}){
+export function creaAria({S,cam,sole}){
   const effetto=new Foschia(), passaggio=new EffectPass(cam,effetto), polv=polvere(S), M=new THREE.Matrix4(); passaggio.enabled=false; let spr=null, gab=null; if(!leggera){ spr=spruzzi(S); gab=gabbiani(S); }
   return { passaggio, get spruzzi(){ return spr; }, polvere:polv,
     // dentro = quanto si e' in chiesa (0-1); neb, pol = dosaggio della regia
     aggiorna({T,ora,dentro,altezza,liv,neb=1,pol=1}){ uPx.value=altezza/(2*Math.tan(cam.fov*Math.PI/360)); polv.aggiorna(dentro,pol);
-      const q=quantaFoschia(ora)*neb*(1-SS(dentro,.1,.6)); passaggio.enabled=!leggera&&liv<2&&q>.015; if(spr) spr.o.visible=dentro<.5&&liv<2; if(gab) gab.visible=dentro<.5;
-      if(passaggio.enabled){ const u=effetto.uniforms, s=(k,v)=>u.get(k).value.copy(v); cam.updateMatrixWorld(); M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).invert(); s('uIVP',M); s('uOcchio',cam.position); s('uTinta',S.fog.color); s('uSoleC',uni.uSoleCol.value); s('uSoleD',uni.uSoleDir.value); u.get('uQ').value=q; u.get('uT').value=T; u.get('uFondale').value=uni.uFondale.value; s('uFondBox',uni.uFondBox.value); } } }; }
+      const q=quantaFoschia(ora)*neb*(1-SS(dentro,.1,.6)); passaggio.enabled=!!sole.shadow.map?.depthTexture&&!leggera&&liv<2&&q>.015; if(spr) spr.o.visible=dentro<.5&&liv<2; if(gab) gab.visible=dentro<.5;
+      if(passaggio.enabled){ const u=effetto.uniforms, s=(k,v)=>u.get(k).value.copy(v); cam.updateMatrixWorld(); M.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).invert(); s('uLuce',sole.shadow.matrix); u.get('uMappaSole').value=sole.shadow.map.depthTexture; s('uIVP',M); s('uOcchio',cam.position); s('uTinta',S.fog.color); s('uSoleC',uni.uSoleCol.value); s('uSoleD',uni.uSoleDir.value); u.get('uQ').value=q; u.get('uT').value=T; u.get('uFondale').value=uni.uFondale.value; s('uFondBox',uni.uFondBox.value); } } }; }

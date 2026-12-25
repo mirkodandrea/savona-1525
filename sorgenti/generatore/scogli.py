@@ -122,13 +122,13 @@ def scoperto(Q,M,S):
         d,_ = al.query(Q+M*avanti,distance_upper_bound=1.3); fuori &= ~np.isfinite(d)
     return fuori
 
-def riveste(posate,P,N,saldo,quante=170):
+def riveste(posate,P,N,saldo,quante=420):
     """tutto il giro del rilievo, dal piede al ciglio: dove resta a vista il nucleo liscio si stende un pezzo della stessa scansione, girato e scalato ogni volta in modo diverso.
     Il pezzo segue la superficie (non sta in piedi da solo) e i margini scendono sotto. saldo = 1 a ridosso di muri e case: li' la roccia non sporge"""
     from scipy.spatial import cKDTree
     rng = np.random.default_rng(1527); B,p,uv,ind = posate['mountainside']; n = len(p); x,y = ((p-p.min(0))/np.ptp(p,axis=0)).T[:2]
     A = np.c_[np.ones(n),x,y,x*x,y*y,x*y]; largo = A@np.linalg.lstsq(A,p[:,2],rcond=None)[0]; fine = p[:,2]-largo; largo -= largo.mean()
-    k = (np.linalg.norm(N[:,[0,2]],axis=1)>.36)&(P[:,1]>1.2)&(P[:,0]>-165)&(P[:,0]<130)&(P[:,2]>-190); Q,M,R_ = P[k],N[k],saldo[k]
+    k = (np.linalg.norm(N[:,[0,2]],axis=1)>.36)&(P[:,1]>1.2)&(P[:,0]>-165)&(P[:,0]<258)&(P[:,2]>-282)&~((P[:,0]>208)&(P[:,2]>-213)); Q,M,R_ = P[k],N[k],saldo[k]
     Mo = M*[1,0,1]; Mo /= np.linalg.norm(Mo,axis=1,keepdims=True); nudo = scoperto(Q,Mo,np.concatenate([b[0] for m in ('mountainside','rock_face_02') for b in posate[m][0]])); nudo &= R_<.995; da = int(nudo.sum()); al = cKDTree(Q); messi = 0
     for i in range(quante):
         X = np.nonzero(nudo)[0]
