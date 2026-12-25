@@ -1,0 +1,11 @@
+// Dove si puo' arrivare a piedi, per la mappa della visita: la stessa griglia dei passi del gioco (generatore/persone/griglia.mjs), senza chi la percorre. Si scarica la prima volta che si apre la mappa.
+import { vv } from './versione.js'; import { C as Duomo } from './luoghi.js';
+let carica=null; export const leggiGriglia=()=>carica??=apri().catch(e=>{ carica=null; throw e; });
+async function apri(){ const [j,b]=await Promise.all([fetch(vv('data/passi.json')).then(r=>r.json()),fetch(vv('data/passi.bin')).then(async r=>new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()))]);
+  const [X0,Z0,G,W,H]=j.box, n=W*H, largo=b.subarray(0,n), F=new Int16Array(n), qui=new Uint8Array(n), fila=new Int32Array(n); let p=0; for(let i=0;i<n;i++) if(largo[i]){ const v=b[n+i]|b[2*n+i]<<8; p+=(v>>1)^-(v&1); F[i]=p; }
+  const cella=(x,z)=>{ const i=Math.floor((x-X0)/G), k=Math.floor((z-Z0)/G); return i<0||k<0||i>=W||k>=H?-1:k*W+i; };
+  // si parte dal Brandale e dalla navata: resta fuori cio' che da li' non si raggiunge (cortili chiusi, tetti, cime delle mura)
+  const nave=Duomo(20,0,0); for(const [sx,sz] of [[86,-325],[nave[0],nave[2]]]){ let da=-1; for(let r=0;r<16&&da<0;r++) for(let a=0;a<12&&da<0;a++){ const k=cella(sx+Math.cos(a*.52)*r*G,sz+Math.sin(a*.52)*r*G); if(k>=0&&largo[k]>=24) da=k; } if(da<0||qui[da]) continue; let t=0,c=0; fila[c++]=da; qui[da]=1; while(t<c){ const k=fila[t++]; for(const d of [1,-1,W,-W]){ const q=k+d; if(q<0||q>=n||qui[q]||largo[q]<12||Math.abs(F[q]-F[k])>40) continue; qui[q]=1; fila[c++]=q; } } }
+  return { box:j.box, largo, qui, F, cella,
+    // il posto raggiungibile piu' vicino, con almeno sessanta centimetri liberi attorno; a parita' vince il piu' largo; buono(x,y,z) puo' scartarne
+    vicina(x,z,raggio=25,min=24,buono=()=>true){ const i=Math.floor((x-X0)/G), k=Math.floor((z-Z0)/G), R=Math.ceil(raggio/G); let q=-1, bd=raggio*raggio/G/G+1e-6; for(let v=Math.max(-R,-k);v<=R&&k+v<H;v++) for(let u=Math.max(-R,-i);u<=R&&i+u<W;u++){ const d=u*u+v*v; if(d>bd+9) continue; const c=(k+v)*W+i+u; if(!qui[c]||largo[c]<min) continue; const w=d+(largo[c]<40?6:0); if(w<bd&&buono(X0+(i+u+.5)*G,F[c]/100,Z0+(k+v+.5)*G)){ bd=w; q=c; } } return q<0?null:{x:X0+(q%W+.5)*G,y:F[q]/100,z:Z0+(((q/W)|0)+.5)*G}; } }; }

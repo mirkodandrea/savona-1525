@@ -1,0 +1,391 @@
+{
+ "stile": "Great narrator of historical documentaries for the cinema, native British English, with correct Italian pronunciation of Italian names. Full, deep, authoritative voice, intense and involved, wide dynamics. Stresses key words, short expressive pauses, flowing and decisive pace, never dragging; never flat nor announcer-like. ",
+ "voce": "Algenib",
+ "capitoli": [
+  {
+   "id": "01_alba",
+   "titolo": "A vanished city",
+   "regia": "Starts almost in a whisper, evocative; grows grave and tense when speaking of Genoa and the destruction; then opens up with wonder at the cathedral.",
+   "righe": [
+    [
+     "D",
+     "Savona, around 1525. Almost everything you see here no longer exists. In 1528 Genoa, the great rival, takes the city: it tears down the walls and fills in the harbour. Fourteen years later, it turns the hill into a fortress.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "This is a reconstruction, drawn from historical documents as far as possible. The details have been imagined.",
+     [
+      "-",
+      "-"
+     ]
+    ],
+    [
+     "D",
+     "The city grows around the hill of Priamàr, a spur of rock that drops almost sheer into the sea. At its summit, the cathedral of Santa Maria towers over the city.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "02_porto",
+   "titolo": "The harbour",
+   "regia": "Energy and sea air: pride in the harbour, relish in naming peoples and distant goods.",
+   "righe": [
+    [
+     "D",
+     "Savona has always been a city of the sea. The notary Ottobono Giordano calls its harbour: most beautiful. In the first thirty years of the sixteenth century, one ship in three comes from the Atlantic. They are Basque, Portuguese, English.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "The Basques bring mostly grain from Sicily. And from India, by way of Cádiz, comes pepper. The walls facing the water appear in views of the time.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "03_torri",
+   "titolo": "Towers and streets",
+   "regia": "Epic and regal: two kings, two courts, anticipation; at the end a knowing invitation to go down into the streets.",
+   "righe": [
+    [
+     "D",
+     "Above the rooftops rise the towers. Tallest among them, the Brandale, which will be cut down in 1552.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "In June 1507, two kings met in this city: Louis the Twelfth of France, and Ferdinand the Catholic. A few years earlier they had fought each other for the kingdom of Naples. Here they meet again as allies. Louis stays in the bishop's palace. To Ferdinand he leaves the Castello Nuovo, beside the cathedral. And for the queen, Germaine of Foix, the palace of Pope Julius the Second is made ready.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "To house the two courts, the homes of entire districts are taken over. Let us go down into the streets.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "03_piazze",
+   "titolo": "Five squares",
+   "righe": [
+    [
+     "D",
+     "Giovanni Agostino Abate, a citizen of Savona, counts five squares. He writes forty years later, but they are the same ones. Each has its own trade.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "At the Maddalena the nobles meet: one loggia for conversation, another for games. In Piazza delle Erbe, market gardeners and bakers sell their goods. In Piazza dei Pesci the catch is laid out in a covered enclosure, the chiapa. During the sale, citizens are forbidden to enter.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "And beneath the Brandale tower, beside the Elders and the merchants, men play cards and dice. A sixth square is missing. By the time Abate writes, it is gone: it stood up there, on the Priamàr, in front of the cathedral.",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Lively and curious, like someone strolling among the stalls; relish in naming the squares; at the end the gaze rises, the voice slows and turns solemn."
+  },
+  {
+   "id": "04_facciata",
+   "titolo": "The beautiful Duomo",
+   "regia": "Growing admiration; the notary's quotation is spoken with astonishment, as if seen for the first time.",
+   "righe": [
+    [
+     "D",
+     "The cathedral crowns the hill of Priamàr. We have a description from the time: the notary Ottobono Giordano climbs up here, around 1525, and tells us what he sees.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "\"A most beautiful pavement of marble squares, white and black. When the sun strikes it, you cannot rest your eyes upon it, so brightly does it shine. Eight marble steps. And three entrances, most honourable.\"",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "05_coro",
+   "titolo": "The Pope's choir",
+   "regia": "Hushed, solemn, as if entering a church; a revelation on the name of the future pope.",
+   "righe": [
+    [
+     "D",
+     "Inside, we find three naves, divided by two rows of columns. And at the centre of the church, the choir. Excavations have uncovered its base, right here.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "It was commissioned in 1500, the cost shared by the city and Cardinal Giuliano della Rovere: the future Pope Julius the Second. The choir still exists. This reconstruction uses photographs of its stalls.",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "06_altare",
+   "titolo": "The high altar",
+   "regia": "Solemn and awed, rising to enchantment on the word paradise.",
+   "righe": [
+    [
+     "D",
+     "On the high altar, the great polyptych by Vincenzo Foppa and Ludovico Brea, from 1490. This too has survived.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "P",
+     "Around it, four massive marble columns, and a dome with the Virgin and the apostles in gilded silver. Giordano writes that paradise itself seems to open here.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "07_battistero",
+   "titolo": "The baptistery and the Recluses",
+   "regia": "Intimate and hushed; tenderness and melancholy for the Recluses.",
+   "righe": [
+    [
+     "P",
+     "To the left opens the baptistery, with its seven altars. At its centre, the font: an ancient Byzantine capital, hollowed out and used again.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Next door lived a community of women, the Recluses. They had, says Giordano, no other view than the sea, and the church.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "The baptistery walls were found by archaeologists, among the remains of the cathedral.",
+     [
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "08_loggia",
+   "titolo": "The loggia above the sea",
+   "regia": "Broad and luminous, the voice opens up with the view.",
+   "righe": [
+    [
+     "D",
+     "Behind the altar, on the edge of the rock, a loggia curved around the apse. Five marble columns, open to the sea.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "From here the view takes in the whole gulf. From the island of Bergeggi, to the headland of Portofino.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "09_1528",
+   "titolo": "1528. The surrender",
+   "regia": "Grave and tense: a defeat, sharp blows, fate.",
+   "righe": [
+    [
+     "D",
+     "Autumn 1528. Savona surrenders to Genoa. On the 11th of November, the destruction of its defences begins.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "The walls facing the harbour are torn down, and toppled into the water. The harbour is filled in.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "10_fortezza",
+   "titolo": "1542. The fortress",
+   "regia": "Hard and relentless on the destroyed buildings, listed one by one; then moved, restrained, for the last climb to the cathedral.",
+   "righe": [
+    [
+     "D",
+     "On the 2nd of August 1542, on this very height, Genoa begins to build a fortress. It must defend the coast. And keep the city under control.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "To make room for it, an entire district is destroyed. The bishop's palace. The convent of San Domenico. The ten oratories of the confraternities. The hospitals.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "On the 24th of April 1543, the people of Savona climb to the cathedral one last time, to carry away the Blessed Sacrament. The chronicler Agostino Abate remembers the burning torches, and great weeping.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "11_vuoto",
+   "titolo": "The cathedral disappears",
+   "regia": "Slow, bitter, almost whispered: a farewell.",
+   "righe": [
+    [
+     "D",
+     "The church stands for decades more. Desecrated, reduced to a barracks for soldiers.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Then, in the last decade of the century, what is left of it is torn down too.",
+     [
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "In its place, the house of the citadel's commissioner.",
+     [
+      "D"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "12_dopo",
+   "titolo": "What remains",
+   "regia": "Dramatic on the lightning; then hope growing with the excavations; a warm, direct ending, addressed to the listener.",
+   "righe": [
+    [
+     "D",
+     "In July 1648, lightning strikes the fortress powder magazine. The chronicles count hundreds of dead, and some two hundred houses in ruins.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Since 1956, archaeologists have been digging beneath the fortress. And the cathedral, stone by stone, comes back to light.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "The choir, the pulpit, the crucifix and the font are still in Savona, in the new cathedral. The polyptych is in one of the city's oratories. What you have seen is a dream built on documents. They, however, are real. Go and find them.",
+     [
+      "D",
+      "D",
+      "-",
+      "-",
+      "-"
+     ]
+    ]
+   ]
+  }
+ ]
+}

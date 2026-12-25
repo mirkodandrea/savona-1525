@@ -1,0 +1,13 @@
+// Scatta inquadrature fisse per confrontare prima e dopo. Uso: node strumenti/foto.mjs inquadrature.json cartella [filtro] [ora] [qualita]
+// inquadrature: {"nome":[[x,y,z],[x,y,z],campo visivo, ora?]}; y e' l'altezza sul suolo della camera e del soggetto
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright-core';
+const [,,FILE,ESCE,FILTRO='',ORA='',QUAL='piena']=process.argv, sito=path.resolve('web'), T={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',jpg:'image/jpeg',webp:'image/webp'}; fs.mkdirSync(ESCE,{recursive:true});
+const srv=http.createServer((r,o)=>{ const p=path.join(sito,decodeURIComponent(new URL(r.url,'http://x').pathname)); if(!p.startsWith(sito)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){ o.statusCode=404; return o.end(); } o.setHeader('content-type',T[p.split('.').pop()]||'application/octet-stream'); fs.createReadStream(p).pipe(o); }).listen(0,'127.0.0.1'); await new Promise(r=>srv.on('listening',r));
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-gpu-blocklist','--enable-gpu-rasterization','--mute-audio',...(process.platform==='darwin'?['--use-angle=metal']:[])]}), pg=await b.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1}); let guai=0;
+pg.on('console',m=>{ if(['error','warning'].includes(m.type())){ guai++; if(guai<12) console.log('CONSOLE',m.type(),m.text().slice(0,700)); } }); pg.on('pageerror',e=>{ guai++; console.log('ERRORE',e.message); });
+pg.on('response',r=>{if(r.status()>=400)console.log(r.url())});
+await pg.goto(`http://127.0.0.1:${srv.address().port}/scena.html?foto=1&q=${QUAL}`); await pg.waitForFunction(()=>window.savona?.ok,null,{timeout:90000}); await pg.evaluate(()=>{ window.requestAnimationFrame=()=>0; });
+for(const [n,q] of Object.entries(JSON.parse(fs.readFileSync(FILE)))){ if(FILTRO&&!n.match(FILTRO)) continue;
+  const r=await pg.evaluate(async([q,ora])=>{ const c=savona.cam, s=p=>p;  savona.imposta(+(ora||q[3]||14.5),true); savona.guarda(s(q[0]),s(q[1])); savona.orb.minDistance=.1; c.fov=q[2]; savona.cinema.esp=2**(q[4]||0); c.updateProjectionMatrix(); for(let i=0;i<14;i++) savona.quadro(.05); await new Promise(r=>setTimeout(r,60)); savona.R.info.autoReset=false; savona.R.info.reset(); savona.quadro(.05); const f=savona.R.info; const o=[f.render.calls,Math.round(f.render.triangles/1e3)+'k',f.memory.textures]; f.autoReset=true; return [o,savona.R.domElement.toDataURL('image/jpeg',.9)]; },[q,ORA]);
+  fs.writeFileSync(path.join(ESCE,n+'.jpg'),Buffer.from(r[1].split(',')[1],'base64')); console.log(n,...r[0]); }
+await b.close(); srv.close(); console.log('avvisi in console:',guai);

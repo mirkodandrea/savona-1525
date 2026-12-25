@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Savona 1525 · Prove di movimento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14232b;color:#f5ead6;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer{padding:16px 4vw;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+strong{font:24px Georgia;margin-right:auto}small{color:#e4b575;letter-spacing:2px;display:block;font:12px system-ui}
+main{position:relative;min-height:180px;flex:1}canvas{display:block;width:100%;height:100%}
+a{color:#e4b575}button,select{background:#243842;border:1px solid #58717a;color:inherit;padding:9px 13px;border-radius:6px;font:inherit}
+button,select,input{cursor:pointer}button:hover{border-color:#e4b575}
+input{flex:1;min-width:100px;accent-color:#e4b575}output{font-variant-numeric:tabular-nums}
+p{margin:0;width:100%;color:#bad0d4}
+#vettori[aria-pressed=true]{color:#102931;background:#86e5e9}
+#diagnosi{position:absolute;top:12px;left:12px;background:#0b1c25eb;border:1px solid #536a74;border-radius:9px;padding:12px;width:210px;max-height:calc(100% - 24px);overflow:auto;font-variant-numeric:tabular-nums}
+#diagnosi strong{font:600 16px system-ui}
+#diagnosi small{color:#c3d3d8;line-height:1.45;margin:4px 0}
+#misure{margin:8px 0;border-block:1px solid #36515b;padding:5px 0}
+#misure button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0;font:13px system-ui}
+#misure button:before{content:'↗ ';font-weight:bold}
+#misure button[aria-pressed=false]{opacity:.47;text-decoration:line-through}
+.controlli{display:flex;gap:6px;margin-top:8px}.controlli button{font-size:13px;padding:6px 9px}
+@media(max-width:720px){#diagnosi{transform:scale(.75);transform-origin:top left}header,footer{padding:7px;gap:6px}}
+</style>
+<header><strong><small>SAVONA 1525</small>Prove di movimento</strong>
+<a href="?pista">Livello di test</a><select id="scena" aria-label="Scena"></select>
+<button id="vista">Vista frontale</button></header>
+<main><canvas></canvas></main>
+<footer><button id="pausa">Pausa</button><button id="indietro" aria-label="Fotogramma precedente">−1</button><button id="avanti" aria-label="Fotogramma successivo">+1</button>
+<input type="range" min="0" value="0" id="tempo" aria-label="Fotogramma">
+<output>Caricamento…</output>
+<select id="ritmo" aria-label="Velocità"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select>
+<p id="nota"></p></footer>
+<script type="module" src="lab.js"></script></html>

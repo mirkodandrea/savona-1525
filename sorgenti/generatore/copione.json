@@ -1,0 +1,391 @@
+{
+ "stile": "Grande narratore di documentari storici per il cinema. Voce piena, profonda e autorevole, intensa e coinvolta, dinamica ampia. Scandisce le parole chiave, pause brevi ed espressive, ritmo scorrevole e deciso, senza mai trascinare; mai piatto né da annuncio. ",
+ "voce": "Algenib",
+ "capitoli": [
+  {
+   "id": "01_alba",
+   "titolo": "Una città scomparsa",
+   "righe": [
+    [
+     "D",
+     "Savona, intorno al millecinquecentoventicinque. Quasi tutto quello che vedete, ormai, non esiste più. Nel millecinquecentoventotto Genova, la grande rivale, prende la città: ne abbatte le mura ed interra il porto. Quattordici anni dopo trasforma il colle in una fortezza.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Questa è una ricostruzione, ricavata da documenti storici per quanto possibile. I dettagli sono stati immaginati.",
+     [
+      "-",
+      "-"
+     ]
+    ],
+    [
+     "D",
+     "La città si sviluppa attorno al colle del Priamàr, uno sperone di roccia che scende quasi a picco sul mare. In cima, la cattedrale di Santa Maria domina la città.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Parte quasi sottovoce, evocativo; cresce con gravità e tensione quando si parla di Genova e della distruzione; poi si apre con meraviglia sulla cattedrale."
+  },
+  {
+   "id": "02_porto",
+   "titolo": "La darsena",
+   "righe": [
+    [
+     "D",
+     "Savona è sempre stata una città di mare. Il notaio Ottobono Giordano chiama il suo porto: bellissimo. Nei primi trent'anni del Cinquecento, una nave su tre arriva dall'Atlantico. Sono baschi, portoghesi, inglesi.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "I baschi portano soprattutto il grano della Sicilia. E dall'India, passando per Cadice, arriva anche il pepe. Le mura affacciate sull'acqua compaiono nelle vedute dell'epoca.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Energia e respiro marino: orgoglio per il porto, gusto nel nominare popoli e merci lontane."
+  },
+  {
+   "id": "03_torri",
+   "titolo": "Le torri e le strade",
+   "righe": [
+    [
+     "D",
+     "Sopra i tetti si alzano le torri. Domina la torre del Brandale, che verrà mozzata nel millecinquecentocinquantadue.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Nel giugno del millecinquecentosette due re si incontrarono in questa città: Luigi dodicesimo di Francia, e Ferdinando il Cattolico. Pochi anni prima si erano combattuti per il regno di Napoli. Qui si ritrovano da alleati. Luigi alloggia nel palazzo del vescovo. A Ferdinando lascia il Castello Nuovo, accanto alla cattedrale. E per la regina, Germana di Foix, viene preparato il palazzo di papa Giulio secondo.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Per ospitare le due corti si occupano le case di intere contrade. Scendiamo in strada.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Epico e regale: due re, due corti, un'attesa; alla fine un invito complice a scendere in strada."
+  },
+  {
+   "id": "03_piazze",
+   "titolo": "Cinque piazze",
+   "righe": [
+    [
+     "D",
+     "Giovanni Agostino Abate, savonese, conta cinque piazze. Scrive quarant'anni più tardi, ma sono le stesse. Ognuna ha il suo mestiere.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Alla Maddalena si ritrovano i nobili: una loggia per conversare, un'altra per giocare. In piazza delle Erbe vendono le ortolane e i fornai. Sulla piazza dei Pesci il pescato si espone in un recinto coperto, la chiapa. Durante la vendita, ai cittadini è vietato entrare.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "E sotto la torre del Brandale, accanto agli Anziani e ai mercanti, si gioca a carte e a dadi. Manca una sesta piazza. Quando Abate scrive non c'è più: era lassù, sul Priamàr, davanti alla cattedrale.",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Vivace e curioso, come chi passeggia fra i banchi; gusto nel nominare le piazze; alla fine lo sguardo sale, la voce rallenta e si fa solenne."
+  },
+  {
+   "id": "04_facciata",
+   "titolo": "Il bello Domo",
+   "righe": [
+    [
+     "D",
+     "Il duomo domina la collina del Priamàr. Ne abbiamo una descrizione d'epoca: il notaio Ottobono Giordano sale fin quassù, intorno al millecinquecentoventicinque, e racconta quello che vede.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Un bellissimo pavimento di quadri di marmo, bianchi e neri. Quando il sole vi riverbera sopra, non vi si possono fissare gli occhi, tanto risplendono. Otto scalini di marmo. E tre entrate, molto onorate.",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Ammirazione crescente; la citazione del notaio è detta con stupore, come vista per la prima volta."
+  },
+  {
+   "id": "05_coro",
+   "titolo": "Il coro del papa",
+   "righe": [
+    [
+     "D",
+     "Entrando, troviamo tre navate, divise da due file di colonne. E al centro della chiesa, il coro. Gli scavi ne hanno ritrovato la base proprio qui.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Lo commissionarono nel millecinquecento, dividendo la spesa, la città e il cardinale Giuliano della Rovere: il futuro papa Giulio secondo. Il coro esiste ancora. La ricostruzione utilizza le fotografie dei suoi stalli.",
+     [
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Raccolto, solenne, come entrando in chiesa; rivelazione sul nome del futuro papa."
+  },
+  {
+   "id": "06_altare",
+   "titolo": "L'altare maggiore",
+   "righe": [
+    [
+     "D",
+     "Sull'altare maggiore, il grande polittico di Vincenzo Foppa e Ludovico Brea, del millequattrocentonovanta. Anche questo si è salvato.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "P",
+     "Attorno, quattro grosse colonne di marmo, e una cupola con la Vergine e gli apostoli in argento dorato. Giordano scrive che pare vi si apra un paradiso.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Solenne e meravigliato, fino all'incanto sulla parola paradiso."
+  },
+  {
+   "id": "07_battistero",
+   "titolo": "Il battistero e le Recluse",
+   "righe": [
+    [
+     "P",
+     "A sinistra si apre il battistero, con sette altari. Al centro, la vasca del fonte: un antico capitello bizantino, scavato e riusato.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Accanto viveva una comunità di donne, le Recluse. Non avevano, dice Giordano, altra veduta che la marina, e la chiesa.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "I muri del battistero sono stati ritrovati dagli archeologi, nei resti del duomo.",
+     [
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Intimo e raccolto; delicatezza e malinconia per le Recluse."
+  },
+  {
+   "id": "08_loggia",
+   "titolo": "La loggia sul mare",
+   "righe": [
+    [
+     "D",
+     "Dietro l'altare, sul ciglio della rocca, una loggia girava attorno all'abside. Cinque colonne di marmo, aperte sul mare.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Da qui la vista abbraccia tutto il golfo. Dall'isola di Bergeggi, fino al promontorio di Portofino.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Ampio e luminoso, la voce si apre insieme al panorama."
+  },
+  {
+   "id": "09_1528",
+   "titolo": "1528. La resa",
+   "righe": [
+    [
+     "D",
+     "Autunno del millecinquecentoventotto. Savona si arrende a Genova. L'undici novembre comincia la distruzione delle difese.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Le mura davanti alla darsena vengono abbattute, e rovesciate nell'acqua. Il porto viene interrato.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Grave e teso: una sconfitta, colpi secchi, fatalità."
+  },
+  {
+   "id": "10_fortezza",
+   "titolo": "1542. La fortezza",
+   "righe": [
+    [
+     "D",
+     "Il due agosto del millecinquecentoquarantadue Genova apre, proprio su questa altura, il cantiere di una fortezza. Deve difendere la costa. E tenere sotto controllo la città.",
+     [
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Per farle posto viene distrutto un intero quartiere. Il palazzo del vescovo. Il convento di San Domenico. I dieci oratori delle confraternite. Gli ospedali.",
+     [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Il ventiquattro aprile del millecinquecentoquarantatré i savonesi salgono un'ultima volta alla cattedrale, per portare via il Santissimo Sacramento. Il cronista Agostino Abate ricorda le torce accese, e grandi pianti.",
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Duro e implacabile sugli edifici distrutti, elencati uno a uno; poi commosso, trattenuto, per l'ultima salita alla cattedrale."
+  },
+  {
+   "id": "11_vuoto",
+   "titolo": "La cattedrale scompare",
+   "righe": [
+    [
+     "D",
+     "La chiesa resta in piedi ancora per decenni. Profanata, ridotta ad alloggio per i soldati.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Poi, nell'ultimo decennio del secolo, anche ciò che ne rimane viene abbattuto.",
+     [
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Al suo posto, la casa del commissario della cittadella.",
+     [
+      "D"
+     ]
+    ]
+   ],
+   "regia": "Lento, amaro, quasi sottovoce: un addio."
+  },
+  {
+   "id": "12_dopo",
+   "titolo": "Quello che è rimasto",
+   "righe": [
+    [
+     "D",
+     "Nel luglio del milleseicentoquarantotto un fulmine colpisce la polveriera della fortezza. Le cronache contano centinaia di morti, e circa duecento case crollate.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Dal millenovecentocinquantasei gli archeologi scavano sotto la fortezza. E la cattedrale, pietra dopo pietra, riaffiora.",
+     [
+      "D",
+      "D"
+     ]
+    ],
+    [
+     "D",
+     "Il coro, il pulpito, il crocifisso e il fonte sono ancora a Savona, nella cattedrale nuova. Il polittico, in un oratorio della città. Quello che avete visto è un sogno costruito sui documenti. Loro, invece, sono veri. Andate a trovarli.",
+     [
+      "D",
+      "D",
+      "-",
+      "-",
+      "-"
+     ]
+    ]
+   ],
+   "regia": "Drammatico sul fulmine; poi la speranza che cresce con gli scavi; finale caldo e diretto, rivolto a chi ascolta."
+  }
+ ]
+}

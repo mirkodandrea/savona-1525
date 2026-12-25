@@ -10,7 +10,7 @@ Otto capitoli in circa sei minuti, in italiano e in inglese, lungo una giornata 
 
 ## Modalità gioco
 
-Il gioco ha una pagina sua, https://mirkodandrea.github.io/savona-1525/gioco.html: si entra in una città abitata, gente con mestieri, case e orari, e un personaggio da guidare con tastiera, gamepad o tocco. Si corre, si salta da un tetto all'altro, ci si arrampica sugli appigli dei muri, si usano corde, pali, stanghe e una quarantina abbondante di scale a pioli, e si fanno consegne per botteghe, banchi e conventi. Dove girano gli uccelli c'è una torre: dalla cima si disegna quella parte della mappa, e si scende con una fune o con un tuffo nel fieno. Le partite, tre, si salvano da sole nel browser. Il sole intanto fa il suo giro.
+Il gioco ha una pagina sua, https://mirkodandrea.github.io/savona-1525/gioco.html: si entra in una città abitata, gente con mestieri, case e orari, e un personaggio da guidare con tastiera, gamepad o tocco. Si corre, si salta da un tetto all'altro, ci si arrampica sugli appigli dei muri, si usano corde, pali, stanghe e una quarantina abbondante di scale a pioli, e si fanno consegne per botteghe, banchi e conventi. Dove girano le rondini c'è una torre: dalla cima si disegna quella parte della mappa, e si scende con una fune o con un tuffo nel fieno. Le consegne delle zone già scoperte si possono fare nell'ordine che si vuole. La bussola gira con lo sguardo; la mappa grande si sposta e si ingrandisce anche dal gamepad, e ci si può mettere un segnaposto. Le partite, tre, si salvano da sole nel browser; «Nuovo gioco» occupa un posto libero. Il sole intanto fa il suo giro.
 
 ## Caricamento
 
@@ -19,3 +19,61 @@ La città arriva a pezzi, prima quelli vicini. Alla seconda visita i file già s
 ## Filmato
 
 Il filmato di sfondo si rigira da solo con `strumenti/gira.mjs` (Chrome, `npm i playwright-core`) e si monta con `strumenti/monta.sh` (ffmpeg).
+
+## Novità della 2.5
+
+- Rondini al posto delle taccole, con modello, volo e voci nuovi.
+- Bussola che ruota con lo sguardo; mappa grande da esplorare e ingrandire col gamepad, con segnaposto.
+- Consegne in qualunque ordine nelle zone scoperte.
+- «Nuovo gioco» in un posto libero.
+- Animazioni del personaggio riviste e una piccola introduzione al gioco.
+- Nella corsa, più inerzia nelle curve.
+- Corrette le braccia della gente quando parla.
+- Menu di pausa e pad PS5 migliorati.
+- Qualche blocco in meno durante il gioco.
+- Nel tour, gabbiani e campane più bassi.
+
+## Sorgenti
+
+La cartella [`sorgenti/`](sorgenti/) ha la stessa struttura del progetto. Resta nel repository ma non viene pubblicata sul sito.
+
+- `web/src/` il codice del visore e del gioco, con le pagine `web/*.html` e `web/sw.js`.
+- `generatore/` la geometria procedurale in Python e gli script che ricavano il resto (vie, passi, scale, corde, consegne, mappa, voci, musica), con le immagini generate che usano.
+- `scene/` il copione e la regia del tour e le consegne del gioco, in file di testo (guida in `scene/LEGGIMI.md`).
+- `nave/` la caracca del tour.
+- `strumenti/` filmato, montaggio e prove.
+- `ricerca/` e `riferimenti/` appunti sulle fonti, ritagli delle foto, scansioni delle rocce.
+- `LEGGIMI.md` spiega com'è fatto il progetto pezzo per pezzo; `costruisci.sh`, `genera.sh` e `deriva.sh` sono gli script di costruzione.
+
+I ritagli in `riferimenti/derivate/` vengono da foto di Wikimedia Commons: autore e licenza di ciascuno sono nel file `crediti.json` accanto, e quelli da foto CC BY-SA restano CC BY-SA. I contorni delle isole usati in `generatore/lontano.py` e i punti di controllo in `ricerca/vie_piazze.json` vengono da © OpenStreetMap contributors.
+
+### Ricompilare la pagina
+
+Servono Node e Python 3. I modelli, le texture, i suoni e il filmato sono quelli già nella radice del repository. Partendo dalla radice:
+
+```sh
+cp -R data tex suoni film tour sorgenti/web/
+cd sorgenti
+npm install --no-save three@0.188.0 n8ao@2.1.2 postprocessing@6.39.6 three-mesh-bvh@0.10.1 esbuild@0.28.2
+export NM="$PWD/node_modules" NODE_PATH="$PWD/node_modules"
+cd web
+node ../generatore/scena.mjs && node ../generatore/scena_gioco.mjs
+"$NM/.bin/esbuild" src/operaio.js --bundle --format=esm --minify --outfile=operaio.js
+"$NM/.bin/esbuild" src/main.js --bundle --format=esm --minify --outfile=app.js
+"$NM/.bin/esbuild" src/variabili.css src/interfaccia.css --minify --target=chrome105,safari15.4,firefox121 --outdir=.
+python3 ../generatore/pagine.py scena.html gioco.html
+python3 -m http.server 8525
+```
+
+Poi si apre http://localhost:8525.
+
+### Che cosa manca
+
+`costruisci.sh` intero, `genera.sh` e `deriva.sh` rifanno anche modelli e dati, e da un clone pulito non arrivano in fondo. Non sono pubblicati:
+
+- la cache della generazione, compresi i modelli `.glb` e il rilievo del terreno (`dem.npz`) e dell'orizzonte (`generatore/geo/lontano.npz`);
+- i file generati `.npz`, `.glb`, `.blend` (piante scansionate, botteghe e insegne di Blender, caracca);
+- le foto originali di `riferimenti/foto/` (restano l'elenco e gli indirizzi in `crediti.json`) e le immagini di studio di `ricerca/`;
+- i materiali di terzi da scaricare a parte: scansioni di [Poly Haven](https://polyhaven.com), catture di movimento della [Carnegie Mellon](http://mocap.cs.cmu.edu), movimenti di Quaternius, pezzi di MakeHuman per i corpi.
+
+Le voci del tour si rifanno solo con una chiave propria del servizio di sintesi, passata nell'ambiente.

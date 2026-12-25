@@ -1,0 +1,584 @@
+# Savona, 1525: il tour. Come si legge e si cambia: scene/LEGGIMI.md
+
+stile freddo contrasto 1.08; vignetta 0.48; grana 0.06
+
+
+# ———————————————————————————————————————————————
+capitolo n1_mare
+titolo Dal mare | From the sea
+nota Ipotesi: profilo della rocca, vegetazione, altezze degli edifici, forma della caracca
+vicina 0
+durata 30
+attacco 15
+
+ripresa dalla nave, volo arrivo
+  camera -24 1.5 12.5 > -27 1.9 13.5 > -34 8 15.5 > -43 18 17 > -51 26 17 > -57 30 15 > -61 32 12 > -63 33 9 > -64 33 6
+  guarda 7 4.5 0 > 8 6 0
+  verso 221 16 -567 fra 0.1 e 0.5
+  ora 4.8 > 5.8
+  caldo 0.45 > 0.25
+  esposizione -0.3 > 0.1
+  colore 1.02 > 1.14
+  contrasto 1.06 > 1.05
+  nebbia 0.7 > 0.35
+    +6.08 arrivo: camera 533 4 -392 guarda 221 18 -567
+    +9.96 arrivo: camera 505 9 -420 guarda 221 18 -567
+    +12.72 arrivo: camera 475 11.8 -444.5 guarda 221 17.5 -567
+    +16.05 arrivo: camera 437 13 -472 guarda 221 16 -567
+    +19.12 arrivo: camera 401 12.7 -495.8 guarda 221 14.5 -567
+    +22.58 arrivo: camera 360 11.5 -522 guarda 221 13.5 -567
+    +26.52 arrivo: camera 312 10 -549 guarda 221 12.5 -567
+    +29.53 arrivo: camera 279 10.5 -565 guarda 221 12.5 -567
+    +30.64 arrivo: camera 268 14.5 -564 guarda 220 13.5 -566
+
+libero
+  «È l’alba di un giorno di primavera del 1525, a Savona.» | “It is dawn on a spring day in 1525, in Savona.”
+
+libero
+  «Se conoscete Savona, forse stenterete a riconoscerla.» | “If you know Savona, you may struggle to recognise it.”
+
+documentato
+  «Un punto fermo, però, c’è: la Torretta, di guardia sul porto, ancora oggi simbolo della città.» | “There is one fixed point, though: the Torretta, watching over the harbour, still the symbol of the city.”
+
+
+# ———————————————————————————————————————————————
+capitolo n2_porto
+titolo In porto | In the harbour
+nota Ipotesi: parte alta della Torretta, barche, gru e merci sulle banchine
+vicina 6
+durata 24
+attacco 2
+pausa 1.6
+zero arrivo
+
+ripresa volo arrivo, senza stacco
+  ora 5.8 > 7.8
+  caldo 0.25 > 0.04
+  esposizione 0.1 > 0
+  colore 1.12 > 1
+  contrasto 1.04 > 1
+  nebbia 0.35
+    +1.2 arrivo: camera 262 27 -547 guarda 205 15 -551
+
+studiosi
+  «Dietro la Torretta si apre il porto.» | “Behind the Torretta, the harbour opens.”
+    +1.9 arrivo: camera 252 41 -508 guarda 178 5 -470
+  «Nella stiva della caracca che ci ha preceduti potrebbe esserci del grano,» | “In the hold of the carrack ahead of us there might be grain,”
+    +1.72 arrivo: camera 228 38 -468 guarda 157 3 -441
+    +4.32 arrivo: camera 195 20 -443 guarda 146 6 -437
+  «come quello che i marinai baschi portavano fin qui dalla Sicilia.» | “like the grain Basque sailors carried here from Sicily.”
+    +1.4 arrivo: camera 168 8.5 -435.5 guarda 142 5.6 -435.2
+    +3.2 arrivo: camera 150 5.1 -434.4 guarda 139 5.4 -434.8
+    +4.2 arrivo: camera 142.6 5.4 -435.1 guarda 133.5 5.5 -434
+    +4.95 arrivo: camera 139.4 5.7 -434.9 guarda 132 5.6 -430.6
+    +5.6 arrivo: camera 137.0 6 -433.4 guarda 128 5.7 -427.6
+
+documentato
+  «Oltre la porta si apre piazza Colombo.» | “Beyond the gate lies Piazza Colombo.”
+    +0.52 arrivo: camera 135.8 6.3 -430.1 guarda 124.5 5.9 -426.8
+  «Qui, in questo spazio lungo e stretto, i mulattieri attendono le merci appena sbarcate.» | “Here, in this long and narrow space, the muleteers wait for goods just landed.”
+    +0.53 arrivo: camera 129 6.8 -429 guarda 116 6.1 -429.5
+    +4.33 arrivo: camera 120.5 7.3 -430 guarda 106 6.5 -430.8
+
+
+# ———————————————————————————————————————————————
+capitolo n3_brandale
+titolo Le torri e le piazze | Towers and squares
+nota Ipotesi: altezze delle torri, banchi, logge
+vicina 7
+durata 40
+attacco 2
+
+ripresa volo arrivo, senza stacco
+  ora 7.8 > 9.2
+  zoom 1 > 1.25
+  fuoco 0.6
+    +0.68 arrivo: camera 112 7.6 -431.6 guarda 98 9 -430
+
+documentato
+  «Alzando lo sguardo dai vicoli si vedono torri ovunque: Savona ne è piena.» | “Look up from the lanes and there are towers everywhere: Savona is full of them.”
+    +0.1 gabbiani 0.1
+    +0.3 arrivo: camera 112.5 12 -430.4 guarda 97 15 -429
+    +2 arrivo: camera 113.5 27 -429 guarda 88 29 -400
+    +2.5 gabbiani 0.3
+    +3.9 arrivo: camera 114.5 42 -421 guarda 78 41 -345
+  «Una ci è ancora familiare: la torre del Brandale.» | “One is still familiar to us: the tower of the Brandale.”
+    +1 arrivo: camera 115.5 47 -408 guarda 75 45 -332
+    +3 arrivo: camera 113 49 -390 guarda 75 46 -332
+
+  ripresa
+    camera 92 9.6 -331.6 > 90 9.2 -330.6
+    guarda 77 11.5 -328 > 77 8.8 -327.4
+    ora 9.4
+    zoom 1 > 1.1
+    fuoco 0.5
+    esposizione 0.2
+
+documentato
+  «Sotto i suoi archi si gioca a carte e a dadi.» | “Beneath its arches they play at cards and dice.”
+    +0.1 gabbiani 0.25
+    +1.5 gabbiani 0.08
+
+  ripresa
+    camera 81.1 9.85 -462.4 > 80.2 9.75 -463.2
+    guarda 75.4 8.35 -466.4 > 75.2 8.4 -466.1
+    ora 9.9
+    zoom 1
+    fuoco 0.3
+    esposizione 0.1
+  «Poco lontano, in piazza della Maddalena, i nobili riservano al gioco un’intera loggia.» | “Not far off, in Piazza della Maddalena, the nobles keep a whole loggia for gaming.”
+
+  ripresa
+    camera 61 9.95 -490.2 > 60.4 9.85 -489.8
+    guarda 58.2 8.35 -484.6 > 58 8.45 -484.4
+    ora 9.9
+    zoom 1
+    fuoco 0.3
+    esposizione 0.4
+  «Ne hanno una seconda per la conversazione.» | “They have a second one for conversation.”
+    +2.88 sole 10.2
+    +3.18 salita: camera 40 30 -505 guarda 70 8 -465
+    +3.3 abbaglio 0
+
+  ripresa volo salita
+    ora 10.4
+    fuoco 0.5
+    caldo 0.08
+    mano 0.3 > 1.7
+
+documentato
+  «A descrivere queste abitudini è un savonese, Giovanni Agostino Abate.» | “These habits are described by a man of Savona, Giovanni Agostino Abate.”
+    +0.6 gabbiani 0.08
+    +2.2 salita: camera 27 82 -492 guarda 80 4 -440
+    +2.4 abbaglio 0.5
+    +2.6 gabbiani 0.42
+    +4.9 salita: camera 18 150 -430 guarda 88 0 -404
+  «Nella sua cronaca conta cinque piazze: Maddalena, Colombo, Erbe, Brandale e Pesci.» | “His chronicle counts five squares: Maddalena, Colombo, Erbe, Brandale and Pesci.”
+    +2.35 salita: camera 18 183 -376 guarda 90 0 -386
+    +2.55 targa Maddalena quota 7.5 contorno 46.5 -488.5, 54.5 -482, 61.5 -482.5, 62.5 -474.5, 73.5 -470, 69 -459.5, 68 -450, 58 -449, 55 -454
+    +3.25 targa Colombo quota 5 contorno 103.5 -439, 141.5 -429, 140.5 -419.5, 101 -429.5
+    +3.95 targa Erbe quota 5.5 contorno 115.5 -360, 144 -364, 145.5 -346, 121 -334, 117.5 -338.5
+    +4.55 targa Brandale quota 6.5 contorno 66 -343, 92 -345.5, 96.5 -333.5, 92 -321.5, 73 -322
+    +5.35 targa Pesci quota 3.5 contorno 157.5 -292.5, 175 -297.5, 186 -275, 165 -267.5
+    +5.95 salita: camera 23 186 -366 guarda 91 0 -382
+    +6.25 via le targhe
+
+documentato
+  «Ma nella primavera del 1525, in cima al Priamàr,» | “But in the spring of 1525, on top of the Priamàr,”
+    +0.06 slancio 0
+    +0.21 salita: camera 25.04 183.05 -366.65 guarda 91 0.17 -380.19
+    +0.71 salita: camera 28.9 177.31 -367.84 guarda 91 0.5 -376.74
+    +1.21 salita: camera 34.24 169.06 -369.36 guarda 91 0.96 -371.92
+    +1.71 salita: camera 39.61 160.32 -370.7 guarda 91 1.45 -367.01
+    +1.71 slancio 0.45
+    +2.2 abbaglio 0.5
+    +2.21 salita: camera 44.81 151.44 -371.72 guarda 91 1.93 -362.22
+    +2.71 salita: camera 49.81 142.41 -372.39 guarda 91 2.41 -357.53
+    +3.21 salita: camera 54.61 133.25 -372.63 guarda 91 2.9 -352.95
+  «dove oggi sorge la fortezza, ce n’è ancora una sesta.» | “where the fortress stands today, there is still a sixth.”
+    +0.16 salita: camera 59.19 123.98 -372.41 guarda 90.96 3.4 -348.44
+    +0.66 salita: camera 63.54 114.62 -371.67 guarda 90.84 3.94 -343.9
+    +1.16 salita: camera 67.63 105.21 -370.39 guarda 90.65 4.49 -339.42
+    +1.2 campane 0
+    +1.66 salita: camera 71.48 95.77 -368.61 guarda 90.43 5.02 -335.12
+    +2.16 salita: camera 75.06 86.34 -366.35 guarda 90.22 5.49 -331.08
+    +2.2 gabbiani 0.42
+    +2.6 campane 0.22
+    +2.66 salita: camera 78.37 76.93 -363.62 guarda 90.05 5.88 -327.4
+    +3.16 salita: camera 81.4 67.56 -360.43 guarda 89.95 6.15 -324.2
+    +3.66 salita: camera 84.06 58.4 -356.79 guarda 89.88 6.36 -321.53
+    +3.7 abbaglio 0.1
+    +4.16 salita: camera 86.26 49.56 -352.71 guarda 89.83 6.53 -319.16
+
+documentato
+  «Quando Abate scriverà, sarà già scomparsa.» | “By the time Abate writes, it will be gone.”
+    +0.15 salita: camera 87.98 41.1 -348.2 guarda 89.77 6.69 -316.85
+    +0.15 slancio 0.6
+    +0.65 salita: camera 89.25 33.02 -343.31 guarda 89.69 6.85 -314.38
+    +1.15 salita: camera 90.08 25.36 -338.1 guarda 89.58 7.03 -311.56
+    +1.5 campane 0.32
+    +1.65 salita: camera 90.55 18.34 -332.35 guarda 89.33 7.22 -308.31
+    +1.7 gabbiani 0.1
+    +2.15 salita: camera 90.65 12.44 -325.74 guarda 88.95 7.41 -304.73
+    +2.65 salita: camera 90.32 8.57 -318.03 guarda 88.5 7.6 -300.96
+    +3.15 salita: camera 89.56 7.86 -309.64 guarda 87.88 7.68 -294.74
+    +3.65 salita: camera 88.57 7.94 -301.22 guarda 87.98 7.63 -286.26
+    +4.15 salita: camera 87.87 7.91 -292.78 guarda 87.58 7.66 -277.79
+
+
+# ———————————————————————————————————————————————
+# tuffo: dal volo sulle cinque piazze dentro la via che sale al duomo, a quota d’uomo, fino al marmo
+capitolo n4_marmo
+titolo Lo bello Domo | The beautiful cathedral
+nota Ipotesi: rosone, sculture dei portali, lunette dipinte
+vicina 1
+durata 36
+attacco 4
+zero salita
+
+ripresa volo salita, senza stacco
+  ora 12
+  zoom 1 > 1.12
+  fuoco 0.4
+  caldo 0.08
+  mano 1.7 > 1
+    +0 sole 10.6
+    +0.00 salita: camera 87.92 7.88 -284.3 guarda 87.22 7.78 -269.32
+    +0.00 slancio 0.8
+    +0.50 salita: camera 87.5 7.93 -275.83 guarda 86.45 8 -260.88
+    +1.00 salita: camera 87.1 8.08 -267.37 guarda 84.47 8.3 -252.64
+    +1.50 salita: camera 86.11 8.31 -258.95 guarda 82.49 8.67 -244.4
+    +2.00 salita: camera 83.96 8.63 -250.76 guarda 80.09 9.09 -236.27
+    +2.50 salita: camera 82.02 9.01 -242.52 guarda 77.46 9.56 -228.21
+    +3.00 salita: camera 79.48 9.44 -234.44 guarda 75.13 10.09 -220.05
+    +3.50 salita: camera 76.89 9.92 -226.38 guarda 73.01 10.67 -211.85
+
+documentato
+  «Di questa piazza ci resta la descrizione di un uomo» | “Of this square we have the description of a man”
+    +0.00 salita: camera 74.66 10.47 -218.22 guarda 70.87 11.27 -203.64
+    +0.50 salita: camera 72.54 11.05 -210.03 guarda 68.25 11.85 -195.58
+    +1.00 salita: camera 70.34 11.64 -201.86 guarda 65.38 12.51 -187.6
+    +1.50 salita: camera 67.64 12.24 -193.84 guarda 62.3 13.31 -179.7
+    +2.00 salita: camera 64.71 12.92 -185.92 guarda 59.81 14.2 -171.59
+    +2.50 salita: camera 61.75 13.73 -178.02 guarda 56.48 15.01 -163.94
+    +3.00 salita: camera 59.24 14.57 -169.96 guarda 52.8 15.49 -157.69
+    +3.50 salita: camera 55.59 15.31 -162.36 guarda 49.52 15.82 -152.25
+  «che l’ha attraversata proprio in quegli anni.» | “who walked across it in those very years.”
+    +0.25 sole 11.8
+    +0.25 salita: camera 51.24 16.04 -155.11 guarda 46.41 16.15 -147.18
+    +0.3 campane 0.45
+    +0.75 salita: camera 46.87 16.89 -147.9 guarda 42.83 16.55 -142.28
+    +1.25 salita: camera 41.81 17.78 -141.18 guarda 37.88 17.02 -137.76
+    +1.75 salita: camera 35.28 18.55 -135.84 guarda 31.5 17.69 -133.19
+    +2.25 salita: camera 28.28 19.37 -131.12 guarda 24.35 18.58 -128.63
+    +2.75 salita: camera 21.32 20.33 -126.39 guarda 17.82 19.6 -123.23
+    +3.25 salita: camera 15.06 21.28 -120.75 guarda 11.25 20.3 -117.89
+  «Era un notaio, Ottobono Giordano.» | “He was a notary, Ottobono Giordano.”
+    +0.40 salita: camera 8.2 21.74 -115.79 guarda 4.52 20.62 -112.76
+    +0.90 salita: camera 2.11 22.12 -109.97 guarda -0.34 21.21 -105.87
+    +1.40 salita: camera -1.79 22.85 -102.5 guarda -3.37 22.01 -97.95
+    +1.90 salita: camera -4.46 23.62 -94.49 guarda -5.86 22.68 -89.84
+    +2.40 salita: camera -6.86 24.21 -86.38 guarda -8.17 23.2 -81.69
+    +2.90 salita: camera -9.1 24.71 -78.22 guarda -10.36 23.71 -73.5
+
+documentato
+  «A colpirlo fu la luce.» | “What struck him was the light.”
+    +0.15 slancio 0.8
+    +0.25 salita: camera -11.28 25.24 -70.04 guarda -12.52 24.25 -65.3
+    +0.4 gabbiani 0.08
+    +0.55 abbaglio 0
+    +0.75 salita: camera -13.34 25.75 -62.03 guarda -14.49 24.68 -57.25
+    +1.25 sole 12.4
+    +1.25 salita: camera -14.89 26.05 -55.41 guarda -15.75 24.87 -50.55
+    +1.3 campane 0.7
+    +1.75 salita: camera -15.7 26.17 -50.84 guarda -15.9 24.9 -45.94
+    +2.15 salita: camera -16.02 26.2 -48.3 guarda -15.77 24.9 -43.37
+    +2.35 slancio 0
+
+documentato
+  «Il marmo bianco e nero che riveste la piazza, scrive Giordano,» | “The black and white marble that covers the square, Giordano writes,”
+    +0.13 abbaglio 0.15
+    +1.33 salita: camera -17.2 27.6 -42 guarda -17.4 26 -38.6
+    +3.33 abbaglio 0.2
+    +3.93 salita: camera -18.4 27.6 -39.4 guarda -18.75 26 -38.2
+  «al sole risplende tanto che a stento si riesce a tenervi lo sguardo.» | “shines so brightly in the sun that the eye can hardly bear it.”
+    +0.15 abbaglio 0.5
+    +2.15 salita: camera -19.6 27.55 -38 guarda -19.9 26 -36.85
+    +2.65 abbaglio 0.5
+    +3.1 sole 12.8
+    +4.25 salita: camera -23 27.5 -35.6 guarda -22.2 26 -32.4
+    +4.45 abbaglio 0.12
+
+ripresa volo salita, senza stacco
+  ora 13
+  zoom 1.12 > 0.68
+  fuoco 0.2
+  caldo 0.08
+  mano 1
+
+libero
+  «Poi si alzano gli occhi, ed ecco Santa Maria: la cattedrale di Savona.» | “Then you look up, and there is Santa Maria: the cathedral of Savona.”
+    +0.4 salita: camera -26 27.4 -34.2 guarda -21.5 26.9 -26
+    +1.3 gabbiani 0.2
+    +1.37 abbaglio 0
+    +2.17 sole 15.3
+    +2.2 campane 1
+    +2.3 salita: camera -29.6 27.6 -34 guarda -13.6 34.6 -13.6
+    +4.77 salita: camera -27.4 27.7 -30.4 guarda -14 33 -14
+
+ripresa volo salita, senza stacco
+  ora 15.3
+  zoom 0.68 > 1
+  fuoco 0.7
+  caldo 0.08
+  mano 1
+
+documentato
+  «Giordano si sofferma perfino sul numero dei gradini.» | “Giordano even dwells on the number of its steps.”
+    +1.45 salita: camera -21.77 27.64 -23.44 guarda -16.18 27.9 -16.36
+    +3.85 salita: camera -18.65 27.7 -19.38 guarda -13.16 29 -13.02
+
+documentato
+  «Otto, tutti di marmo.» | “Eight, all of marble.”
+    +0.93 abbaglio 0
+    +1 campane 0.9
+    +1 gabbiani 0.12
+    +1.33 salita: camera -16.31 28.45 -16.5 guarda -8.46 29.9 -7.82
+    +3.03 salita: camera -14.1 28.98 -14.05 guarda -3.09 30.7 -1.89
+
+
+# ———————————————————————————————————————————————
+capitolo n5_dentro
+titolo Dentro Santa Maria | Inside Santa Maria
+nota Ipotesi: affreschi, soffitto, disposizione degli stalli, volta del battistero
+vicina 2
+durata 42
+attacco 2.5
+
+ripresa volo salita, senza stacco
+  ora 15.8
+  zoom 1 > 1.3
+  fuoco 0.7 > 0.9
+  caldo 0.08 > 0.12
+  polvere 1 > 1.5
+    +0.28 abbaglio -0.3
+    +1 campane 0.45
+    +1.78 salita: camera -11.34 29.05 -11.15 guarda 4.29 31.4 6.28
+
+studiosi
+  «Al centro della navata, le due file di colonne incorniciano il coro.» | “In the middle of the nave, the two rows of columns frame the choir.”
+    +3.98 abbaglio -0.3
+    +4.08 salita: camera -6.64 29.3 -6.1 guarda 13.68 31.8 16.66
+  «È qui che, secoli più tardi, gli archeologi ne ritroveranno la base.» | “It is here that, centuries later, archaeologists will find its base.”
+    +0.6 campane 0.25
+    +0.6 gabbiani 0
+    +5 campane 0
+    +5.3 abbaglio 0
+
+  ripresa
+    camera duomo(27 1.4 2.95) > duomo(34 1.4 2.95)
+    guarda duomo(30.5 -3.6 2.9) > duomo(37.5 -3.6 2.9)
+    ora 15.9 > 16
+    luce_sala 1.9
+    zoom 1.2 > 1.4
+    fuoco 1.9
+    caldo 0.18
+
+documentato
+  «Gli stalli di legno intarsiato si sono conservati.» | “The stalls of inlaid wood have survived.”
+    +0.13 sole 15.85
+    +0.18 salita: camera -1.75 29.65 -0.4 guarda 17.71 31.8 21.12
+
+documentato
+  «Ancora oggi si possono ammirare nel duomo di Savona.» | “You can still admire them today, in Savona’s cathedral.”
+
+  ripresa
+    camera duomo(40.5 0 3.2) > duomo(44.6 0 3.4)
+    guarda duomo(51.3 0 4.6) > duomo(51.3 0 4.4)
+    ora 16.8 > 16.9
+    zoom 1.6 > 1
+    fuoco 1.7
+    caldo 0.05 > 0.3
+    polvere 1.2
+
+documentato
+  «Anche il polittico sull’altare maggiore,» | “The polyptych on the high altar, too,”
+  «opera di Vincenzo Foppa e Ludovico Brea, è giunto fino a noi.» | “the work of Vincenzo Foppa and Ludovico Brea, has come down to us.”
+
+  ripresa
+    camera duomo(23.5 6 1.85) > duomo(23.5 10.6 2)
+    guarda duomo(23.5 16 1.6) > duomo(23.5 16.5 1.4)
+    ora 14 > 14.1
+    zoom 1 > 1.45
+    fuoco 1.8
+    esposizione -0.25 > 0
+
+studiosi
+  «Nel battistero, la forma della vasca rivela qualcosa della sua storia.» | “In the baptistery, the shape of the font reveals something of its past.”
+  «È un antico capitello bizantino, scavato per accogliere l’acqua del battesimo.» | “It is an ancient Byzantine capital, hollowed out to hold the water of baptism.”
+
+
+# ———————————————————————————————————————————————
+capitolo n6_loggia
+titolo La loggia | The loggia
+nota Ipotesi: disegno dei capitelli
+vicina 3
+durata 24
+attacco 1.6
+
+ripresa
+  camera duomo(26.4 16.8 1.8) > duomo(25 17.3 1.9)
+  guarda duomo(18.4 15.6 2.2) > duomo(18 15.6 2.4)
+  ora 14.4 > 14.5
+  zoom 1.1 > 1.5
+  fuoco 1.5
+
+documentato
+  «Accanto al battistero viveva una piccola comunità di donne, le Recluse.» | “Beside the baptistery lived a small community of women, the Recluses.”
+
+  ripresa
+    camera duomo(68 5 5) > duomo(71 6 5.4)
+    guarda duomo(130 34 -6) > duomo(130 28 -6)
+    ora 16.8
+    zoom 1 > 1.15
+    caldo 0.15
+  «Dalle loro stanze, racconta Giordano, si vedevano soltanto la chiesa e il mare.» | “From their rooms, Giordano tells us, they could see only the church and the sea.”
+
+  ripresa
+    camera duomo(84 -16 2) > duomo(82 2 4) > duomo(76 20 9)
+    guarda duomo(58 0 3.5) > duomo(58 0 3.5) > duomo(59 -4 5)
+    ora 17.6
+    zoom 1.15 > 1
+    fuoco 0.2
+    caldo 0.1 > 0.32
+    esposizione -0.25 > -0.12
+    rollio -1.5 > 1
+    mano 0.5
+
+documentato
+  «Qui, dietro l’altare maggiore,» | “Here, behind the high altar,”
+  «appena cinque colonne di marmo separano la loggia dal mare aperto.» | “just five marble columns stand between the loggia and the open sea.”
+
+
+# ———————————————————————————————————————————————
+capitolo n7_novembre
+titolo Novembre | November
+vicina 6
+durata 58
+attacco 2
+
+ripresa
+  camera duomo(68 16 11) > duomo(66 18 12)
+  guarda 300 14 -190 > 380 8 -250
+  ora 17.9
+  zoom 1.3 > 1.7
+  caldo 0.15
+
+libero
+  «Dalla loggia si distingue l’imboccatura del porto, la stessa da cui siamo entrati.» | “From the loggia you can make out the harbour mouth, the same one we came in by.”
+
+  ripresa stile freddo
+    camera 575 9 -322 > 545 6 -338
+    guarda 330 10 -372 > 300 10 -372
+    ora 18.3
+    zoom 1 > 1.15
+    caldo 0
+    colore 0.92
+
+documentato
+  «Fra pochi mesi, il 15 novembre del 1525, la attraverseranno tre vecchie navi.» | “In a few months, on the 15th of November 1525, three old ships will pass through it.”
+  «Le manda Genova, cariche di pietre.» | “Genoa sends them, loaded with stones.”
+
+  ripresa stile freddo
+    camera 330 20 -420 > 285 14 -400
+    guarda 160 12 -380 > 155 12 -385
+    ora 18.5
+    zoom 1 > 1.3
+    caldo -0.08
+    colore 0.86
+
+documentato
+  «Abate racconta che i genovesi le fanno affondare, tutte e tre, nel punto migliore del porto.» | “Abate tells how the Genoese sink them, all three, in the best part of the harbour.”
+
+  ripresa stile freddo
+    camera 545 15 -352 > 528 12 -338
+    guarda 480 5 -275 > 470 5 -280
+    ora 18.6
+    zoom 1.1 > 1.3
+    caldo -0.1
+    colore 0.82
+
+documentato
+  «Nei mesi successivi demoliscono il molo.» | “In the months that follow, they tear down the pier.”
+
+  ripresa stile freddo
+    camera 228 3.4 -330 > 205 3.6 -372
+    guarda 165 5 -440 > 150 6 -450
+    ora 18.7
+    zoom 1.1 > 1.5
+    caldo -0.12
+    colore 0.78
+    mano 1.4
+  «E dopo la resa di Savona, nel 1528, finiscono in acqua anche le macerie delle mura.» | “And after Savona surrenders, in 1528, the rubble of the walls goes into the water too.”
+
+  ripresa stile freddo
+    camera -190 62 -40 > -150 58 -90
+    guarda -20 22 -80 > -5 20 -100
+    ora 18.3
+    zoom 1 > 1.3
+    caldo -0.1
+    colore 0.76
+
+documentato
+  «Nel 1542, per far posto alla fortezza, Genova comincia a demolire il quartiere del Priamàr.» | “In 1542, to make room for the fortress, Genoa begins to demolish the Priamàr quarter.”
+
+  ripresa stile freddo
+    camera duomo(42.8 0 3.6) > duomo(30 0 3.6) > duomo(12 0 3.2)
+    guarda duomo(52 0 4) > duomo(50 0 4.5)
+    ora 19.2
+    zoom 1.5 > 1
+    caldo 0 > 0.12
+    colore 0.85
+    esposizione 0 > -0.35
+    fuoco 1.4
+
+documentato
+  «Il 24 aprile dell’anno seguente i savonesi salgono alla cattedrale» | “On the 24th of April of the following year, the people of Savona climb to the cathedral”
+  «per portare via il Santissimo Sacramento.» | “to carry away the Blessed Sacrament.”
+
+documentato
+  «Di quel giorno Abate ricorda le torce accese e i grandi pianti.» | “Of that day, Abate remembers the burning torches and the great weeping.”
+
+
+# ———————————————————————————————————————————————
+capitolo n8_ritorno
+titolo Il ritorno | The return
+vicina 0
+durata 28
+attacco 2.5
+
+ripresa stile freddo
+  camera duomo(-60 -40 16) > duomo(-52 -28 17)
+  guarda duomo(20 0 9) > duomo(22 0 10)
+  ora 18.5
+  zoom 1.3 > 1.05
+  colore 0.85
+
+documentato
+  «La chiesa resterà in piedi ancora per decenni, fino alla fine del Cinquecento.» | “The church will stand for decades yet, until the end of the sixteenth century.”
+
+  ripresa
+    camera duomo(24 0 3) > duomo(19 0 2.8)
+    guarda duomo(0 0 3.6) > duomo(0 0 3.2)
+    ora 17.6
+    zoom 1.3 > 1.1
+    caldo 0.15
+    polvere 1.6
+
+libero
+  «Davanti al coro, oggi, è ancora possibile immaginare la luce» | “Before the choir, today, you can still imagine the light”
+  «che entrava dalle tre porte aperte sul Priamàr.» | “that came in through three doors open onto the Priamàr.”
+
+  ripresa
+    camera duomo(-11 0 1.6) > duomo(-20 0 5) > duomo(-36 -5 15)
+    guarda duomo(0 0 1.5) > duomo(-2 0 1) > duomo(-3 0 1)
+    ora 16.6
+    zoom 1.2 > 1
+    caldo 0.12
+    esposizione 0.18 > 0
+
+libero
+  «Cinque secoli fa, oltre le porte della chiesa,» | “Five centuries ago, beyond the church doors,”
+  «otto gradini più in basso, la piazza risplendeva al sole.» | “eight steps below, the square blazed in the sun.”
+
+  ripresa
+    camera 150 38 140 > 215 46 190 > 300 58 260
+    guarda 6 34 0 > 10 30 -60
+    ora 18.75
+    zoom 1.35 > 1
+    caldo 0.15 > 0.38
+    colore 0.95 > 1.06
+    vignetta 0.32
+
+libero
+  «Quello che avete visto è frutto di documenti storici e, dove non bastavano, di un pizzico di fantasia.» | “What you have seen comes from historical documents and, where they fell short, from a touch of imagination.”

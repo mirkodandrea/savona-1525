@@ -1,0 +1,3232 @@
+{
+ "coordinate": "px pianta del progetto, 2 px = 1 m; indici da 0",
+ "gradi": "D attestato entro il 1542 (anche tramite studio che cita il documento datato); P attestato poco dopo, senza data precisa, o tracciato superstite; I ipotesi",
+ "trasformazione": {
+  "tipo": "similitudine (scala, rotazione, traslazione)",
+  "origine": "lat 44.3072 lon 8.4840; x = metri verso est, y = metri verso sud",
+  "matrice_riga": [
+   [
+    1.86418,
+    0.57857
+   ],
+   [
+    -0.57857,
+    1.86418
+   ],
+   [
+    555.58201,
+    911.71604
+   ]
+  ],
+  "scala_px_per_m": 1.9519,
+  "rotazione_gradi": 17.24,
+  "rms_m": 7.0,
+  "max_m": 11.8,
+  "rms_esclusione_singola_m": 10.2,
+  "max_esclusione_singola_m": 18.0,
+  "punti": [
+   {
+    "nome": "Torretta della Quarda",
+    "osm_m": [
+     83.7,
+     -283.7
+    ],
+    "px": [
+     862,
+     436
+    ],
+    "residuo_m": 7.2
+   },
+   {
+    "nome": "Torre del Brandale",
+    "osm_m": [
+     4.6,
+     0.7
+    ],
+    "px": [
+     570,
+     905
+    ],
+    "residuo_m": 6.2
+   },
+   {
+    "nome": "Porta Bellaria (sbocco O via Untoria)",
+    "osm_m": [
+     -206.0,
+     99.0
+    ],
+    "px": [
+     92,
+     985
+    ],
+    "residuo_m": 11.8
+   },
+   {
+    "nome": "Maddalena: via Pia x via dei Sacco",
+    "osm_m": [
+     -47.0,
+     -121.0
+    ],
+    "px": [
+     541,
+     650
+    ],
+    "residuo_m": 4.7
+   },
+   {
+    "nome": "via dei Sacco x Orefici x Quarda sup.",
+    "osm_m": [
+     -8.0,
+     -118.0
+    ],
+    "px": [
+     603,
+     690
+    ],
+    "residuo_m": 3.3
+   },
+   {
+    "nome": "via Aonzo x via Pia (capo nord)",
+    "osm_m": [
+     -140.0,
+     -192.0
+    ],
+    "px": [
+     425,
+     470
+    ],
+    "residuo_m": 9.8
+   },
+   {
+    "nome": "via Aonzo x Vacciuoli (capo sud)",
+    "osm_m": [
+     -97.0,
+     -22.0
+    ],
+    "px": [
+     396,
+     820
+    ],
+    "residuo_m": 5.0
+   },
+   {
+    "nome": "Untoria x N.S. dell Olmo",
+    "osm_m": [
+     -138.0,
+     135.0
+    ],
+    "px": [
+     225,
+     1085
+    ],
+    "residuo_m": 2.5
+   }
+  ]
+ },
+ "fonti": {
+  "ABA": {
+   "titolo": "G. A. Abate, Cronache savonesi dal 1500 al 1570, ed. G. Assereto",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf"
+  },
+  "BES59": {
+   "titolo": "G. B. N. Besio e altri, Il Priamar, Atti SSSP XXX, 1959 (con itinerario di O. Giordano e tavola VII)",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf"
+  },
+  "BES68": {
+   "titolo": "G. B. N. Besio, Il «centro direzionale» dell'antico Comune (palazzo della Giustizia e del Vicario), Atti SSSP n.s. II, 1968",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf"
+  },
+  "NOB21": {
+   "titolo": "F. Noberasco, Le strade savonesi nella storia e nell'arte, Atti SSSP IV, 1921",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf"
+  },
+  "COM": {
+   "titolo": "Comune di Savona, Notizie storiche sulle vie di Savona",
+   "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf"
+  },
+  "NIC01": {
+   "titolo": "A. Nicolini, La gestione del porto di Savona, Atti SSSP n.s. XXXVII, 2001",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf"
+  },
+  "NIC80": {
+   "titolo": "A. Nicolini, Note d'archivio sulla topografia del Priamàr, Atti SSSP n.s. XIV, 1980",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/12/Atti-e-Memorie-nuova-serie-1980-Vol-14.pdf"
+  },
+  "NIC87": {
+   "titolo": "A. Nicolini, Topografia savonese antica, Sabazia n.s. 2, 1987",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Sabazia-1987-ns-2.pdf"
+  },
+  "VAR": {
+   "titolo": "C. Varaldo, Dai castelli alla fortezza (fig. 5, pianta della città)",
+   "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf"
+  },
+  "VAR78": {
+   "titolo": "C. Varaldo, Atti SSSP n.s. XII, 1978 (notizie dalla Caratata del 1530)",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1978-Vol-12.pdf"
+  },
+  "ATTI5": {
+   "titolo": "Atti SSSP V, 1922 (Scaria, Quarda, cantieri)",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-05-1922.pdf"
+  },
+  "ATTI21": {
+   "titolo": "Atti SSSP XXI, 1939",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-21-1939.pdf"
+  },
+  "ATTI23": {
+   "titolo": "Atti SSSP XXIII, 1941 (regesti di pergamene)",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf"
+  },
+  "RUS": {
+   "titolo": "N. Russo, Atti SSSP XVIII, 1936 (torre e piazza del Brandale)",
+   "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-18-1936.pdf"
+  },
+  "VERZ": {
+   "titolo": "G. V. Verzellino, Delle memorie particolari... di Savona, vol. I, ed. A. Astengo (testo OCR)",
+   "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt"
+  },
+  "OSM": {
+   "titolo": "OpenStreetMap, estratto Overpass",
+   "url": "https://www.openstreetmap.org/"
+  }
+ },
+ "voci": [
+  {
+   "id": "piazza_maddalena",
+   "nome": "Piazza della Maddalena",
+   "varianti": [
+    "platea Magdalene",
+    "platea mercati"
+   ],
+   "nome_odierno": "sbocco di via dei Sacco su via Pia",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "loggia dei nobili 1303; «prima piazza» in Abate",
+   "mestieri": "ritrovo dei nobili, gioco sotto le logge",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "217-218"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "129"
+    },
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "34, fig. 2"
+    },
+    {
+     "sigla": "RUS",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-18-1936.pdf",
+     "pagina": "44-46"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": [
+     2
+    ]
+   },
+   "stato": "presente, forma da correggere",
+   "nota": "Nel progetto è un trapezio di circa 14 x 16 m. Nicolini disegna uno slargo a triangolo allungato lungo Fossavaria, con rientranza verso la Quarda. Abate vi mette due logge (una per conversare, una per giocare); Giordano un secondo olmo.",
+   "proposta": {
+    "geometria": "poligono",
+    "px": [
+     [
+      530,
+      666
+     ],
+     [
+      525,
+      647
+     ],
+     [
+      513,
+      593
+     ],
+     [
+      528,
+      606
+     ],
+     [
+      542,
+      604
+     ],
+     [
+      543,
+      621
+     ],
+     [
+      568,
+      630
+     ],
+     [
+      557,
+      650
+     ],
+     [
+      541,
+      651
+     ],
+     [
+      530,
+      666
+     ]
+    ],
+    "larghezza_m": null,
+    "errore_posizione_m": 6,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "piazza_colombo",
+   "nome": "Piazza Colombo",
+   "varianti": [
+    "platea Columbi",
+    "piasa de caneva (Abate, 1570)",
+    "piazza di Canapa"
+   ],
+   "nome_odierno": "scomparsa (area tra piazza dei Della Rovere e via Gramsci)",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "documenti sec. XIV-XV; statuti 1438; atto 1489",
+   "mestieri": "sbarco merci, canapa, banchi di banchieri e mulattieri",
+   "fonte": [
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "7-13, 34 fig. 2"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "115-116"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "644-647 (appendice)"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "218"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     9
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente come strada, non come piazza",
+   "nota": "Rettangolo irregolare di circa 50 x 10 m, lato lungo perpendicolare alla banchina (misura di Nicolini). Il poligono è adattato alla cinta attuale (42 x 10 m); quello di rilievo è in correzioni.",
+   "proposta": {
+    "geometria": "poligono",
+    "px": [
+     [
+      628,
+      691
+     ],
+     [
+      708,
+      712
+     ],
+     [
+      703,
+      732
+     ],
+     [
+      622,
+      711
+     ],
+     [
+      628,
+      691
+     ]
+    ],
+    "larghezza_m": 10,
+    "errore_posizione_m": 15,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "piazza_erbe",
+   "nome": "Piazza delle Erbe",
+   "varianti": [
+    "platea herbarum"
+   ],
+   "nome_odierno": "scomparsa (tra piazza del Brandale e via Gramsci)",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "pozzo riempito nel 1404; Abate",
+   "mestieri": "ortolane, fornai, mulattieri e mugnai alla Raiba",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "218"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56-57, 62"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "120"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1404"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     10
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente come strada, non come piazza",
+   "nota": "Circa 37 x 18 m dalla pianta Besio in scala. Il pozzo era chiuso dal 1404 e fu riaperto solo nel 1631: nel 1525 non va mostrato in uso.",
+   "proposta": {
+    "geometria": "poligono",
+    "px": [
+     [
+      640,
+      862
+     ],
+     [
+      708,
+      842
+     ],
+     [
+      712,
+      878
+     ],
+     [
+      646,
+      900
+     ],
+     [
+      640,
+      862
+     ]
+    ],
+    "larghezza_m": 18,
+    "errore_posizione_m": 12,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "piazza_brandale",
+   "nome": "Piazza del Brandale",
+   "varianti": [
+    "platea Brandalis",
+    "platea Sancti Petri",
+    "piazza di San Pietro"
+   ],
+   "nome_odierno": "Piazza del Brandale",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "sec. XIII; Abate «quarta piazza»",
+   "mestieri": "Anziani, mercanti, carte e dadi sotto la loggia",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "218"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56-57"
+    },
+    {
+     "sigla": "RUS",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-18-1936.pdf",
+     "pagina": "15-21, 44-46"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": [
+     1
+    ]
+   },
+   "stato": "presente",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "piazza_pescheria",
+   "nome": "Piazza dei Pesci",
+   "varianti": [
+    "piasa de pesi",
+    "platea ante piscariam",
+    "Terrazzetta"
+   ],
+   "nome_odierno": "scomparsa (zona via Gramsci)",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "1259 platea ante piscariam; Abate",
+   "mestieri": "pescatori, bottai",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "218"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "112, 140"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     17
+    ],
+    "PIAZZE": [
+     3
+    ]
+   },
+   "stato": "presente",
+   "nota": "Abate vi colloca la «chiapa», recinto coperto dove si vendeva il pesce e dove ai cittadini era vietato entrare durante la vendita: manca come edificio.",
+   "proposta": null
+  },
+  {
+   "id": "piazza_duomo",
+   "nome": "Piazza del Duomo",
+   "varianti": [],
+   "nome_odierno": "cittadella del Priamàr",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "descrizione di Giordano, circa 1520-25",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "214-215 (nota, da Giordano)"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65, tav. VII"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": [
+     0
+    ]
+   },
+   "stato": "presente",
+   "nota": "Giordano: scalino di marmo all'ingresso, palazzo vescovile e giardino a destra, loggetta affacciata sulla città, un albero altissimo nel mezzo. Verificare che albero, scalino e loggetta ci siano.",
+   "proposta": null
+  },
+  {
+   "id": "piazza_castello",
+   "nome": "Piazza del Castello Nuovo",
+   "varianti": [
+    "platea castri novi"
+   ],
+   "nome_odierno": "cortile del Maschio, Priamàr",
+   "tipo": "piazza",
+   "grado": "D",
+   "attestazione": "platea castri 1419, 1447, 1456",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NIC87",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Sabazia-1987-ns-2.pdf",
+     "pagina": "8-9"
+    },
+    {
+     "sigla": "NIC80",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/12/Atti-e-Memorie-nuova-serie-1980-Vol-14.pdf",
+     "pagina": "79-82"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante come nome",
+   "nota": "Dal 1440 era dentro le mura del castello. Forma non trovata: nessun tracciato proposto.",
+   "proposta": null
+  },
+  {
+   "id": "largo_sgiovanni",
+   "nome": "Slargo dentro porta San Giovanni",
+   "varianti": [],
+   "nome_odierno": "nessuno",
+   "tipo": "piazza",
+   "grado": "I",
+   "attestazione": "",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": [
+     4
+    ]
+   },
+   "stato": "presente, non attestato come piazza",
+   "nota": "Abate conta solo cinque piazze in città: tenerlo come slargo, senza nome di piazza.",
+   "proposta": null
+  },
+  {
+   "id": "largo_bellaria",
+   "nome": "Slargo dentro porta Bellaria",
+   "varianti": [],
+   "nome_odierno": "nessuno",
+   "tipo": "piazza",
+   "grado": "I",
+   "attestazione": "",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": [
+     5
+    ]
+   },
+   "stato": "presente, non attestato come piazza",
+   "nota": "Come sopra.",
+   "proposta": null
+  },
+  {
+   "id": "fossavaria",
+   "nome": "Contrada di Fossavaria",
+   "varianti": [
+    "Fossalvaria",
+    "Fossa varia",
+    "dei Bombaciai (tratto presso la Maddalena)"
+   ],
+   "nome_odierno": "Via Pia nord, via Mistrangelo",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1178-1193",
+   "mestieri": "bambagiai, drappieri",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "141"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Pia"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     0
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Giordano la dice bella e grande.",
+   "proposta": null
+  },
+  {
+   "id": "nattoni",
+   "nome": "Contrada dei Nattoni",
+   "varianti": [
+    "Drapperia superiore"
+   ],
+   "nome_odierno": "Via Pia sud",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1505-1510",
+   "mestieri": "drappieri; palazzi Della Rovere, Pavese, Sansoni",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "141"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera n"
+    },
+    {
+     "sigla": "ATTI21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-21-1939.pdf",
+     "pagina": "46"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1507"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     0
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Stesso indice di Fossavaria: conviene dividere la strada 0 in due nomi alla Maddalena.",
+   "proposta": null
+  },
+  {
+   "id": "maddalena_via",
+   "nome": "Carrubeo della Maddalena",
+   "varianti": [
+    "carubeus Magdalene"
+   ],
+   "nome_odierno": "Via dei Sacco",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "statuti 1438",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "645-646 (appendice)"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "146"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     60
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Gli statuti limitavano la sporgenza di banchi e finestre tra la chiesa della Maddalena e piazza Colombo: qui banchi e sporti sono documentati.",
+   "proposta": null
+  },
+  {
+   "id": "pellicceria",
+   "nome": "Contrada della Pellicceria",
+   "varianti": [
+    "Fravegaria",
+    "i Fraveghi",
+    "i Fraighi"
+   ],
+   "nome_odierno": "Via degli Orefici",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "sec. XIV-XV, senza data precisa",
+   "mestieri": "pellicciai, poi orefici",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "138"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera p; 65"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     2
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "È il primo tratto della strada 2, da piazza della Maddalena/Colombo al Brandale: va separato dalla Chiappinata.",
+   "proposta": null
+  },
+  {
+   "id": "chiappinata",
+   "nome": "Contrada della Chiappinata",
+   "varianti": [
+    "Japinata",
+    "Clapinata",
+    "Jhapinata superiore e inferiore"
+   ],
+   "nome_odierno": "Via dei Riario (solo un tratto)",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1371 contrata Japinate",
+   "mestieri": "tre ospedali, casa dei calafati, torri nobiliari",
+   "fonte": [
+    {
+     "sigla": "NIC87",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Sabazia-1987-ns-2.pdf",
+     "pagina": "8-9"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "54-55"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "145"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1507"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     2
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Dal Brandale al Duomo: circa 340 m, pendenza media 7% (Besio). Tratto sud della strada 2.",
+   "proposta": null
+  },
+  {
+   "id": "ospedale_calegari",
+   "nome": "Contrada dell'Ospedale dei Calzolai",
+   "varianti": [
+    "contrada Castri Novi",
+    "contracta Hospitallis Calegariorum"
+   ],
+   "nome_odierno": "scomparsa sul Priamàr",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "1450, 1480",
+   "mestieri": "ospedale dei calzolai; ponte levatoio in cima",
+   "fonte": [
+    {
+     "sigla": "NIC80",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/12/Atti-e-Memorie-nuova-serie-1980-Vol-14.pdf",
+     "pagina": "79-83 e nota 24"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     43
+    ],
+    "PIAZZE": []
+   },
+   "stato": "forse presente, identificazione ipotetica",
+   "nota": "Traversa della Chiappinata, parallela alla contrada di S. Domenico, chiusa in alto dal ponte levatoio del Castello Nuovo.",
+   "proposta": null
+  },
+  {
+   "id": "berrettai",
+   "nome": "Drapperia inferiore",
+   "varianti": [
+    "strada dei Berrettieri"
+   ],
+   "nome_odierno": "Via Quarda inferiore sud (ex via Berrettai)",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "statuti dei berrettieri 1473",
+   "mestieri": "berrettai",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "106"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera q"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     4
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "È il tratto della strada 4 tra piazza Colombo e piazza delle Erbe.",
+   "proposta": null
+  },
+  {
+   "id": "formaggiai",
+   "nome": "Strada dei Formaggiai",
+   "varianti": [],
+   "nome_odierno": "scomparsa",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "corporazione sec. XV",
+   "mestieri": "formaggiai",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "122"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera r"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     6
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "guantieri",
+   "nome": "Contrada dei Macelli, o dei Guantieri",
+   "varianti": [
+    "strada di Macelli",
+    "contrada dei Guantieri"
+   ],
+   "nome_odierno": "scomparsa",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1530 contrada dei macelli",
+   "mestieri": "macello, guantai, osteria",
+   "fonte": [
+    {
+     "sigla": "ATTI23",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf",
+     "pagina": "289, n. 85"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "129"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera s"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     7
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Fonti in contrasto: per Noberasco i macelli vi arrivarono dopo il 1542 dal Priamàr; ma l'atto del 18 febbraio 1530 nomina già qui la contrada dei macelli, il macello della città, la Malapaga e la Raiba. Vale l'atto.",
+   "proposta": null
+  },
+  {
+   "id": "calata_mura",
+   "nome": "Via dietro le mura della Calata",
+   "varianti": [],
+   "nome_odierno": "scomparsa",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "case, calata e mura citate nel 1530",
+   "mestieri": "magazzini",
+   "fonte": [
+    {
+     "sigla": "ATTI23",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf",
+     "pagina": "289, n. 85"
+    },
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "34, fig. 2"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     8,
+     11
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "coceria",
+   "nome": "Strada delle Erbe, o Coceria",
+   "varianti": [
+    "Coceria"
+   ],
+   "nome_odierno": "scomparsa (ex via Pescheria)",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "pianta sec. XIII-XVIII",
+   "mestieri": "pescatori",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera w"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "140"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     12
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "pesci_via",
+   "nome": "Strada di piazza dei Pesci",
+   "varianti": [],
+   "nome_odierno": "scomparsa (ex via Salineri)",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "pianta sec. XIII-XVIII",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera v"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     13
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "L'imbocco da piazza delle Erbe passava sotto le case (Besio lo tratteggia).",
+   "proposta": null
+  },
+  {
+   "id": "pallone",
+   "nome": "Strada del Pallone",
+   "varianti": [],
+   "nome_odierno": "scomparsa",
+   "tipo": "via",
+   "grado": "I",
+   "attestazione": "pianta sec. XIII-XVIII",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera u"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     14
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Nome probabilmente tardo: non usarlo per il 1525.",
+   "proposta": null
+  },
+  {
+   "id": "ortolane",
+   "nome": "Vico delle Ortolane",
+   "varianti": [],
+   "nome_odierno": "scomparso, tra Brandale ed Erbe",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "atti sec. XVI",
+   "mestieri": "vendita diretta delle ortolane",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "138"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera x"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     10
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente come parte della strada 10",
+   "nota": "Collega le due piazze lungo il fianco del Palazzo della Giustizia.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      606,
+      900
+     ],
+     [
+      628,
+      900
+     ],
+     [
+      646,
+      893
+     ]
+    ],
+    "larghezza_m": 3.5,
+    "errore_posizione_m": 8,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "fondachi",
+   "nome": "Vico dei Fondachi",
+   "varianti": [],
+   "nome_odierno": "scomparso",
+   "tipo": "carruggio",
+   "grado": "I",
+   "attestazione": "magazzini del vino sec. XVII",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "121"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera y"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante",
+   "nota": "Coperto da archivolto nella pianta Besio. Nome del Seicento: se si aggiunge il passaggio, lasciarlo senza nome.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      610,
+      912
+     ],
+     [
+      612,
+      926
+     ]
+    ],
+    "larghezza_m": 2.5,
+    "errore_posizione_m": 10,
+    "grado_tracciato": "I",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "quarda_sup",
+   "nome": "Contrada della Quarda superiore",
+   "varianti": [
+    "Guarda",
+    "Coalda"
+   ],
+   "nome_odierno": "Via Quarda superiore",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1101 porta; fabbri nelle due Quarde 1492",
+   "mestieri": "fabbri; palazzi Pozzobonello/Pavese, Del Carretto, Gentil Ricci",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "143"
+    },
+    {
+     "sigla": "ATTI5",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-05-1922.pdf",
+     "pagina": "41-42"
+    },
+    {
+     "sigla": "VAR78",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1978-Vol-12.pdf",
+     "pagina": "54-56"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1507"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     3
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "quarda_inf",
+   "nome": "Contrada della Quarda inferiore",
+   "varianti": [
+    "Scaria inferiore"
+   ],
+   "nome_odierno": "Via Quarda inferiore",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1193 (Scaria); fabbri nelle due Quarde 1492",
+   "mestieri": "fabbri, scali e cantieri",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "143, 152"
+    },
+    {
+     "sigla": "ATTI5",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-05-1922.pdf",
+     "pagina": "41-42"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     4,
+     5
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Tratto della strada 4 a nord di piazza Colombo.",
+   "proposta": null
+  },
+  {
+   "id": "banchina",
+   "nome": "Calata",
+   "varianti": [],
+   "nome_odierno": "area di via Gramsci",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1530; pontili negli statuti 1404",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "7-13"
+    },
+    {
+     "sigla": "ATTI23",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf",
+     "pagina": "289, n. 85"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "fuori dalle mura, verificare i pontili",
+   "nota": "Due pontili di legno davanti alle porte delle Erbe e di Colombo (riparati nel 1454 con 359 pali).",
+   "proposta": null
+  },
+  {
+   "id": "monticello",
+   "nome": "Contrada del Monticello",
+   "varianti": [
+    "contrada dei Filatori (1565)"
+   ],
+   "nome_odierno": "Vico Francesco Spinola e ex via Monticello",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "ospedale dei Corsi sec. XV",
+   "mestieri": "filatori; case degli Spinola",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "135-136"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     1
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Vicoli Falavegia, Mattonera e Saponera: posizione non trovata.",
+   "proposta": null
+  },
+  {
+   "id": "s_andrea",
+   "nome": "Contrada di Sant'Andrea",
+   "varianti": [],
+   "nome_odierno": "Piazza dei Consoli del Comune, ex via Chiabrera",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "quartiere di S. Andrea dal 1303; Abate cita la parrocchia",
+   "mestieri": "pescatori; famiglie Spinola, Fieschi, Pozzobonello",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "114"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "215"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1303"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     57
+    ],
+    "PIAZZE": []
+   },
+   "stato": "identificazione probabile",
+   "nota": "La strada 57 passa accanto alla chiesa segnata da Varaldo a circa (610,527) e coincide con l'odierna via Gavotti.",
+   "proposta": null
+  },
+  {
+   "id": "s_antonio",
+   "nome": "Vico Sant'Antonio",
+   "varianti": [],
+   "nome_odierno": "Via Schienacoste",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "ospedale di S. Antonio in Fossavaria",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "141, 153"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     49
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Il nome S. Domenico Nuovo è posteriore al 1556.",
+   "proposta": null
+  },
+  {
+   "id": "matrucca",
+   "nome": "Vico della Matrucca, o del Bordigasso",
+   "varianti": [
+    "Bordigasso",
+    "vico di Sant'Agostino"
+   ],
+   "nome_odierno": "Vico dei Pico",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "senza data",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "142"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Pico"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     51,
+     52
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Le due fonti danno nomi antichi diversi. OSM cade tra le strade 51 e 52, più vicino alla 51.",
+   "proposta": null
+  },
+  {
+   "id": "monticello_nord",
+   "nome": "Strada alta del Monticello",
+   "varianti": [],
+   "nome_odierno": "Via Santa Maria Giuseppa Rossello",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "tracciato superstite",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way via S. M. G. Rossello"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     47
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Nome d'epoca non trovato.",
+   "proposta": null
+  },
+  {
+   "id": "molino",
+   "nome": "Vico del Molino",
+   "varianti": [
+    "vico verso porta Jardini"
+   ],
+   "nome_odierno": "asse di via Paleocapa",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "documenti medievali, senza data",
+   "mestieri": "mulino",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "138"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     46
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "In fondo c'era la porta Jardini: vedi porte mancanti.",
+   "proposta": null
+  },
+  {
+   "id": "ebrei",
+   "nome": "Carrubeo degli Ebrei",
+   "varianti": [
+    "carrubeus Ebrehaeorum",
+    "vico dei Giudei"
+   ],
+   "nome_odierno": "Vico dei Crema",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "sec. XVI; casa dei Crema 1487",
+   "mestieri": "lanieri",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "117, 125"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Crema"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     53
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Che fosse un quartiere ebraico chiuso è incerto.",
+   "proposta": null
+  },
+  {
+   "id": "amandola",
+   "nome": "Vico degli Amandola",
+   "varianti": [],
+   "nome_odierno": "Vico dei Mandorla",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "famiglia attestata sec. XIII-XV",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "130"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     54
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "maestaretta",
+   "nome": "Vico della Maestaretta",
+   "varianti": [
+    "vico della Colonna"
+   ],
+   "nome_odierno": "Vico del Marmo",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "Carlo di Borbone vi contrae un prestito nel 1525",
+   "mestieri": "case Pavese, Sacco, Bartolomeo Della Rovere",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "131"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     55
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "pozzo_vigneti",
+   "nome": "Contrada del Pozzo Vigneti, o dei Fraticelli",
+   "varianti": [
+    "contrada putei Vigneti",
+    "contrada dell'Annunziata"
+   ],
+   "nome_odierno": "Via Aonzo",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1377; contrada dell'Annunziata 1530",
+   "mestieri": "Monte di Pietà (1480), forni dei Bertolotto, monache dell'Annunziata",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "103"
+    },
+    {
+     "sigla": "VAR78",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1978-Vol-12.pdf",
+     "pagina": "54-56"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     56
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Nel 1525 il nome corrente era dei Fraticelli o dell'Annunziata. L'ospedale S. Paolo vi arrivò solo nel 1550.",
+   "proposta": null
+  },
+  {
+   "id": "scarzeria",
+   "nome": "Contrada della Scarzeria",
+   "varianti": [],
+   "nome_odierno": "Via Garassino, galleria Scarzeria",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "casa di Leon Pancaldo; compagnia alloggiata nel 1536 circa (Abate)",
+   "mestieri": "cardatori di lana, tintoria",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "152"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Scarzeria"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "cronaca, «contrada de scarzaria»"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     21
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Tratto ovest della strada 21, dalla porta Bellaria all'imbocco di via Aonzo.",
+   "proposta": null
+  },
+  {
+   "id": "cerisola",
+   "nome": "Contrada dei Cerisola",
+   "varianti": [],
+   "nome_odierno": "Via dei Vacciuoli",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "sec. XIV",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "157"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     21
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Tratto est della strada 21.",
+   "proposta": null
+  },
+  {
+   "id": "s_giuliano",
+   "nome": "Contrada di San Giuliano",
+   "varianti": [],
+   "nome_odierno": "Via dei Cassari (resta il solo tratto est)",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "atti di Domenico Colombo 1473-74",
+   "mestieri": "lanaioli; Domenico Colombo, tessitore",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "112"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "215, nota 2"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     22
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Correva fino a porta Bellaria, dove stava l'oratorio dei lanaioli.",
+   "proposta": null
+  },
+  {
+   "id": "brandale_arch",
+   "nome": "Archivolto del Brandale",
+   "varianti": [],
+   "nome_odierno": "Archivolto Guglielmo Savonese",
+   "tipo": "archivolto",
+   "grado": "P",
+   "attestazione": "struttura con archi in pietra; tracciato superstite",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "RUS",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-18-1936.pdf",
+     "pagina": "archivolto verso via Pia"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "108"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 371503639, 1559302240"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     22
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente come strada scoperta",
+   "nota": "L'ultimo tratto della strada 22, da x=490 al Brandale, oggi passa sotto le case. Va coperto.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      496,
+      921
+     ],
+     [
+      530,
+      920
+     ],
+     [
+      566,
+      918
+     ]
+    ],
+    "larghezza_m": 2.6,
+    "errore_posizione_m": 6,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "sansoni_vico",
+   "nome": "Vico dei Sansoni",
+   "varianti": [],
+   "nome_odierno": "Via dei Sansoni",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "palazzo Sansoni sec. XIV",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "57, lettera o"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "149"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     37
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "torre_vico",
+   "nome": "Vico di Torre",
+   "varianti": [],
+   "nome_odierno": "Via dei Forni",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "nome anteriore al sec. XVII",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "122"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "54-55"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     21,
+     39
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Tratto sud della strada 21, poi 39 e 43 fino al Castello Nuovo: circa 210 m, pendenza 10%. I forni sono del Seicento.",
+   "proposta": null
+  },
+  {
+   "id": "cera",
+   "nome": "Vico della Cera",
+   "varianti": [],
+   "nome_odierno": "Vico dei Cera",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "cererie sec. XV",
+   "mestieri": "cerai",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "113"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     25
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "gallico",
+   "nome": "Vico di casa Della Chiesa",
+   "varianti": [],
+   "nome_odierno": "Vico dei Gallico",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "casa Della Chiesa 1499",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "123"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     27
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Nome della via nel 1525 non trovato.",
+   "proposta": null
+  },
+  {
+   "id": "trinita",
+   "nome": "Vico presso San Giuliano",
+   "varianti": [],
+   "nome_odierno": "Vico della Trinità",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "tracciato superstite",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "156"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     26
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente, incompleto",
+   "nota": "Varaldo prolunga la strada 26 verso nord fino alla Scarzeria (strada 21): mancano circa 27 m. Il nome Trinità è posteriore al 1588.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      210,
+      932
+     ],
+     [
+      204,
+      905
+     ],
+     [
+      200,
+      880
+     ]
+    ],
+    "larghezza_m": 2.8,
+    "errore_posizione_m": 5,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "untoria",
+   "nome": "Contrada dell'Untoria",
+   "varianti": [
+    "carrubeus de porta Buellaria"
+   ],
+   "nome_odierno": "Via Untoria",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "1178-1188 carrubeus de porta Buellaria",
+   "mestieri": "conciatori, ospedale S. Cristoforo (1333)",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "156"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Untoria"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1507"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     20
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Giordano la dice molto spaziosa: 4,5 m sono pochi, provare 6-7 m.",
+   "proposta": null
+  },
+  {
+   "id": "ancore",
+   "nome": "Carrubeo delle Ancore",
+   "varianti": [
+    "carrubeus ancorarum"
+   ],
+   "nome_odierno": "Via delle Ancore",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "6 settembre 1408 carrubeus ancorarum",
+   "mestieri": "fabbri di ancore",
+   "fonte": [
+    {
+     "sigla": "ATTI5",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-05-1922.pdf",
+     "pagina": "41-42"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "102"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way via delle Ancore"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante",
+   "nota": "È l'unico vicolo superstite e datato che nella rete manca del tutto.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      143,
+      1015
+     ],
+     [
+      131,
+      1066
+     ],
+     [
+      122,
+      1102
+     ],
+     [
+      123,
+      1131
+     ],
+     [
+      130,
+      1155
+     ],
+     [
+      148,
+      1175
+     ]
+    ],
+    "larghezza_m": 2.8,
+    "errore_posizione_m": 8,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "olmo",
+   "nome": "Contrada della Madonna dell'Olmo",
+   "varianti": [
+    "carrubeus de Formica",
+    "vico dell'Amore"
+   ],
+   "nome_odierno": "Via Nostra Signora dell'Olmo",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "sec. XIV (Formica); chiesa costruita verso il 1480",
+   "mestieri": "dieci oratori lungo la salita",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "102"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "54-55, 61-65"
+    },
+    {
+     "sigla": "ATTI21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-21-1939.pdf",
+     "pagina": "39-40"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     38
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente, tracciato da verificare",
+   "nota": "OSM la porta quasi diritta a x circa 200-206; la strada 38 piega a ovest fino a x=148 (scarto fino a 25 m), come in Varaldo.",
+   "proposta": null
+  },
+  {
+   "id": "s_domenico",
+   "nome": "Vico di San Domenico",
+   "varianti": [],
+   "nome_odierno": "Via San Domenico il Vecchio",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "convento sec. XIII-XIV; tracciato superstite",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "54-55"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "147"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     42
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "Dall'Untoria al convento: circa 130 m, fino al 10%.",
+   "proposta": null
+  },
+  {
+   "id": "s_domenico_nuova",
+   "nome": "Strada nuova da San Domenico al Castello",
+   "varianti": [],
+   "nome_odierno": "scomparsa sul Priamàr",
+   "tipo": "via",
+   "grado": "D",
+   "attestazione": "13 luglio 1519, stanziate 200 lire",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "53-54"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     39
+    ],
+    "PIAZZE": []
+   },
+   "stato": "identificazione ipotetica",
+   "nota": "Nel 1525 era una strada appena aperta: si può mostrare con muri freschi.",
+   "proposta": null
+  },
+  {
+   "id": "oratori",
+   "nome": "Strada degli oratori",
+   "varianti": [],
+   "nome_odierno": "scomparsa sul Priamàr",
+   "tipo": "via",
+   "grado": "P",
+   "attestazione": "descrizione di Giordano",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65, tav. VII"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     45
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente senza nome",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "archivolto_berrettai",
+   "nome": "Archivolto dei Berrettai",
+   "varianti": [],
+   "nome_odierno": "Archivolto dei Berrettai",
+   "tipo": "archivolto",
+   "grado": "P",
+   "attestazione": "struttura superstite",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "7-13, 34 fig. 2"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 366859525, 366859527"
+    },
+    {
+     "sigla": "COM",
+     "url": "https://municipium-images-production.s3-eu-west-1.amazonaws.com/s3/6691/allegati/documento-pubblico/notizie_storiche_sulle_vie_di_savona.pdf",
+     "pagina": "voce Berrettai"
+    }
+   ],
+   "indice": {
+    "STRADE": [
+     9
+    ],
+    "PIAZZE": []
+   },
+   "stato": "presente come strada scoperta",
+   "nota": "Da via degli Orefici si sbucava in piazza Colombo sotto le case (circa 24 m, qui 12 m per la cinta attuale). È l'effetto scenico più forte da recuperare.",
+   "proposta": {
+    "geometria": "polilinea",
+    "px": [
+     [
+      603,
+      690
+     ],
+     [
+      626,
+      698
+     ]
+    ],
+    "larghezza_m": 3.6,
+    "errore_posizione_m": 6,
+    "grado_tracciato": "P",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "carrubeus_novus",
+   "nome": "Carrubeus novus, poi Sancti Johannis",
+   "varianti": [],
+   "nome_odierno": "ex via Vento",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "sec. XVI",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "158"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante, posizione non trovata",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "campioni",
+   "nome": "Contrada dei Campioni, poi dei Foldrati",
+   "varianti": [
+    "il Muretto"
+   ],
+   "nome_odierno": "ex via Malcantone",
+   "tipo": "carruggio",
+   "grado": "P",
+   "attestazione": "senza data",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "130"
+    },
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56-57, lettera h"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante, posizione incerta",
+   "nota": "Solo un punto: Besio mette «il Muretto» subito a sud del palazzo Riario.",
+   "proposta": {
+    "geometria": "punto",
+    "px": [
+     [
+      575,
+      952
+     ]
+    ],
+    "larghezza_m": null,
+    "errore_posizione_m": 20,
+    "grado_tracciato": "I",
+    "riferimento": "rete attuale"
+   }
+  },
+  {
+   "id": "guanti_taverna",
+   "nome": "Contrada della taverna dei Guanti",
+   "varianti": [],
+   "nome_odierno": "scomparsa, quartiere di S. Maria",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "20 ottobre 1405",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1405"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "53-54"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante, posizione non trovata",
+   "nota": "",
+   "proposta": null
+  },
+  {
+   "id": "macelli_priamar",
+   "nome": "Contrada del Macello vecchio",
+   "varianti": [],
+   "nome_odierno": "scomparsa sul Priamàr",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "1344 in contracta Maceli",
+   "mestieri": "",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "50-53"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "129"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante, posizione non trovata",
+   "nota": "Presso l'Ospedale della Misericordia.",
+   "proposta": null
+  },
+  {
+   "id": "barillaria",
+   "nome": "Barillaria",
+   "varianti": [],
+   "nome_odierno": "scomparsa, zona porto",
+   "tipo": "carruggio",
+   "grado": "D",
+   "attestazione": "5 giugno 1393",
+   "mestieri": "bottai",
+   "fonte": [
+    {
+     "sigla": "ATTI5",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-05-1922.pdf",
+     "pagina": "41-42"
+    }
+   ],
+   "indice": {
+    "STRADE": [],
+    "PIAZZE": []
+   },
+   "stato": "mancante, posizione non trovata",
+   "nota": "Abate mette tutti i bottai in piazza dei Pesci: la zona è quella.",
+   "proposta": null
+  }
+ ],
+ "edifici": [
+  {
+   "nome": "Palazzo della Giustizia, o delle Cause",
+   "grado": "D",
+   "px": [
+    [
+     615,
+     841
+    ],
+    [
+     637,
+     841
+    ],
+    [
+     638,
+     853
+    ],
+    [
+     651,
+     851
+    ],
+    [
+     660,
+     891
+    ],
+    [
+     625,
+     900
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56-57, 60-64"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "120"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1303"
+    }
+   ],
+   "nota": "Tra piazza delle Erbe, vico delle Ortolane e via degli Orefici. 17,5 m di fronte, 27 di fianco, 22 m alla cornice; loggia terrena con archi acuti alti oltre 5 m su una decina di pilastri; tetto d'ardesia a cuspide tronca; torre di oltre 25 m sul fianco ovest. Il progetto lo esclude per mancanza di posizione sicura: ora c'è."
+  },
+  {
+   "nome": "Torre della Giustizia",
+   "grado": "D",
+   "px": [
+    [
+     623,
+     860
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56-57, 62"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "120"
+    }
+   ],
+   "nota": "Incorporata nel palazzo, su via degli Orefici."
+  },
+  {
+   "nome": "Torri dei Corsi",
+   "grado": "P",
+   "px": [
+    [
+     620,
+     943
+    ],
+    [
+     612,
+     962
+    ]
+   ],
+   "nel_progetto": "come torri anonime B7",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56, lettera c"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettera u"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 1390233148"
+    }
+   ],
+   "nota": "Vedi errori: il nome è assegnato alla torre sbagliata."
+  },
+  {
+   "nome": "Torre e palazzo Sansoni",
+   "grado": "P",
+   "px": [
+    [
+     565,
+     866
+    ]
+   ],
+   "nel_progetto": "sì, chiamata Salineri",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56, lettera b"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettera z"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "141"
+    }
+   ],
+   "nota": "A cavallo del vicolo verso i Nattoni."
+  },
+  {
+   "nome": "Torri Salineri, Pavese, Paniza",
+   "grado": "P",
+   "px": [
+    [
+     505,
+     912
+    ],
+    [
+     488,
+     912
+    ],
+    [
+     546,
+     938
+    ]
+   ],
+   "nel_progetto": "come B7, B7 e Corsi",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettere w, x, v"
+    }
+   ],
+   "nota": "Besio mette un punto interrogativo sulla Pavese."
+  },
+  {
+   "nome": "Torri Gastado, Guarnero, Cova",
+   "grado": "P",
+   "px": [
+    [
+     603,
+     1028
+    ],
+    [
+     603,
+     1056
+    ],
+    [
+     601,
+     1083
+    ]
+   ],
+   "nel_progetto": "come torri anonime B7",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettere q, p, o"
+    }
+   ],
+   "nota": "Lungo la Chiappinata, lato di ponente."
+  },
+  {
+   "nome": "Dogana (1322), Raiba, Malapaga",
+   "grado": "D",
+   "px": [
+    [
+     709,
+     721
+    ],
+    [
+     722,
+     843
+    ],
+    [
+     734,
+     872
+    ],
+    [
+     773,
+     862
+    ],
+    [
+     769,
+     841
+    ],
+    [
+     715,
+     722
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "7-13, fig. 2"
+    },
+    {
+     "sigla": "ATTI23",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf",
+     "pagina": "289, n. 85"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "115-116"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "162, 218"
+    }
+   ],
+   "nota": "Lungo edificio pubblico tra le due porte a mare, con volta della dogana, carcere e magazzino del grano. Volta doppia verso il mare per i gabellieri genovesi (1439)."
+  },
+  {
+   "nome": "Macello della città",
+   "grado": "D",
+   "px": [
+    [
+     716,
+     800
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "ATTI23",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-23-1941.pdf",
+     "pagina": "289, n. 85"
+    }
+   ],
+   "nota": "1530: sotto due case con osteria, tra calata, Malapaga e Raiba. Posizione con errore di circa 20 m."
+  },
+  {
+   "nome": "Pontili di legno (due)",
+   "grado": "D",
+   "px": [
+    [
+     735,
+     730
+    ],
+    [
+     740,
+     860
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NIC01",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/10/Atti-e-Memorie-nuova-serie-2001-Vol-37.pdf",
+     "pagina": "7-13, fig. 2"
+    }
+   ],
+   "nota": "Davanti alle porte di Colombo e delle Erbe."
+  },
+  {
+   "nome": "Chiesa della Maddalena e logge dei nobili",
+   "grado": "D",
+   "px": [
+    [
+     560,
+     628
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "217-218"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "129"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65"
+    }
+   ],
+   "nota": "Parrocchia sulla piazza, due logge, olmo. Lato esatto della chiesa non trovato (errore 15 m)."
+  },
+  {
+   "nome": "Casa-torre Pavese alla Maddalena",
+   "grado": "D",
+   "px": [
+    [
+     548,
+     628
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "VAR78",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1978-Vol-12.pdf",
+     "pagina": "54-56"
+    }
+   ],
+   "nota": "Nella Caratata del 1530; la loggetta dei nobili le era addossata. Lato della piazza non trovato."
+  },
+  {
+   "nome": "Palazzo Della Rovere (Sangallo)",
+   "grado": "D",
+   "px": [
+    [
+     465,
+     768
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "141"
+    },
+    {
+     "sigla": "VERZ",
+     "url": "https://archive.org/download/dellememoriepar00astegoog/dellememoriepar00astegoog_djvu.txt",
+     "pagina": "anno 1507"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 203049048"
+    }
+   ],
+   "nota": "In contrada dei Nattoni; nel 1507 vi alloggiò la regina. Tra strada 0 e strada 56. Il progetto lo cita ma non lo modella."
+  },
+  {
+   "nome": "Cappella Sistina",
+   "grado": "D",
+   "px": [
+    [
+     377,
+     709
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "118-119"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 203048549"
+    }
+   ],
+   "nota": "1483, a fianco di San Francesco. L'interno barocco è successivo."
+  },
+  {
+   "nome": "Monte di Pietà",
+   "grado": "D",
+   "px": [
+    [
+     410,
+     760
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "103"
+    },
+    {
+     "sigla": "ATTI21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-21-1939.pdf",
+     "pagina": "39-46"
+    }
+   ],
+   "nota": "1480, facciata affrescata, nella contrada dei Fraticelli. Civico non trovato (errore 25 m)."
+  },
+  {
+   "nome": "Monastero dell'Annunziata",
+   "grado": "D",
+   "px": [
+    [
+     420,
+     690
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "103"
+    },
+    {
+     "sigla": "VAR78",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1978-Vol-12.pdf",
+     "pagina": "54-56"
+    }
+   ],
+   "nota": "Monache dal 1461; la chiesa è del 1601. Errore 30 m."
+  },
+  {
+   "nome": "Sant'Agostino alla Quarda",
+   "grado": "D",
+   "px": [
+    [
+     782,
+     362
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "139"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "215"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "nota": "Convento dal 1343 presso porta Quarda."
+  },
+  {
+   "nome": "Chiesa parrocchiale di Sant'Andrea",
+   "grado": "D",
+   "px": [
+    [
+     610,
+     527
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "215"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "114"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "nota": "Croce in Varaldo; la chiesa attuale di S. Andrea è altra, dei Gesuiti (dopo il 1621)."
+  },
+  {
+   "nome": "Oratorio di San Giuliano",
+   "grado": "D",
+   "px": [
+    [
+     187,
+     948
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "112"
+    },
+    {
+     "sigla": "ABA",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Gio-Agostino-Abate-Cronache-savonesi-1500-70.pdf",
+     "pagina": "215, nota 2"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "nota": "Oratorio dei lanaioli presso porta Bellaria."
+  },
+  {
+   "nome": "Oratorio di S. Maria Maddalena",
+   "grado": "P",
+   "px": [
+    [
+     380,
+     492
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "135-136"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    },
+    {
+     "sigla": "OSM",
+     "url": "https://www.openstreetmap.org/",
+     "pagina": "way 203050827"
+    }
+   ],
+   "nota": "Oggi Cristo Risorto; facciata e interni posteriori."
+  },
+  {
+   "nome": "Madonna dell'Olmo",
+   "grado": "D",
+   "px": [
+    [
+     140,
+     1405
+    ]
+   ],
+   "nel_progetto": "verificare",
+   "fonte": [
+    {
+     "sigla": "ATTI21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/04/SSSP-21-1939.pdf",
+     "pagina": "39-40"
+    },
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettera d"
+    }
+   ],
+   "nota": "Costruita verso il 1480 da Giovanni Scarella presso la Foce. Errore 30 m."
+  },
+  {
+   "nome": "Ospedali della Chiappinata (Misericordia, S. Giacomo, S. Paolo)",
+   "grado": "D",
+   "px": [
+    [
+     465,
+     1280
+    ]
+   ],
+   "nel_progetto": "due su tre, posizioni discusse",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "50-53, tav. VII"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "fig. 5"
+    }
+   ],
+   "nota": "Besio li allinea sulla Chiappinata alta, Varaldo sta con il progetto per la Misericordia. S. Giacomo de Topiis (1353) manca."
+  },
+  {
+   "nome": "Zecca del Comune",
+   "grado": "D",
+   "px": [
+    [
+     585,
+     1125
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "tav. VII, lettera n"
+    }
+   ],
+   "nota": "Presso l'incrocio Untoria-Chiappinata. Attività nel 1525 non verificata; posizione I."
+  },
+  {
+   "nome": "Porta del Bagno",
+   "grado": "P",
+   "px": [
+    [
+     592,
+     948
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "BES68",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/11/Atti-e-Memorie-nuova-serie-1968-Vol-2.pdf",
+     "pagina": "56, lettera g"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "145"
+    }
+   ],
+   "nota": "Resto della prima cinta, arco sulla Chiappinata sotto il Brandale. Se fosse ancora in piedi nel 1525 non è detto."
+  },
+  {
+   "nome": "Porta del Mercato, o dei Molini, o Jardini",
+   "grado": "P",
+   "px": [
+    [
+     268,
+     398
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "BES59",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/05/SSSP-30-1959.pdf",
+     "pagina": "61-65, n. 26"
+    },
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "138"
+    }
+   ],
+   "nota": "In fondo al vico del Molino, sulla cinta di ponente. Tenuta chiusa. Che i tre nomi siano la stessa porta è un'ipotesi mia."
+  },
+  {
+   "nome": "Porta Foria, o del Pozzetto",
+   "grado": "P",
+   "px": [
+    [
+     604,
+     215
+    ]
+   ],
+   "nel_progetto": "no",
+   "fonte": [
+    {
+     "sigla": "NOB21",
+     "url": "https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2021/03/SSSP-04-1921.pdf",
+     "pagina": "124"
+    },
+    {
+     "sigla": "VAR",
+     "url": "https://www.museoarcheosavona.it/wp-content/uploads/2023/03/Savona-dai-castelli-alla-fortezza-genovese.pdf",
+     "pagina": "60-68"
+    }
+   ],
+   "nota": "A nord del Monticello, strada per Ranco. Posizione I, errore 20 m."
+  }
+ ],
+ "correzioni_porto": {
+  "nota": "Tracciati dal rilievo (Besio 1968, Nicolini 2001) portati in px: richiedono di spostare la cinta a mare; Varaldo fig. 5 la tiene invece dove è ora. Grado P.",
+  "errore_posizione_m": 10,
+  "elementi": [
+   {
+    "indice": "STRADE 4 (tratto sud, Drapperia inferiore)",
+    "px": [
+     [
+      651,
+      709
+     ],
+     [
+      642,
+      783
+     ],
+     [
+      644,
+      822
+     ],
+     [
+      651,
+      851
+     ]
+    ],
+    "fonte": "BES68"
+   },
+   {
+    "indice": "STRADE 6 (Formaggiai)",
+    "px": [
+     [
+      683,
+      722
+     ],
+     [
+      674,
+      769
+     ],
+     [
+      674,
+      809
+     ],
+     [
+      679,
+      850
+     ]
+    ],
+    "fonte": "BES68, NIC01"
+   },
+   {
+    "indice": "STRADE 7 (Guantieri/Macelli)",
+    "px": [
+     [
+      712,
+      735
+     ],
+     [
+      704,
+      755
+     ],
+     [
+      703,
+      795
+     ],
+     [
+      710,
+      846
+     ]
+    ],
+    "fonte": "BES68, NIC01"
+   },
+   {
+    "indice": "STRADE 9 (piazza Colombo)",
+    "px": [
+     [
+      656,
+      727
+     ],
+     [
+      679,
+      738
+     ],
+     [
+      705,
+      754
+     ],
+     [
+      735,
+      760
+     ],
+     [
+      746,
+      726
+     ],
+     [
+      715,
+      712
+     ],
+     [
+      677,
+      695
+     ],
+     [
+      653,
+      706
+     ],
+     [
+      656,
+      727
+     ]
+    ],
+    "fonte": "NIC01"
+   },
+   {
+    "indice": "STRADE 10 (piazza delle Erbe)",
+    "px": [
+     [
+      652,
+      855
+     ],
+     [
+      679,
+      850
+     ],
+     [
+      710,
+      846
+     ],
+     [
+      722,
+      843
+     ],
+     [
+      734,
+      872
+     ],
+     [
+      724,
+      883
+     ],
+     [
+      658,
+      901
+     ],
+     [
+      660,
+      891
+     ],
+     [
+      652,
+      855
+     ]
+    ],
+    "fonte": "BES68"
+   },
+   {
+    "indice": "cinta a mare tra Quarda e piazza delle Erbe",
+    "px": [
+     [
+      821,
+      608
+     ],
+     [
+      770,
+      695
+     ],
+     [
+      764,
+      732
+     ],
+     [
+      753,
+      767
+     ],
+     [
+      773,
+      862
+     ]
+    ],
+    "fonte": "NIC01, BES68"
+   }
+  ]
+ },
+ "strade_senza_nome_trovato": [
+  15,
+  16,
+  18,
+  19,
+  23,
+  24,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  40,
+  41,
+  44,
+  48,
+  50,
+  58,
+  59,
+  61
+ ]
+}

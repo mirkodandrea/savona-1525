@@ -1,0 +1,9 @@
+// caracca.glb di Blender -> web/data/caracca.glb: immagini WebP, vertici quantizzati e compressi (meshopt), indici in ordine buono per la scheda grafica
+// NM=.../node_modules node nave/esporta.mjs
+import { createRequire } from 'module'; import { pathToFileURL, fileURLToPath } from 'url'; import fs from 'fs';
+const NM=process.env.NM, req=createRequire(NM+'/x.js'), imp=n=>import(pathToFileURL(req.resolve(n)).href), qui=n=>fileURLToPath(new URL(n,import.meta.url));
+const { NodeIO }=await imp('@gltf-transform/core'), { ALL_EXTENSIONS, EXTMeshoptCompression:EM }=await imp('@gltf-transform/extensions'), { weld, quantize, dedup, reorder, textureCompress }=await imp('@gltf-transform/functions'), { MeshoptEncoder:ME }=await imp('meshoptimizer'), sharp=(await imp('sharp')).default; await ME.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':ME}), d=await io.read(qui('caracca.glb'));
+for(const m of d.getRoot().listMeshes()) for(const p of m.listPrimitives()){ const n=p.getMaterial().getName(); if(!p.getMaterial().getBaseColorTexture()&&n!=='canapa') p.setAttribute('TEXCOORD_0',null); const a=p.getAttribute('TEXCOORD_0'); if(a){ const A=a.getArray(); for(let i=0;i<A.length;i++) A[i]=Math.round(A[i]*2048)/2048; } }
+await d.transform(dedup(),weld(),textureCompress({encoder:sharp,targetFormat:'webp',slots:/baseColor/,quality:84}),textureCompress({encoder:sharp,targetFormat:'webp',slots:/normal/,quality:86}),textureCompress({encoder:sharp,targetFormat:'webp',slots:/metallic/,quality:82}),reorder({encoder:ME,target:'size'}),quantize({pattern:/.*/,quantizationVolume:'mesh',quantizePosition:14,quantizeNormal:10,quantizeColor:8,quantizeTexcoord:12}));
+d.createExtension(EM).setRequired(true).setEncoderOptions({method:EM.EncoderMethod.QUANTIZE}); await io.write(qui('../web/data/caracca.glb'),d); console.log('caracca.glb',(fs.statSync(qui('../web/data/caracca.glb')).size/1e6).toFixed(2),'MB');

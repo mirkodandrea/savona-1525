@@ -1,0 +1,208 @@
+/* Interfaccia della visita. Tutto sta sotto html:not([data-modo=gioco]): il gioco usa la stessa pagina e non deve cambiare. */
+html:not([data-modo=gioco]){
+  --su:env(safe-area-inset-top,0px); --giu:env(safe-area-inset-bottom,0px); --sx:max(var(--s4),env(safe-area-inset-left,0px)); --dx:max(var(--s4),env(safe-area-inset-right,0px));
+  --barra:68px;                /* altezza della barra in alto */
+  --piede:0px;                 /* altezza dei modi in basso, sui telefoni */
+  background:var(--notte);
+
+  body{font:var(--c2)/1.5 var(--sans);color:var(--marmo);background:var(--notte)}
+  button{min-height:var(--dito);min-width:var(--dito);-webkit-tap-highlight-color:transparent}
+  :is(button,a,input,select,summary,canvas,[tabindex]):focus-visible{outline:3px solid var(--ocra);outline-offset:2px;border-radius:var(--angolo)}
+  :is(h2)[tabindex="-1"]:focus-visible{outline:0}
+  #c:focus-visible{outline:0}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  kbd{font:600 var(--c1)/1.4 var(--sans)}
+
+  /* il grado di certezza si legge dalla forma, non solo dal colore: pieno, mezzo, vuoto */
+  .certo::before,#segnali button::before,#cartelli div::before{content:'';display:inline-block;box-sizing:border-box;width:10px;height:10px;border-radius:50%;margin-right:8px;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);vertical-align:-.5px;flex:none}
+  [data-g=D]::before{background:currentColor!important;border-color:currentColor!important}
+  [data-g=I]::before,[data-g=O]::before{background:none!important;border:1.5px solid currentColor!important}
+  #cartelli [data-g=O]::before,#cartelli .orizzonte::before{display:none}
+
+  /* ---- barra in alto */
+  #sopra{position:fixed;inset:0 0 auto;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s4);padding:calc(var(--su) + var(--s3)) var(--dx) var(--s3) var(--sx);pointer-events:none;transition:opacity var(--moto),visibility var(--moto)}
+  #sopra>*{pointer-events:auto}
+  h1{font:400 24px/1 var(--serif);margin:0;justify-self:start;white-space:nowrap}
+  h1 a{display:flex;align-items:center;min-height:var(--dito);padding:0 var(--s3);color:var(--marmo);text-decoration:none;background:var(--velo);border-radius:var(--angolo)} h1 a:hover{color:var(--ocra-viva)}
+  #modi,#esplora,#comandi,#lingua{display:flex;align-items:center} #modi{gap:var(--s2)}
+  #esplora,#comandi{background:var(--velo);border-radius:var(--angolo)} #comandi{justify-self:end}
+  #modi button,#comandi button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 14px;border-radius:var(--angolo);white-space:nowrap;transition:background var(--moto),color var(--moto)}
+  #comandi button{padding:0 11px}
+  #comandi :is(#gioca,#suoni){display:none!important}
+  #esplora .ic{display:none}
+  #esplora button:hover,#comandi button:hover{background:var(--serpentino)}
+  #esplora button[aria-pressed=true],#lingua button[aria-pressed=true],#comandi button[aria-expanded=true]{background:var(--marmo);color:var(--notte)}
+  #avviatour{background:var(--ocra);color:#17120a;font-weight:500} #avviatour:hover{background:var(--ocra-viva)}
+  #fotoapri{display:none!important} .volo:not(.scheda) #fotoapri,.cammino #fotoapri{display:inline-flex!important}
+  #lingua{border-radius:var(--angolo)} #comandi #lingua{border-left:1px solid #e9e6dd40;margin-left:var(--s1)} #comandi #lingua button{padding:0 var(--s2)}
+  #avviso{top:auto;bottom:38vh;background:var(--velo)}
+
+  /* col mouse catturato la barra non serve: si ritira e resta scritto come riaverla */
+  #esc{display:none;position:fixed;z-index:3;left:50%;top:calc(var(--su) + var(--s4));transform:translateX(-50%);margin:0;padding:var(--s2) 14px;font-size:var(--c2);white-space:nowrap;background:var(--velo);border-radius:var(--angolo);pointer-events:none} #esc kbd{color:var(--ocra-viva)} #esc span+kbd{margin-left:var(--s3)}
+  .catturato:is(.volo,.cammino):not(.scheda,.inmappa,.infoto,.intour){#sopra{opacity:0;visibility:hidden} #esc{display:block} #guidaapri{visibility:hidden}}
+
+  /* ---- punti di vista, dall'alto */
+  #sotto{z-index:2;padding:0;background:none;pointer-events:none} #aiuto{display:none!important}
+  #scheda{display:block;width:fit-content;max-width:min(66ch,calc(100vw - 2*var(--s4)));margin:0 var(--dx) 0 var(--sx);padding:var(--s2) var(--s3) var(--s3) var(--s4);background:var(--velo);border-radius:var(--angolo) var(--angolo) 0 0;pointer-events:auto}
+  #scapo{display:flex;align-items:center;gap:var(--s2) var(--s4)} #scheda h2{font:400 var(--c4)/1.2 var(--serif);margin:0} #grado{font-size:var(--c1);color:var(--marmo)}
+  #leggi{margin-left:auto;padding:0 var(--s2);color:var(--marmo);text-decoration:underline;text-decoration-color:var(--ocra);text-underline-offset:5px;font-size:var(--c2)}
+  #testo{margin:0;font:400 16px/1.5 var(--serif);max-height:34vh;overflow:auto} .ridotto #testo{display:none}
+  .ridotto #scheda{padding-bottom:var(--s2)}
+  #viste{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 var(--dx) var(--giu) var(--sx);background:var(--velo);scroll-padding:0 60px;pointer-events:auto}
+  #viste button{flex:none;padding:0 var(--s3);white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent;color:var(--marmo)} #viste button:hover{background:var(--serpentino)} #viste button:focus-visible{outline-offset:-4px}
+  #viste button[aria-current=true]{border-bottom-color:var(--ocra);color:#fff}
+  .libera #scheda{display:none}
+  :is(.volo,.cammino,.accolto,.scheda) #sotto{display:none}
+
+  /* ---- dove si e' e come ci si muove */
+  #quadro{position:fixed;z-index:2;left:var(--sx);bottom:calc(var(--s4) + var(--giu));display:none;align-items:center;gap:var(--s2);flex-wrap:wrap;max-width:min(560px,calc(100vw - 250px))}
+  .pronta:not(.scheda,.accolto,.intour,.inmappa,.infoto) #quadro{display:flex}
+  .pronta:not(.volo,.cammino) #quadro{left:auto;right:var(--dx);bottom:calc(var(--dito) + 6px + var(--s4) + var(--giu));flex-direction:column-reverse;align-items:flex-end} .pronta:not(.volo,.cammino) #dove{display:none}
+  .vetrina #quadro{display:none!important}
+  #dove{padding:var(--s2) var(--s4) var(--s2) var(--s3);background:var(--velo);border-radius:var(--angolo);min-height:var(--dito);display:flex;flex-direction:column-reverse;justify-content:center} #dove.sopra{flex-direction:column}
+  #dove b{font:400 20px/1.2 var(--serif)} #dove span{font-size:var(--c1);line-height:1.35;color:var(--marmo)} #dove span:empty,#dove[hidden]{display:none}
+  #guidaapri{padding:0 14px;background:var(--velo);border-radius:var(--angolo)} #guidaapri:hover{background:var(--serpentino)} #guidaapri[aria-expanded=true]{background:var(--marmo);color:var(--notte)}
+  #guida{order:-1;flex-basis:100%} .pronta:not(.volo,.cammino) #guida{order:1;flex-basis:auto}
+  #guida dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:7px var(--s4);margin:0;padding:var(--s3) var(--s4);width:fit-content;background:var(--velo);border-radius:var(--angolo);font-size:var(--c2);line-height:1.35} #guida :is(dt,dd){margin:0} #guida dt{display:flex;gap:6px;white-space:nowrap} #guida kbd{color:var(--ocra-viva)}
+
+  /* ---- nomi sulla scena */
+  #segnali,#mirino{display:none} #segnali,#cartelli{position:fixed;inset:0;pointer-events:none;overflow:hidden;overflow:clip}
+  .volo:not(.scheda,.inmappa) #segnali{display:block}
+  #segnali button,#cartelli div{position:absolute;left:0;top:0;white-space:nowrap;background:var(--velo);color:var(--marmo);border-radius:var(--angolo)}
+  #segnali button{min-height:34px;padding:0 var(--s3);font:400 16px/1 var(--serif);pointer-events:auto;visibility:hidden}
+  #segnali button::after{content:'';position:absolute;left:calc(50% + var(--t,0px));top:100%;width:1.5px;height:12px;background:var(--marmo)}
+  #segnali button:is(:hover,.punta){background:var(--ocra);color:#17120a}
+  #cartelli div{font-size:var(--c1);padding:3px 9px;transition:opacity .2s}
+  .volo:not(.scheda,.inmappa) #mirino{display:block;position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--marmo);border:1px solid var(--notte);pointer-events:none} #mirino.punta{background:var(--ocra)}
+  #vnero{position:fixed;inset:0;background:#07090a;opacity:0;pointer-events:none}
+
+  /* ---- pergamene: schede, luoghi, opzioni, fonti, tappe. Il filetto doppio e' quello del cartiglio della mappa */
+  .foglio{position:fixed;z-index:4;display:flex;flex-direction:column;box-sizing:border-box;color:var(--inchiostro);background:radial-gradient(ellipse at 50% 40%,var(--pergamena) 45%,var(--pergamena2));border:2px solid var(--inchiostro);box-shadow:inset 0 0 0 4px var(--pergamena2),inset 0 0 0 5px var(--inchiostro),0 6px 28px #0007;padding:var(--s4) 20px;font:400 var(--c3)/1.5 var(--serif)} .foglio[hidden]{display:none}
+  .foglio :is(button,a,input,select,summary,[tabindex]):focus-visible{outline-color:var(--cinabro);outline-offset:1px}
+  .foglio :is(h2)[tabindex="-1"]:focus-visible{outline:0}
+  .foglio .testa{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex:none;font-size:var(--c2);color:var(--inchiostro2);min-height:var(--dito)}
+  .foglio h2{font:400 var(--c5)/1.12 var(--serif);color:var(--cinabro);margin:0;text-wrap:balance} .foglio .testa h2{font-size:25px}
+  .foglio h3{font:600 var(--c2)/1.35 var(--sans);color:var(--inchiostro);margin:var(--s5) 0 var(--s1)} .foglio p{margin:0 0 var(--s2)}
+  .foglio a{color:var(--cinabro);text-underline-offset:3px}
+  .foglio .chiudi{display:inline-flex;align-items:center;gap:6px;flex:none;padding:0 var(--s2);margin-right:-6px;color:var(--inchiostro);font:400 var(--c2)/1 var(--sans);border:0;border-radius:var(--angolo);float:none} .foglio .chiudi .ic{width:16px;height:16px} .foglio button:hover{background:#33241a17}
+  .foglio .corpo,#lcorpo{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding:2px var(--s1) var(--s2);margin:0 calc(-1*var(--s1));scrollbar-width:thin;scrollbar-color:#33241a80 transparent}
+  .foglio button:not(.chiudi){border-radius:0;font:400 var(--c3)/1.25 var(--serif);color:var(--inchiostro)}
+  .foglio .primo{background:var(--inchiostro)!important;color:var(--pergamena)!important}
+
+  #luogo{top:calc(var(--su) + var(--barra));right:var(--dx);bottom:calc(var(--s4) + var(--giu));width:min(420px,40vw)}
+  #lconta{font:400 var(--c2)/1.3 var(--sans)} #luogo #lnome{margin:var(--s1) 0 var(--s2)} #lgrado{font:500 var(--c2)/1.4 var(--sans);margin-bottom:var(--s3)!important}
+  #lfonti{margin:0;padding:0;list-style:none;font-size:16px} #lfonti li{padding:5px 0} #ltutte{margin-top:var(--s2);padding:0 var(--s3);border:1px solid #33241a80!important;font-size:16px!important}
+  #lnav{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);flex:none;padding-top:var(--s3);margin-top:var(--s1);border-top:1px solid #33241a59} #lnav button{text-align:left;padding:var(--s2) var(--s2);min-width:0} #lnav button+button{text-align:right} #lnav small{display:block;font:400 var(--c1)/1.3 var(--sans);color:var(--inchiostro2)} #lnav b{display:block;font-weight:400;font-size:16px;line-height:1.2}
+
+  #luoghi,#opzioni{top:calc(var(--su) + var(--barra));right:var(--dx);width:min(400px,calc(100vw - 2*var(--s4)));max-height:calc(100dvh - var(--barra) - var(--su) - var(--giu) - var(--s4))} #luoghi .corpo>:first-child{font-size:16px} #luoghi h3{margin-top:var(--s4)}
+  #luoghi ul{margin:0;padding:0;list-style:none} #luoghi li button{display:flex;align-items:center;width:100%;text-align:left;padding:var(--s1) var(--s2)} #legenda{display:grid;gap:6px;font-size:16px;padding:0 var(--s2)!important} #legenda li{display:flex;align-items:center}
+  #opzioni h3{margin-top:var(--s4)} #opzioni .corpo>h3:first-child{margin-top:0}
+  #giorno{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:var(--s3)} #ore{width:100%;height:var(--dito);margin:0;accent-color:var(--cinabro);cursor:pointer} #ora{font-variant-numeric:tabular-nums;min-width:2.8em;text-align:right} #corri{padding:0 var(--s3);border:1px solid #33241a80!important} #corri[aria-pressed=true]{background:var(--inchiostro)!important;color:var(--pergamena)!important}
+  #nomi{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;padding:var(--s2) 0;margin-top:var(--s3);text-align:left;border-block:1px solid #33241a40!important}
+  #nomi i{flex:none;width:44px;height:24px;border:2px solid var(--inchiostro);border-radius:12px;position:relative} #nomi i::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--inchiostro);transition:transform var(--moto)} #nomi[aria-pressed=true] i{background:var(--inchiostro)} #nomi[aria-pressed=true] i::after{background:var(--pergamena);transform:translateX(20px)}
+  #qualita{width:100%;min-height:var(--dito);padding:0 var(--s3);font:400 var(--c3)/1.2 var(--serif);color:var(--inchiostro);background:transparent;border:1px solid #33241a80;border-radius:0} #qualita option{background:var(--pergamena);color:var(--inchiostro)} #qnota{font:400 var(--c1)/1.4 var(--sans);color:var(--inchiostro2);margin:6px 0 0!important}
+  #olingua #lingua{width:fit-content;border:1px solid #33241a80;border-radius:0} #olingua #lingua button{padding:0 var(--s4)} #olingua #lingua button[aria-pressed=true]{background:var(--inchiostro)!important;color:var(--pergamena)!important}
+
+  #pannello{z-index:7;inset:0 0 0 auto;width:min(720px,100%);overflow:hidden;padding:calc(var(--s3) + var(--su)) 0 0;transform:translateX(102%);background:radial-gradient(ellipse at 50% 40%,var(--pergamena) 45%,var(--pergamena2));color:var(--inchiostro)} .fonti #pannello{transform:none;transition:transform .3s}
+  #pannello>#chiudi{border:0;align-self:flex-end;margin-right:var(--s5)} #pannello>div{overflow:auto;overscroll-behavior:contain;padding:0 clamp(20px,5vw,48px) calc(48px + var(--giu));margin:0 5px} #pannello h2{margin:0 0 var(--s3);max-width:16em}
+  #pannello details{border-top:1px solid #33241a59} #pannello details[hidden]{display:none} #pannello summary{display:flex;align-items:center;gap:var(--s3);min-height:48px;cursor:pointer;list-style:none} #pannello summary::-webkit-details-marker{display:none} #pannello summary::before{content:'';width:8px;height:8px;border:solid var(--cinabro);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform var(--moto);flex:none} #pannello details[open]>summary::before{transform:rotate(45deg)} #pannello summary h3{font:400 20px/1.25 var(--serif);margin:0} #pannello summary:hover h3{color:var(--cinabro)}
+  #pannello details>:not(summary){margin-left:20px;max-width:64ch} #pannello ul{padding-left:18px;margin-bottom:var(--s4)} #pannello details ul{margin-left:20px;padding-left:16px} #pannello li{margin:0 0 var(--s2)}
+
+  /* ---- benvenuto */
+  #benvenuto{position:fixed;z-index:2;left:50%;bottom:calc(var(--s6) + var(--giu));transform:translateX(-50%);width:min(980px,calc(100vw - 2*var(--s4)));padding:var(--s4) var(--s5) var(--s5);background:var(--velo);border-radius:var(--angolo)} #benvenuto[hidden]{display:none}
+  #benvenuto::before{content:'';position:absolute;inset:0 0 auto;height:9px;border-radius:var(--angolo) var(--angolo) 0 0;background:linear-gradient(var(--marmo) 0 3px,var(--serpentino) 3px 6px,var(--marmo) 6px)}
+  #benvenuto h2{font:400 26px/1.2 var(--serif);margin:var(--s3) 0 var(--s4)} #benvenuto>div{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  #benvenuto button{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:var(--s1) var(--s3);text-align:left;padding:var(--s4);background:var(--serpentino);border-radius:var(--angolo);transition:background var(--moto)} #benvenuto button:hover{background:#32453f} #benvenuto button b{font:400 21px/1.2 var(--serif);align-self:center} #benvenuto button span{grid-column:1/3;font-size:var(--c2);line-height:1.45}
+  #benvenuto #btour{background:var(--ocra);color:#17120a} #benvenuto #btour:hover{background:var(--ocra-viva)}
+  .accolto #avviatour{visibility:hidden}
+
+  /* ---- avvio: solo l'aspetto */
+  #velo{z-index:9;background:var(--notte);gap:var(--s4)} #velo::after{content:'';position:absolute;inset:auto 0 0;height:36px;background:linear-gradient(var(--marmo) 0 12px,var(--serpentino) 12px 24px,var(--marmo) 24px)} #velo b{font-size:clamp(44px,8vw,96px);letter-spacing:-.015em} #barra{height:4px;background:var(--serpentino)} #stato{color:var(--marmo);font-variant-numeric:tabular-nums} #menopeso{margin-top:var(--s2);padding:0 18px;background:var(--serpentino);color:var(--marmo);font-size:var(--c2);border-radius:var(--angolo)} #menopeso:hover{background:#32453f}
+
+  /* ---- tour narrato */
+  .intour :is(#sopra,#sotto,#cartelli,#leva,#benvenuto,#esc,#quadro,#gmini){display:none!important} .intour #c{cursor:default}
+  #tour{--alto:clamp(28px,7.5vh,84px);--basso:max(calc(76px + var(--giu)),11vh);position:fixed;inset:0;z-index:1;pointer-events:none} #tnero,#tlampo{position:absolute;inset:0;opacity:0;background:#07090a} #tlampo{background:#dfe8ff}
+  #tour::before,#tour::after{content:'';position:absolute;inset:0 0 auto;height:var(--alto);background:#07090a} #tour::after{inset:auto 0 0;height:var(--basso)}
+  #tcap{position:absolute;left:clamp(20px,6vw,90px);top:18vh;opacity:0;padding-right:20px;text-shadow:0 0 3px #000c,0 2px 24px #000} #tcap.su{animation:tcap 6s .5s both} #tcap b{display:block;font:400 clamp(32px,5.2vw,68px)/1.05 var(--serif);text-wrap:balance} #tnum{font-size:var(--c3);color:var(--marmo)}
+  #tnota{position:absolute;z-index:1;inset:0 var(--dx) auto var(--sx);height:var(--alto);margin:0;display:flex;align-items:center;justify-content:flex-end;font-size:var(--c1);line-height:1.35;color:var(--marmo2);text-align:right}
+  #tsub{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--basso) + 14px);width:max-content;max-width:min(46em,calc(100% - 24px));text-align:center} #tsub[hidden]{display:none}
+  #tgr{display:inline-block;font-size:var(--c1);padding:3px 11px;border-radius:var(--angolo);background:var(--velo);margin-bottom:6px} #tgr[hidden]{display:none} #tfr{margin:0;padding:5px 16px 7px;background:#101617b8;border-radius:var(--angolo);font:400 clamp(18px,2.1vw,25px)/1.35 var(--serif);text-wrap:balance} .senza #tfr{display:none}
+  #tcom{position:absolute;z-index:2;inset:auto 0 0;height:var(--basso);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s4);padding:8px var(--dx) var(--giu) var(--sx);pointer-events:auto;transition:opacity .4s}
+  #tdove{min-width:0;font-size:var(--c1);color:var(--marmo2);line-height:1.35} #tdove b{display:block;font:400 19px/1.2 var(--serif);color:var(--marmo);overflow:hidden;text-overflow:ellipsis}
+  #tgiro,#tstr,#tvol{display:flex;align-items:center;gap:var(--s1)} #tstr{justify-self:end}
+  #tcom button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s3);color:var(--marmo);border-radius:var(--angolo);white-space:nowrap} #tcom button:hover{background:var(--serpentino)}
+  #tcom .primo{min-width:124px;background:var(--marmo);color:var(--notte);font-weight:500} #tcom .primo:hover{background:#fff} #tpausa .ic{width:18px;height:18px} #tour:not(.fermo) #tpausa .ic+.ic,#tour.fermo #tpausa .ic:first-child{display:none}
+  #tour:not(.muto) #tmuto .ic+.ic,#tour.muto #tmuto .ic:first-child{display:none} #tcom button[aria-pressed=false]{color:var(--marmo2);text-decoration:line-through} #tcom button[aria-expanded=true]{background:var(--marmo);color:var(--notte)}
+  #tstr button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #tsot[aria-pressed=false] .ic{opacity:.55} #tvolume{width:84px;height:var(--dito);margin:0;accent-color:var(--ocra);cursor:pointer}
+  #tbar{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--basso) - 9px);height:18px;pointer-events:auto;cursor:pointer} #tbar::before,#tbar i{content:'';position:absolute;left:0;top:7px;height:4px;width:100%;background:#e9e6dd4d} #tbar i{width:0;background:var(--ocra)} #tbar::after{content:'';position:absolute;inset:7px 0 auto;height:4px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--tappe,12) - 3px),#07090a calc(100%/var(--tappe,12) - 3px) calc(100%/var(--tappe,12)))}
+  .quieto #tcom{opacity:0;pointer-events:none} .intour:has(.quieto){cursor:none} .quieto #tbar{pointer-events:none}
+  #tlista{z-index:4;right:var(--dx);bottom:calc(var(--basso) + var(--s3));width:min(400px,calc(100vw - 2*var(--s4)));max-height:calc(100dvh - var(--basso) - var(--s5) - var(--su));pointer-events:auto} #tlista ol{margin:0;padding:0;list-style:none}
+  #tlista li button{display:grid;grid-template-columns:1.6em 1fr auto;align-items:baseline;gap:var(--s2);width:100%;text-align:left;padding:var(--s2)} #tlista li span{color:var(--inchiostro2)} #tlista li b{font-weight:400} #tlista li small{font:400 var(--c1) var(--sans);color:var(--inchiostro2);font-variant-numeric:tabular-nums} #tlista [aria-current=true]{background:var(--inchiostro)!important;color:var(--pergamena)!important} #tlista [aria-current=true] *{color:inherit!important}
+  /* chiusura: il titolo sull'ultima veduta, il buio, poi le scelte */
+  #tfine{position:fixed;inset:0;z-index:4;display:grid;align-content:center;justify-items:center;gap:var(--s5);padding:var(--s4);background:rgb(7 9 10/var(--buio,1));color:var(--marmo);text-align:center;pointer-events:none} #tfine[hidden]{display:none}
+  #tfine h2{font:400 clamp(46px,9vw,124px)/1 var(--serif);opacity:var(--titolo,1);text-shadow:0 2px 34px #000a;outline:none} #tfine>div{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);visibility:hidden;opacity:0}
+  #tfine.pronto{pointer-events:auto} #tfine.pronto>div{visibility:visible;opacity:1;transition:opacity 1.1s} #tfine button{padding:12px 22px;border-radius:var(--angolo);background:none;color:var(--marmo);border:1px solid #ffffff40} #tfine button:hover{border-color:#ffffffa0} #tfine .primo{background:var(--ocra);color:#17120a;border-color:transparent} #tfine .primo:hover{background:var(--ocra-viva)}
+  #tfine.via{opacity:0;transition:opacity 1.4s;pointer-events:none}
+
+  /* ---- bussola, leva e mappa grande (disegnate da mappa.js) */
+  #gioco.visita>:not(#gmini,#gmappa){display:none!important}
+  #gioco.visita #gmini{left:auto;top:auto;right:var(--dx);bottom:calc(var(--s4) + var(--giu));width:168px;height:168px} body:not(.volo,.cammino) #gmini,.scheda #gmini,.infoto #gmini{display:none!important}
+  body:not(.infoto) #leva{right:var(--dx);bottom:calc(var(--s4) + var(--giu));background:var(--velo)} :is(.scheda,.inmappa) #leva{display:none!important}
+  .fonti #esc{display:none!important}
+  .inmappa :is(#gmini,#sopra,#sotto,#quadro,#esc,#benvenuto,#luogo,#tour,#cartelli,.foglio){visibility:hidden!important}
+  #gmtesta{left:var(--sx);top:calc(var(--su) + var(--s4));max-width:min(300px,28vw)} #gmsub{line-height:1.4} #gmtesta.no #gmsub{color:var(--cinabro);font-weight:600}
+  #gmtasti{right:var(--dx);bottom:calc(var(--s4) + var(--giu))} #gmtasti button,#gmzoom button{min-height:var(--dito);background:var(--pergamena);color:var(--inchiostro);border:1px solid var(--inchiostro);border-radius:0}
+  #gmzoom{position:absolute;right:var(--dx);top:calc(var(--su) + var(--s4));display:grid;gap:var(--s2)} #gmzoom button{width:var(--dito);font:400 24px/1 var(--serif)} #gmzoom button:hover{background:#fff8e4} #gmcarta:focus-visible{outline-offset:-4px}
+
+  /* foto: stesso aspetto, senza sfocatura sopra la scena */
+  #fpan{background:var(--velo);backdrop-filter:none} #fpan :is(select,input){min-height:30px}
+
+  /* ================= misure */
+  @media (min-width:1181px){#tstr :is(#ttappe,#tmappa)>span{position:static;width:auto;height:auto;clip-path:none}}
+  @media (min-width:1400px){#tstr #tesci>span{position:static;width:auto;height:auto;clip-path:none}}
+  @media (max-width:1180px){#comandi>button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #comandi>button{padding:0 var(--s3)}}
+  @media (max-width:900px){#sopra{gap:var(--s2);grid-template-columns:auto 1fr auto} #modi{justify-self:center} h1{font-size:20px} #modi button{padding:0 var(--s3)}}
+  @media (max-width:760px){
+    /* scheda in basso, scena in alto: la camera e' gia' spostata da segnali.js */
+    #luogo{inset:auto 0 0;width:auto;height:50dvh;padding:var(--s2) var(--s4) calc(var(--s2) + var(--giu));border-width:2px 0 0} #luogo #lnome{font-size:25px;margin-top:0} #luogo .testa{margin-bottom:0}
+    #lnav{padding-top:var(--s1);margin-top:0} #lnav button{padding:var(--s1) var(--s2)}
+  }
+  @media (max-width:600px){
+    --barra:60px; --piede:62px;
+    #sopra{grid-template-columns:auto 1fr;padding-top:calc(var(--su) + var(--s2));padding-inline:max(10px,var(--sx) - 6px)} h1 a{padding:0 10px} h1{font-size:18px}
+    #comandi{justify-self:end;grid-column:2} #comandi>button{padding:0 11px;min-width:42px}
+    /* i modi stanno in fondo, sotto il pollice */
+    #modi{position:fixed;inset:auto 0 0;justify-self:stretch;height:calc(var(--piede) + var(--giu));padding:0 6px var(--giu);gap:0;background:var(--notte);display:grid;grid-template-columns:1.15fr 3fr;border-top:1px solid #e9e6dd33} #esplora{background:none;display:grid;grid-template-columns:repeat(3,1fr)}
+    #modi button{flex-direction:column;gap:2px;height:54px;padding:0 2px;font-size:var(--c1);line-height:1.15;white-space:normal} #esplora .ic{display:block} #avviatour{margin:0 4px 0 0}
+    .scheda #modi{display:none}
+    #sotto{bottom:calc(var(--piede) + var(--giu))} #viste{padding-bottom:0;padding-inline:var(--s2)} #scheda{max-width:none;width:auto;margin:0;border-radius:0} #scapo{gap:0 var(--s3);flex-wrap:nowrap} #scheda h2{font-size:20px} #testo{max-height:30dvh}
+    .pronta:not(.volo,.cammino) #quadro{bottom:calc(var(--piede) + var(--dito) + var(--dito) + 34px + var(--giu))} body:not(.ridotto):not(.volo,.cammino,.libera) #quadro{display:none!important}
+    .pronta.libera:not(.volo,.cammino) #quadro{bottom:calc(var(--piede) + var(--dito) + 24px + var(--giu))}
+    .pronta:is(.volo,.cammino) #quadro{bottom:auto;top:calc(var(--su) + var(--barra));left:10px;max-width:calc(100vw - 20px)} .pronta #guida{order:3!important}
+    #dove b{font-size:18px} #segnali button{min-height:44px;font-size:15px;padding:0 10px}
+    #gioco.visita #gmini{left:12px;right:auto;bottom:calc(var(--piede) + var(--s4) + var(--giu));width:116px;height:116px} body:not(.infoto) #leva{bottom:calc(var(--piede) + var(--s4) + var(--giu));right:14px}
+    #benvenuto{bottom:0;width:100%;border-radius:0;padding:var(--s3) var(--s3) calc(var(--s3) + var(--giu))} #benvenuto>div{grid-template-columns:1fr;gap:var(--s2)} #benvenuto h2{font-size:22px;margin:var(--s2) 4px var(--s3)} #benvenuto button{padding:11px 14px;gap:2px var(--s3)} #benvenuto button b{font-size:19px} #benvenuto button span{line-height:1.35} .accolto #modi{display:none}
+    #luoghi,#opzioni{inset:auto 0 0;width:auto;max-height:76dvh;padding-bottom:calc(var(--s4) + var(--giu));border-width:2px 0 0;z-index:5}
+    #pannello{border-width:0}
+    /* tour: due righe, i tre comandi del racconto sopra */
+    #tour{--basso:calc(138px + var(--giu));--alto:calc(52px + var(--su))} #tnota{padding-top:var(--su)}
+    #tcom{grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px var(--s2);padding:14px 10px calc(8px + var(--giu));align-content:space-between} #tgiro{grid-column:1/3;grid-row:2;justify-self:stretch;display:grid;grid-template-columns:1fr 1.4fr 1fr} #tdove b{font-size:17px;white-space:nowrap} #tdove{align-self:center} #tstr{gap:0} #tstr button{padding:0 11px} #tcom{grid-template-columns:minmax(0,1fr) auto}
+    #tlista{inset:auto 0 0;width:auto;max-height:76dvh;padding-bottom:calc(var(--s4) + var(--giu));border-width:2px 0 0}
+    #gmtesta{right:calc(var(--dx) + 60px);max-width:none;padding:var(--s3) var(--s4)} #gmtit{font-size:20px} #gmsub{font-size:14px} #gmzoom button{width:var(--dito)}
+  }
+  @media (max-width:380px){body.pronta:not(.volo,.cammino,.libera) #quadro{bottom:calc(var(--piede) + 2*var(--dito) + 62px + var(--giu))} #scapo{flex-wrap:wrap} #grado{order:3;flex-basis:100%;margin:0 0 6px}}
+  @media (pointer:coarse){#tvolume{display:none} #segnali button{min-height:44px} .faiuto.tast{display:none} #fpan :is(select,input,button){min-height:var(--dito)} #tbar{pointer-events:none}
+    .volo:not(.scheda,.inmappa,.infoto) #leva,.cammino:not(.inmappa,.infoto) #leva{display:block}}
+  @media (pointer:coarse) and (min-width:601px){#gioco.visita #gmini{left:var(--sx);right:auto;width:132px;height:132px} .pronta:is(.volo,.cammino) #quadro{left:calc(var(--sx) + 146px);max-width:calc(100vw - 440px)}}
+  /* telefoni in orizzontale */
+  @media (max-height:500px) and (min-width:601px){
+    --barra:56px; #sopra{padding-top:calc(var(--su) + 6px)} #tour{--basso:calc(62px + var(--giu));--alto:28px} #tcom{padding-top:6px} #tgiro button:not(.primo)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} #tcom .primo{min-width:110px} #tdove b{font-size:17px;white-space:nowrap} #tcap{top:24vh}
+    #benvenuto{bottom:var(--s2);padding:var(--s2) var(--s4) var(--s4)} #benvenuto h2{font-size:21px;margin:var(--s2) 0} #benvenuto button{padding:var(--s3)} #benvenuto button b{font-size:18px} #benvenuto button span{font-size:14px;line-height:1.35}
+    #gmtesta{padding:var(--s2) var(--s4);max-width:min(240px,29vw)} #gmtit{font-size:19px} #gmsub{font-size:13px;line-height:1.35} #gmtasti{flex-direction:column;align-items:flex-end}
+    #luogo{bottom:var(--s2);padding:var(--s2) var(--s4)} #luogo #lnome{font-size:24px} #lnav{padding-top:0;margin:0} #lnav button{padding:3px var(--s2)}
+    #guida dl{font-size:14px;gap:3px var(--s3);padding:var(--s2) var(--s3)} #testo{max-height:40vh}
+  }
+  @media (prefers-reduced-motion:reduce){#tcap.su{animation:none;opacity:1} #tcom{transition:none}}
+}
+@keyframes tcap{0%{opacity:0;transform:translateY(10px)}18%,72%{opacity:1;transform:none}100%{opacity:0}}
