@@ -77,3 +77,10 @@ Poi si apre http://localhost:8525.
 - i materiali di terzi da scaricare a parte: scansioni di [Poly Haven](https://polyhaven.com), catture di movimento della [Carnegie Mellon](http://mocap.cs.cmu.edu), movimenti di Quaternius, pezzi di MakeHuman per i corpi.
 
 Le voci del tour si rifanno solo con una chiave propria del servizio di sintesi, passata nell'ambiente.
+
+## Licenze
+
+- **Codice**: licenza MIT, testo in [LICENSE](LICENSE). Vale per i programmi in `sorgenti/` e `strumenti/`, per le pagine, i fogli di stile e gli script del sito.
+- **Contenuti nostri**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it), testo in [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt). Vale per testi, copione, voci, musica, immagini, filmato e modelli fatti per questo progetto. Si possono riusare e modificare citando "Savona, 1525 di mirkodandrea", con il collegamento a questa pagina e l'indicazione delle modifiche.
+- **Materiali di altri**: restano sotto la loro licenza, elencata con gli autori in [FONTI.md](FONTI.md) e nei file `crediti.json` di `sorgenti/riferimenti/`. In particolare le immagini ricavate da foto CC BY-SA (coro, pulpito) restano CC BY-SA, e i dati di OpenStreetMap sono sotto [ODbL](https://www.openstreetmap.org/copyright).
+- **Librerie** dentro `app.js` e `operaio.js`: three.js e three-mesh-bvh (MIT), postprocessing (Zlib), n8ao (CC0).
