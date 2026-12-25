@@ -4,6 +4,8 @@ Ricostruzione 3D di Savona intorno al 1525, prima della distruzione della catted
 
 È ricavata da documenti storici per quanto possibile; i dettagli mancanti sono immaginati. Fonti storiche, crediti e ipotesi sono in [FONTI.md](FONTI.md) e nel pannello "Fonti" del sito. La voce narrante è sintetica. Le pareti rocciose del Priamàr sono ricavate da scansioni di [Poly Haven](https://polyhaven.com) (CC0) di Dario Barresi e Rico Cilliers.
 
+> **Fatto con agenti AI.** Tutto il lavoro è stato realizzato da agenti di intelligenza artificiale, soprattutto Claude (Anthropic) e Codex (OpenAI), sotto la direzione di una persona che ha scelto, provato e corretto: ricerca delle fonti, codice, modelli, immagini, testi, traduzione, musica e voci. Fanno eccezione i materiali di altri autori, come foto, scansioni e registrazioni, citati in [FONTI.md](FONTI.md). Le fonti sono indicate per poterle controllare, ma nessuno storico ha rivisto l'insieme: possono esserci errori, e non va usato come fonte storica.
+
 ## Il tour
 
 Otto capitoli in circa sei minuti, in italiano e in inglese, lungo una giornata della primavera del 1525: una caracca entra in porto, poi vengono piazza Colombo, il Brandale, il sagrato di marmo, l'interno della cattedrale e la loggia sul mare; si chiude con il racconto della distruzione e il ritorno. I sottotitoli segnano ciò che è documentato, ciò che sostengono gli studiosi e ciò che è un'ipotesi. Si può interrompere e girare per conto proprio: in volo, a piedi, o con la mappa, dove un clic porta sul posto. Camminando compaiono i nomi delle vie attestati negli atti del tempo.
@@ -77,6 +79,18 @@ Poi si apre http://localhost:8525.
 - i materiali di terzi da scaricare a parte: scansioni di [Poly Haven](https://polyhaven.com), catture di movimento della [Carnegie Mellon](http://mocap.cs.cmu.edu), movimenti di Quaternius, pezzi di MakeHuman per i corpi.
 
 Le voci del tour si rifanno solo con una chiave propria del servizio di sintesi, passata nell'ambiente.
+
+## Come contribuire
+
+Il contributo più utile è correggere la storia: un edificio al posto sbagliato, un nome di via, una data, una fonte che non conosciamo.
+
+- **Segnalare un errore**: apri una [segnalazione](https://github.com/mirkodandrea/savona-1525/issues) e scrivi dove si vede (il luogo, la tappa del tour o un'immagine), che cosa non torna e da quale fonte risulta: titolo, pagina, collegamento se c'è. Per un difetto tecnico aggiungi browser, sistema e scheda video.
+- **Proporre una modifica**: lavora sui file in `sorgenti/`, non su quelli compilati nella radice come `app.js`, e apri una pull request. I testi e le inquadrature del tour stanno in `sorgenti/scene/`. Per provare la pagina vedi [Ricompilare la pagina](#ricompilare-la-pagina). Per un cambiamento grande conviene parlarne prima in una segnalazione.
+- **Dire quanto è certo**: ogni aggiunta storica deve dire se è documentata, sostenuta dagli studiosi o ipotizzata.
+- **Immagini, suoni e modelli**: solo se sono tuoi o hanno una licenza libera, con autore, collegamento e licenza.
+- **Agenti AI**: si possono usare; scrivilo nella pull request e controlla di persona fonti e risultato.
+
+Chi contribuisce accetta che il codice sia distribuito con licenza MIT e gli altri contenuti con CC BY 4.0.
 
 ## Licenze
 
