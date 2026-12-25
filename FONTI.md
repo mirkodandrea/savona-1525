@@ -69,6 +69,10 @@ La voce è sintetica (Google Gemini). La musica è un brano originale generato d
 
 Acqua e legno: registrazioni di oggi da Freesound, tutte CC0: [Pfannkuchn](https://freesound.org/people/Pfannkuchn/sounds/360631/), [richardemoore](https://freesound.org/people/richardemoore/sounds/260263/), [craigsmith](https://freesound.org/people/craigsmith/sounds/480838/), [PimFeijen](https://freesound.org/people/PimFeijen/sounds/195193/), [Walter_Odington](https://freesound.org/people/Walter_Odington/sounds/31574/).
 
+Campane di Santa Maria: il suono è un’ipotesi. È una registrazione di oggi delle campane di Santa Maria Assunta a Cles, di Cirolini P, CC0: [Campane di Cles 2](https://commons.wikimedia.org/wiki/File:Campane_di_Cles_2.flac).
+
+Gabbiani: una registrazione di oggi sopra una città di mare all’alba, di earthcalling, pubblico dominio: [Gulls above the street at dawn](https://commons.wikimedia.org/wiki/File:Gulls_above_the_street_at_dawn.ogg).
+
 ## Margine d'errore
 
 Le piante storiche, sovrapposte tra loro, non coincidono: gli scarti misurati vanno da circa 2 a 28 metri. La lunghezza della chiesa è di circa 61 metri negli scavi del 2016-17 e di circa 55 nella pianta cinquecentesca; qui vale la prima.
