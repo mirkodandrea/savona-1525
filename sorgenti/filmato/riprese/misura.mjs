@@ -1,0 +1,7 @@
+// node misura.mjs cartella [nome a b]... : fluidita' misurata per ogni ripresa, solo sui quadri montati
+import fs from 'node:fs'; import {execSync} from 'node:child_process';
+const D=process.argv[2]; const S=JSON.parse(execSync(`python3 -c "import sys,json; sys.path.insert(0,'consegna6'); from monta6 import SCENE; print(json.dumps(SCENE))"`));
+const n3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]), an=x=>Math.abs(Math.atan2(Math.sin(x),Math.cos(x))), G=180/Math.PI;
+for(const [n,a,b] of S){ if(!fs.existsSync(`${D}/${n}.json`)) continue; const d=JSON.parse(fs.readFileSync(`${D}/${n}.json`)).slice(a,b); const max=(f,k0=1)=>{ let m=0,q=0; for(let i=k0;i<d.length;i++){ const v=f(i); if(v>m){ m=v; q=d[i].j; } } return m.toFixed(2)+'@'+q; };
+ const pn=i=>d[i].pt[0].length&&d[i].pt.every(p=>p.every(Number.isFinite));
+ console.log(n.padEnd(13),`${b-a}q`,'| eroe passo m',max(i=>n3(d[i].p,d[i-1].p)),'giro gradi',max(i=>an(d[i].yaw-d[i-1].yaw)*G),'posa m',pn(0)?max(i=>Math.max(...d[i].pt.map((p,k)=>n3(p,d[i-1].pt[k])))):'?','| cam passo',max(i=>n3(d[i].cam,d[i-1].cam)),'accel',max(i=>Math.hypot(...[0,1,2].map(k=>d[i].cam[k]-2*d[i-1].cam[k]+d[i-2].cam[k])),2),'rot',max(i=>n3(d[i].dir,d[i-1].dir)*G),'accrot',max(i=>Math.hypot(...[0,1,2].map(k=>d[i].dir[k]-2*d[i-1].dir[k]+d[i-2].dir[k]))*G,2),'| urti',(d.at(-1).urti-d[0].urti),'gente min',Math.min(...d.map(q=>q.d)),'coperto',d.filter(q=>q.vista<.97).length,'fermo',d.filter(q=>q.v<.2&&q.st==='terra').length,'| stati',d.filter((q,i)=>!i||q.st!==d[i-1].st).map(q=>q.st+'@'+q.j).join(' ')); }

@@ -1,0 +1,3 @@
+// continuita' del taglio: ultimo quadro della corsa contro il primo del salto, osso per osso (gradi, rotazione rispetto all'osso padre)
+import {leggi,scheletro,Q} from './ossa.mjs'; const {sc,L}=leggi('../prove12/a.js','SEQ'),S=scheletro(sc),{IX,PAD}=S,C=leggi('./corsa_pose.js','CORSAF').L; const g=(o,i)=>Q.n(S.g(o.D,i)),loc=(o,i)=>Q.m(Q.i(g(o,PAD[i])),g(o,i));
+for(const n of ['pelvis','spine_03','head',...'lr'.split('').flatMap(l=>['thigh','calf','foot','upperarm','lowerarm','hand'].map(x=>x+'_'+l))]){ const i=IX[n],d=(a,b)=>(Q.an(n==='pelvis'?g(a,i):loc(a,i),n==='pelvis'?g(b,i):loc(b,i))*57.3).toFixed(1).padStart(5); console.log(n.padEnd(11),'corsa 78->79',d(C[78],C[79]),' TAGLIO 79->4',d(C[79],L[4]),' salto 4->5',d(L[4],L[5])); }

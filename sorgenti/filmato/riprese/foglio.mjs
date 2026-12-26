@@ -1,0 +1,10 @@
+// foglio.jpg : ritagli 640x480 al 100% dai quadri definitivi (senza tinta); in fondo prima/dopo delle correzioni e scala 1 contro scala 2
+import fs from 'node:fs'; import {execFileSync} from 'node:child_process'; import { chromium } from '../node_modules/playwright-core/index.mjs';
+const D=new URL('../prove12/',import.meta.url).pathname,C=new URL('.',import.meta.url).pathname; const n=(a,j)=>`${a}_${String(j).padStart(4,'0')}.jpg`, L=[]; let k=0;
+const R=(d,a,j,x,y,t)=>{ const o=`${D}fo${k++}.png`; execFileSync('ffmpeg',['-v','error','-y','-i',`${D}${d}/${n(a,j)}`,'-vf',`crop=640:480:${x}:${y}`,o]); L.push([o,t]); };
+R('q','torre5',125,1000,560,'tuffo 125'); R('q','torre5',175,1040,360,'tuffo 175'); R('q','torre5',215,1040,600,"tuffo 215 (ascella a posto)"); R('q','bra6',14,700,160,'Brandale 14 (cappuccio a posto)');
+R('q','bra6',52,560,480,'Brandale 52'); R('q','corda7',14,900,480,'corda 14'); R('q','corda7',78,560,300,'corda 78'); R('q','vic6',55,560,600,'vicolo 55');
+R('q','vic6',101,320,560,'vicolo 101'); R('q','vic6',130,700,420,'vicolo 130'); R('q','corsa8',60,1000,0,'corsa 60'); R('q','fin8',70,780,120,'posa 70');
+R('t0','corsa8',60,1000,0,'corsa 60, PRIMA'); R('q','corsa8',60,1000,0,'corsa 60, DOPO'); R('t0','corsa8',78,1000,0,'corsa 78, PRIMA'); R('q','corsa8',78,1000,0,'corsa 78, DOPO');
+R('t','torre5',186,460,560,'tuffo 186, scala 1'); R('q','torre5',186,460,560,'tuffo 186, scala 2 ridotta'); R('q','vic6',110,130,600,'arco: vicolo 110'); R('q','vic6',110,820,40,'vicolo 110');
+const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:2560,height:2400}}); await p.setContent('<body style="margin:0;display:grid;grid-template-columns:repeat(4,640px)">'+L.map(([f,t])=>`<div style="position:relative;height:480px"><img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}"><b style="position:absolute;left:0;top:0;background:#000b;color:#fff;font:20px sans-serif;padding:4px 10px">${t}</b></div>`).join('')); await p.waitForTimeout(500); await p.screenshot({path:C+'foglio.jpg',type:'jpeg',quality:95}); await b.close();

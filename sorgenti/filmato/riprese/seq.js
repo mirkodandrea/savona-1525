@@ -1,0 +1,4 @@
+// sequenza ravvicinata della posa finale, continua come in ripresa: ogni 3 quadri una foto (SEQO opzioni, SEQN prefisso)
+(async()=>{ const o={centra:5.4,...(window.SEQO||{})}, N=window.SEQN||'s', K=savona.eroe.scheletro,e=savona.eroe; const r=FIN8(o),S={}; e.regia=null; window.PASSO0??=e.passo; e.passo=PASSO0; r.prima(); await r.prepara(S); savona.cinema.taglio=true; savona.cinema.esp=r.esp; await BANCO.carica(40); await BANCO.carica(30); BANCO.azzera(1532);
+ const L=[]; for(let j=0;j<=(window.SEQF||130);j++){ r.ogni(j,S); savona.cinema.taglio=true; await BANCO.quadro(r.dt(j)); L.push({D:Array.from(K.A.D,x=>+x.toFixed(5)),p:K.A.p.toArray().map(x=>+x.toFixed(4))}); if(j%10===0) await FOTO(N+String(j).padStart(3,'0')); }
+ await SALVA('../prove12/'+N+'.js','window.SEQ='+JSON.stringify({sc:{PAD:Array.from(K.PAD),IX:K.IX,rip:K.rip.map(v=>v.toArray())},L})+';'); console.log('ok',L.length); })().catch(x=>console.log('ERR',x.stack));

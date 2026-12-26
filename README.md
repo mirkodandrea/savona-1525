@@ -45,6 +45,7 @@ La cartella [`sorgenti/`](sorgenti/) ha la stessa struttura del progetto. Resta 
 - `scene/` il copione e la regia del tour e le consegne del gioco, in file di testo (guida in `scene/LEGGIMI.md`).
 - `nave/` la caracca del tour.
 - `strumenti/` filmato, montaggio e prove.
+- `filmato/` le riprese e il montaggio del filmato di presentazione del gioco.
 - `ricerca/` e `riferimenti/` appunti sulle fonti, ritagli delle foto, scansioni delle rocce.
 - `LEGGIMI.md` spiega com'è fatto il progetto pezzo per pezzo; `costruisci.sh`, `genera.sh` e `deriva.sh` sono gli script di costruzione.
 

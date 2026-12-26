@@ -1,0 +1,17 @@
+// Apre il gioco su una partita pronta, spegne il ciclo automatico e carica il banco
+import fs from 'node:fs'; import { chromium } from 'playwright-core';
+export async function apri({porta=8551,w=640,h=360,pos=[-9.41,24.5,-62.14],yaw=0,ora=10,torri=['Torre del Brandale'],scala=1}={}){
+  const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']}); const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:scala,locale:'it-IT'}); p.on('requestfailed',r=>console.log('MANCA',r.url().slice(-60))); p.on('pageerror',e=>console.log('ERRORE',e.message.slice(0,300)));
+  await p.addInitScript(q=>{ let n=1525; Math.random=()=>((n=n*48271%2147483647)/2147483647); navigator.getGamepads=()=>[]; /* il mondo nasce gia' fermo: gente e bestie tirano a sorte da un seme loro, che non deve avanzare a tempo reale */ let sv; 
+    /* i percorsi dei passanti arrivano da due operai: le risposte si tengono da parte e si consegnano in ordine, solo con PASSI(), fra un quadro e l'altro */
+    const W0=window.Worker, pronte=[]; let fuori=0;
+    window.Worker=class extends W0{ constructor(...a){ super(...a); this.passi=false; this.su=null; super.addEventListener('message',e=>{ if(this.passi) pronte.push([e.data.id,()=>this.su?.(e)]); else this.su?.(e); }); }
+      set onmessage(f){ this.su=f; } get onmessage(){ return this.su; }
+      postMessage(m,...r){ if(m?.box&&m.C) this.passi=true; else if(this.passi) fuori++; return super.postMessage(m,...r); } };
+    window.PASSI=async()=>{ for(let g=0;fuori&&g<4000;g++){ if(pronte.length<fuori){ await new Promise(r=>setTimeout(r,1)); continue; } const L=pronte.splice(0).sort((a,b)=>a[0]-b[0]); fuori-=L.length; for(const q of L) q[1](); } if(fuori) throw Error('percorsi non arrivati'); };
+    Object.defineProperty(window,'savona',{configurable:true,get:()=>sv,set:v=>{ sv=v; v.fermo=true; }}); localStorage.setItem('savona_lingua','it'); localStorage.setItem('savona_partite',JSON.stringify({att:0,p:[q,null,null]})); },{sec:4000,ora,torri,consegne:{},pos,yaw,data:1e12});
+  await p.goto(`http://127.0.0.1:${porta}/gioco.html${scala>1?`?dpr=${scala}`:``}`); await p.waitForFunction(()=>window.savona?.eroe&&!document.querySelector('#inizia').disabled,null,{timeout:90000}); await p.evaluate(()=>{ savona.fermo=true; }); await p.click('#inizia',{force:true}); await p.waitForFunction(()=>!savona.vetrina.attiva&&document.body.classList.contains('gioca'),null,{timeout:30000});
+  await p.evaluate(()=>{ savona.fermo=true; HTMLMediaElement.prototype.play=()=>Promise.resolve(); }); await p.addStyleTag({content:'body>*:not(canvas):not(:has(canvas)){opacity:0!important} #gmini,#gioco>*:not(#gmappa),#gmappa>*:not(#gmcarta){opacity:0!important} body::before,body::after,#gioco::before,#gioco::after,#c::before{display:none!important}'});
+  // bestie e consegne arrivano da sole: si aspetta senza far girare il mondo
+  await p.evaluate(async()=>{ const d=ms=>new Promise(r=>setTimeout(r,ms)); { savona.quadro(0); await PASSI(); } for(let i=0;i<400&&!savona.gente.stanzeOk;i++) await d(50); { savona.quadro(0); await PASSI(); } for(let i=0;i<400&&!savona.animali;i++) await d(50); for(let i=0;i<5;i++) { savona.quadro(0); await PASSI(); } if(!savona.animali||!savona.consegne) throw Error('bestie o consegne mancanti'); });
+  await p.evaluate(fs.readFileSync(new URL('./banco.js',import.meta.url),'utf8')); return {b,p}; }

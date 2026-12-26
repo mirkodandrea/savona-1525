@@ -1,0 +1,8 @@
+// node veloc.mjs ../prove12/X.js [passo] : velocita' angolare (gradi per quadro, rotazione rispetto all'osso padre) di spalle, gomiti, polsi e dita; e posto della mano rispetto alla spalla
+import {leggi,scheletro,V,Q} from './ossa.mjs'; const {sc,L}=leggi(process.argv[2],'SEQ'),S=scheletro(sc),{IX,PAD}=S,pa=+process.argv[3]||1;
+const loc=(o,i)=>Q.m(Q.i(Q.n(S.g(o.D,PAD[i]))),Q.n(S.g(o.D,i))), G=[['clavicola',['clavicle']],['spalla',['upperarm']],['gomito',['lowerarm']],['polso',['hand']],['dita',['index','middle','ring','pinky','thumb'].flatMap(d=>[1,2,3].map(k=>d+'_0'+k))]];
+const nomi=n=>l=>IX[n+'_'+l], R=[], f=x=>x.toFixed(1).padStart(5); const mx={};
+for(let j=0;j<L.length;j++){ const o=L[j],J=S.giunti(o),r={j}; for(const l of 'rl'){ const s=J[IX['upperarm_'+l]],h=J[IX['hand_'+l]],e=J[IX['lowerarm_'+l]]; r[l]={v:G.map(([n,b])=>j?Math.max(...b.map(x=>Q.an(loc(L[j-1],IX[x+'_'+l]),loc(o,IX[x+'_'+l]))*57.3)):0),T:V.s(h,s),k:Math.acos(Math.min(1,V.d(V.n(V.s(e,s)),V.n(V.s(h,e)))))*57.3}; if(l==='r') r[l].T[0]*=-1; } R.push(r); }
+console.log('  j | davanti (r): '+G.map(g=>g[0].slice(0,5)).join(' ')+' | mano fuori su avanti gomito || dietro (l) idem');
+for(const r of R) if(r.j%pa===0) console.log(String(r.j).padStart(3)+' | '+['r','l'].map(l=>r[l].v.map(f).join(' ')+' | '+r[l].T.map(x=>x.toFixed(2).padStart(5)).join(' ')+' '+f(r[l].k)).join(' || '));
+for(const l of 'rl') G.forEach((g,i)=>{ const v=R.map(r=>r[l].v[i]),m=Math.max(...v),a=v.map((x,j)=>j>1?Math.abs(x-v[j-1]):0),am=Math.max(...a); console.log(l,g[0].padEnd(9),'max',f(m),'q',v.indexOf(m),' salto fra quadri',f(am),'q',a.indexOf(am)); });

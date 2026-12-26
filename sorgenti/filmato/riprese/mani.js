@@ -1,0 +1,39 @@
+// MANI NATURALI. Le dita non si scrivono a mano: ogni falange prende la rotazione che ha, rispetto alla precedente, nelle registrazioni vere del gioco (stesso scheletro, stessi assi), e si passa dall'una all'altra:
+// c = 0 aria (mano aperta di chi e' in volo), 1 fermo (rilassata), 2 corsa (semichiusa), 3 scatto (pugno). Un valore per dito, dall'indice al mignolo; il pollice ha il suo.
+(()=>{ const e=savona.eroe,K=e.scheletro,{IX,rip}=K,V=BANCO.V,Qt=savona.cam.quaternion.constructor,G=Math.PI/180,DITA=['index','middle','ring','pinky','thumb'];
+ const A0={D:new Float32Array(K.PAD.length*4),p:new V()}, g=(o,n)=>new Qt().fromArray(o.D,IX[n]*4), BASI=[['aria',.3],['fermo',1],['corre',.3],['scatta',.1]].map(([n,t])=>{ K.campiona(n,t,A0); const r={}; for(const l of 'lr') for(const d of DITA){ let p=g(A0,'hand_'+l); for(let k=1;k<4;k++){ const q=g(A0,`${d}_0${k}_${l}`); r[`${d}_0${k}_${l}`]=p.clone().invert().multiply(q); p=q; } } return r; });
+ const R=n=>rip[IX[n]].clone(), REST={}; for(const [l,sg] of [['l',1],['r',-1]]){ const av=R('middle_01_'+l).sub(R('hand_'+l)).normalize(), lato=R('index_01_'+l).sub(R('pinky_01_'+l)); lato.addScaledVector(av,-lato.dot(av)).normalize(); REST[l]={av,lato,pal:av.clone().cross(lato).multiplyScalar(sg).normalize(),fa:R('hand_'+l).sub(R('lowerarm_'+l)).normalize()}; }
+ const asse=(v,a)=>new Qt().setFromAxisAngle(v,a), giro=(da,a,su)=>{ const x=da.clone().addScaledVector(su,-da.dot(su)), y=a.clone().addScaledVector(su,-a.dot(su)); return Math.atan2(x.clone().cross(y).dot(su),x.dot(y)); };
+ // m: {T:[fuori,su,avanti] mano rispetto alla spalla, polo:[fuori,su,avanti] del gomito, palmo:[fuori,su,avanti], flex (gradi, + verso il palmo), dev (gradi, + verso il pollice), dita:[i,m,a,mi], pollice:c, extra:{dito:[gradi per falange]}}
+ window.BRACCIO=(A,a,l,m)=>{ const {J}=K,sg=l==='l'?1:-1, w=v=>new V(v[0]*sg,v[1],v[2]); a.giunti(A); const S=J[IX['upperarm_'+l]].clone(); a.arto(A,IX['upperarm_'+l],IX['lowerarm_'+l],IX['hand_'+l],S.add(w(m.T)),w(m.polo)); a.giunti(A);
+  const T=REST[l], f=J[IX['hand_'+l]].clone().sub(J[IX['lowerarm_'+l]]).normalize();
+  // il palmo voluto: la rotazione si divide fra avambraccio (55%) e polso
+  const qa=g(A,'lowerarm_'+l), pal=w(m.palmo).normalize(), tw=giro(T.pal.clone().applyQuaternion(qa),pal,f); a.ruota(A,IX['lowerarm_'+l],asse(f,tw*.55)); const qb=g(A,'lowerarm_'+l), av0=T.av.clone().applyQuaternion(qb);
+  const q=qb.clone().premultiply(new Qt().setFromUnitVectors(av0,f)); q.premultiply(asse(f,tw*.45)); const pn=T.pal.clone().applyQuaternion(q), lt=T.lato.clone().applyQuaternion(q);
+  q.premultiply(asse(f.clone().cross(pn).normalize(),(m.flex||0)*G)); q.premultiply(asse(f.clone().cross(lt).normalize(),(m.dev||0)*G)); q.toArray(A.D,IX['hand_'+l]*4);
+  DITA.forEach((d,i)=>{ let p=q.clone(); const c=Math.max(0,Math.min(2.999,i<4?m.dita[i]:m.pollice)),b=Math.floor(c),u=c-b; for(let k=1;k<4;k++){ const n=`${d}_0${k}_${l}`; p=p.clone().multiply(BASI[b][n].clone().slerp(BASI[b+1][n],u)); const x=m.extra?.[d]?.[k-1]; if(x){ const as=T.av.clone().cross(T.pal).normalize().applyQuaternion(q); p.premultiply(asse(as,x*G)); } p.toArray(A.D,IX[n]*4); } });
+  a.giunti(A); return {torsione:tw/G}; };
+ // le sei proposte del fermo: r = braccio davanti, l = braccio dietro (verso la macchina)
+ const giuF=[.35,-1,-.25], dietroG=[.35,.15,-1];
+ window.POSE_MANI={
+1:{nome:'il salto vero del gioco, com e registrato'},
+  2:{nome:'sta per afferrare',r:{T:[.04,.17,.43],polo:giuF,palmo:[-.45,-.75,.5],flex:-18,dita:[.7,1.0,1.25,1.4],pollice:.5,extra:{index:[0,14,16],middle:[0,12,14],ring:[0,10,12],pinky:[0,8,12]}},l:{T:[.20,-.20,-.36],polo:[.35,.1,-1],palmo:[-1,.1,-.3],flex:12,dita:[2.4,2.55,2.65,2.7],pollice:2.2}},
+  3:{nome:'palmo in giu, dietro aperta',r:{T:[.06,.0,.42],polo:giuF,palmo:[-.55,-1,.1],flex:14,dita:[.9,1.2,1.45,1.6],pollice:1},l:{T:[.22,-.20,-.38],polo:[.4,-.1,-1],palmo:[-.8,-.5,.3],flex:-14,dita:[.5,.8,1.05,1.2],pollice:.6}},
+  4:{nome:'pugni lenti da scattista',r:{T:[.02,.14,.33],polo:giuF,palmo:[-1,-.1,-.1],flex:6,dita:[2.35,2.5,2.6,2.65],pollice:2.1},l:{T:[.17,-.16,-.33],polo:[.3,.45,-1],palmo:[-1,0,0],flex:8,dita:[2.4,2.5,2.6,2.65],pollice:2.1}},
+  5:{nome:'davanti alta, cerca appiglio',r:{T:[.04,.36,.33],polo:[.5,-.8,.35],palmo:[-.35,-.35,1],flex:-10,dita:[.4,.8,1.1,1.35],pollice:.6},l:{T:[.16,-.27,-.33],polo:[.35,.1,-1],palmo:[-1,0,-.2],flex:16,dita:[1.6,1.8,2,2.1],pollice:1.4}},
+  6:{nome:'braccia larghe in equilibrio',r:{T:[.24,.12,.38],polo:[.5,-1,-.2],palmo:[-.3,-1,.2],flex:-12,dita:[.8,1.1,1.3,1.5],pollice:.9},l:{T:[.30,-.02,-.38],polo:[.3,-.9,-.5],palmo:[-.1,-1,-.2],flex:12,dita:[.8,1.15,1.35,1.5],pollice:.9}} };
+ window.POSAMANI=(A,a,n)=>{ const P=typeof n==='object'?n:POSE_MANI[n]; return P.r? ['r','l'].map(l=>BRACCIO(A,a,l,P[l])):[]; };
+ // IL SALTO INTERO. Gambe, busto e braccio dietro sono quelli registrati; il braccio davanti (r) nel gioco gira DIETRO la testa e di profilo spuntava dal cappuccio come una piuma:
+ // qui la stessa bracciata passa davanti al viso, larga, sale oltre la fronte e scende nella posa scelta. Chiavi [quadro, fuori, su, avanti, flex, indice, medio, anulare, mignolo, pollice]; passaggi a spline.
+ const VIA=window.VIAMANO=[[4,.25,-.13,.23,4,.35,.5,.6,.7,.35],[11,.27,-.20,.235,8,.45,.65,.8,.95,.4],[18,.26,-.25,.24,14,.6,.9,1.1,1.25,.5],[26,.215,-.10,.365,18,.55,.85,1.05,1.2,.5],[33,.165,.10,.40,14,.45,.7,.9,1.05,.45],[41,.11,.27,.385,2,.4,.65,.85,1.0,.4],[50,.06,.245,.41,-12,.5,.8,1.05,1.2,.4],[60,.042,.18,.428,-18,.68,.98,1.23,1.38,.5],[66,.039,.169,.434,-18,.7,1.0,1.25,1.4,.5],[99,.036,.158,.453,-16,.66,.95,1.2,1.36,.49],[230,.022,.062,.505,-8,.5,.75,1.02,1.2,.45]];
+ const spl=(x,i)=>{ const L=VIA; if(x<=L[0][0]) return L[0][i]; if(x>=L.at(-1)[0]) return L.at(-1)[i]; let k=0; while(x>L[k+1][0]) k++; const m=n=>n<=0||n>=L.length-1?0:(L[n+1][i]-L[n-1][i])/(L[n+1][0]-L[n-1][0]), h=L[k+1][0]-L[k][0],u=(x-L[k][0])/h,u2=u*u,u3=u2*u; return (2*u3-3*u2+1)*L[k][i]+(u3-2*u2+u)*h*m(k)+(3*u2-2*u3)*L[k+1][i]+(u3-u2)*h*m(k+1); };
+ const spm=(x,i)=>{ let a=0,b=0; for(let d=-4;d<=4;d++){ const w=Math.exp(-d*d/8); a+=w*spl(x+d,i); b+=w; } return a/b; }; // media corta: niente spigoli di accelerazione alle chiavi
+ const lis=(a,b,x)=>{ x=Math.max(0,Math.min(1,(x-a)/(b-a))); return x*x*x*(x*(6*x-15)+10); };
+ const CAT=l=>['clavicle_','upperarm_','lowerarm_','hand_'].map(n=>n+l).concat(DITA.flatMap(d=>[1,2,3].map(k=>`${d}_0${k}_${l}`))), leg=(o,l)=>CAT(l).map(n=>{ const i=IX[n]; return new Qt().fromArray(o.D,K.PAD[i]*4).invert().multiply(new Qt().fromArray(o.D,i*4)).normalize(); });
+ const metti=(o,l,Q)=>CAT(l).forEach((n,k)=>{ const i=IX[n]; new Qt().fromArray(o.D,K.PAD[i]*4).multiply(Q[k]).normalize().toArray(o.D,i*4); });
+ let FERMA=null; // le due braccia della posa scelta, ogni osso rispetto al precedente (F0: le stesse prima del ritocco, da cui parte sempre il braccio davanti: cosi' non cambia avvitamento per strada)
+ window.SALTOMANI=(A,a,j,fine)=>{ if(!FERMA){ const Z={D:new Float32Array(K.PAD.length*4),p:new V()}; fine(Z,a); FERMA={F0:leg(Z,'r')}; POSAMANI(Z,a,2); FERMA.l=leg(Z,'l'); BRACCIO(Z,a,'l',{...POSE_MANI[2].l,T:[.20,-.07,-.42],flex:7,dita:[2.25,2.4,2.5,2.55],pollice:2.05}); FERMA.l2=leg(Z,'l'); }
+  { const w=lis(34,72,j), wm=lis(28,66,j), x_=Math.max(0,Math.min(1,(j-40)/26)), d=(x_*x_*x_*(1-x_/2)*26+Math.max(0,j-66))/137, q=leg(A,'l'); q.forEach((x,k)=>x.slerp(FERMA.l[k].clone().slerp(FERMA.l2[k],d),k>3?wm:w)); metti(A,'l',q); }
+  const w=lis(2,24,j), q0=leg(A,'r'); metti(A,'r',FERMA.F0); a.giunti(A); const g=i=>spm(j,i), P=POSE_MANI[2].r, e=lis(40,64,j), u=lis(14,58,j), ex={}; for(const d in P.extra) ex[d]=P.extra[d].map(x=>x*e);
+  BRACCIO(A,a,'r',{T:[g(1),g(2),g(3)],polo:P.polo,palmo:[-1+.55*u,-.25-.5*u,-.2+.7*u],flex:g(4),dita:[g(5),g(6),g(7),g(8)],pollice:g(9),extra:ex}); const q1=leg(A,'r'); q1.forEach((x,k)=>x.copy(q0[k].clone().slerp(x,w))); metti(A,'r',q1); a.giunti(A); };
+})();

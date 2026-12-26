@@ -1,0 +1,10 @@
+# Riprese definitive in ordine di montaggio, 30 quadri al secondo, 1920x1080 (JPEG 4:4:4, disegnati a scala 2 e ridotti). Primo e ultimo quadro sono compresi. Nome del file: cartella/prefisso + 4 cifre + .jpg
+# La tinta NON e' nei quadri: va applicata in montaggio (filtro ffmpeg). Nel vicolo la luce piu' chiara e' gia' nei quadri.
+# ripresa | cartella | prefisso | primo | ultimo | quadri | secondi dal | al | tinta
+tuffo | prove12/q | torre5_ | 0 | 220 | 221 | 0.00 | 7.37 | nessuna
+Brandale | prove12/q | bra6_ | 0 | 95 | 96 | 7.37 | 10.57 | nessuna
+corda | prove12/q | corda7_ | 0 | 94 | 95 | 10.57 | 13.73 | nessuna
+vicolo | prove12/q | vic6_ | 0 | 217 | 218 | 13.73 | 21.00 | nessuna
+corsa | prove12/q | corsa8_ | 12 | 79 | 68 | 21.00 | 23.27 | eq=contrast=1.13:brightness=-0.035:saturation=1.16,colorbalance=rs=.03:bs=-.04:rm=.03:bm=-.05
+posa | prove12/q | fin8_ | 4 | 190 | 187 | 23.27 | 29.50 | eq=contrast=1.13:brightness=-0.035:saturation=1.16,colorbalance=rs=.03:bs=-.04:rm=.03:bm=-.05
+# totale 885 quadri, 29.50 s. Nella posa la figura rallenta fino al 66 e poi continua a muoversi pianissimo fino al 190.

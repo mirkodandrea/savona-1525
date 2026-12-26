@@ -1,0 +1,12 @@
+// quadri completi, doppi, neri, salti di dettaglio, confronto coi 640x360 approvati e coi percorsi
+import {spawnSync} from 'node:child_process'; import fs from 'node:fs'; const M=new URL('..',import.meta.url).pathname, Q=M+'prove12/q/';
+const R={torre5:[236,'prove10'],bra6:[98,'prove10'],corda7:[112,'prove10'],vic6:[219,'prove11'],corsa8:[96,'prove10'],fin8:[191,'prove11']}, W=640,H=360,N=W*H;
+const leggi=f=>{ const b=spawnSync('ffmpeg',['-v','error','-start_number','0','-i',f,'-vf','scale=640:360:flags=area','-pix_fmt','gray','-f','rawvideo','-'],{maxBuffer:2e9}).stdout; return Array.from({length:b.length/N},(_,i)=>b.subarray(i*N,(i+1)*N)); };
+const diff=(a,b)=>{ let s=0; for(let i=0;i<N;i++) s+=Math.abs(a[i]-b[i]); return s/N; };
+// macchie: riquadri 40x40 col piu' grande scarto medio (senso proprio: togliendo la differenza di nitidezza)
+const macchia=(a,b)=>{ let m=[0,0,0]; for(let y=0;y<H;y+=40) for(let x=0;x<W;x+=40){ let s=0; for(let j=0;j<40;j++) for(let i=0;i<40;i++){ const q=(y+j)*W+x+i; s+=a[q]-b[q]; } s=Math.abs(s/1600); if(s>m[0]) m=[s,x*3,y*3]; } return m; };
+for(const [g,[n,rif]] of Object.entries(R)){ const F=fs.readdirSync(Q).filter(f=>f.startsWith(g+'_')), A=leggi(`${Q}${g}_%04d.jpg`), B=leggi(`${M}${rif}/q/${g}_%04d.jpg`);
+ const lum=A.map(a=>a.reduce((s,v)=>s+v,0)/N), d=A.slice(1).map((a,i)=>diff(a,A[i])); let sc=[0,0]; d.forEach((v,i)=>{ if(i&&i<d.length-1){ const k=v/Math.max(.3,(d[i-1]+d[i+1])/2); if(k>sc[0]) sc=[+k.toFixed(2),i+1]; } });
+ const cf=A.map((a,i)=>B[i]?[diff(a,B[i]),...macchia(a,B[i]),i]:null).filter(Boolean), top=[...cf].sort((a,b)=>b[1]-a[1]).slice(0,5).map(c=>`${c[4]}:${c[1].toFixed(0)}@${c[2]},${c[3]}`);
+ const J=p=>JSON.parse(fs.readFileSync(p)), a=J(`${Q}${g}.json`), b=J(`${M}${rif}/q/${g}.json`); let m=[0,0,0]; a.forEach((q,i)=>{ for(const [k,c] of [[0,'cam'],[1,'dir'],[2,'p']]) if(b[i]) m[k]=Math.max(m[k],Math.hypot(...q[c].map((v,h)=>v-b[i][c][h]))); });
+ console.log(`${g}: file ${F.length}/${n}, letti ${A.length}, rif ${B.length}; luce ${Math.min(...lum).toFixed(0)}-${Math.max(...lum).toFixed(0)}; diff. fra vicini min ${Math.min(...d).toFixed(2)} (q ${d.indexOf(Math.min(...d))+1}), salto piu' forte x${sc[0]} al q ${sc[1]}; dal 640: media ${(cf.reduce((s,c)=>s+c[0],0)/cf.length).toFixed(2)}, macchie ${top.join(' ')}; percorso: macchina ${m[0].toFixed(4)} m, sguardo ${m[1].toFixed(5)}, protagonista ${m[2].toFixed(4)} m`); }

@@ -1,0 +1,6 @@
+(async()=>{ // registra la corsa vera quadro per quadro (posa, bacino, posto) in corsa_vera.js
+const s=savona,e=s.eroe,B=BANCO,K=e.scheletro,R=RIPRESE.corsa8,S={sp:0,st:'',nota:[]},L=[];
+ window.PASSO0=e.passo; B.azzera(1525); s.imposta(18,true); BANCO.sole(...R.sole); s.imposta(18,true); R.prima(S,s,e); B.metti(R.p,R.a); B.cam=()=>R.cam(0,S,e); await B.carica(60); B.metti(R.p,R.a); R.prepara(S,s,e); await B.carica(12); s.tasti.clear(); s.cinema.taglio=true; B.azzera(1532);
+ for(let j=0;j<296;j++){ s.tasti.clear(); R.ogni(j,S,s,e); B.cam=()=>R.cam(j,S,e); s.cinema.taglio=true; await B.quadro(1/120); const c=OCCHIO.p; L.push({j,st:e.stato,yaw:e.yaw,v:e.velo,pos:e.pos.toArray(),cam:c.slice?.()||[c.x,c.y,c.z],p:K.A.p.toArray(),D:Array.from(K.A.D,x=>+x.toFixed(6))}); }
+ const sc={PAD:Array.from(K.PAD),IX:K.IX,ORD:K.ORD&&Array.from(K.ORD),rip:(K.rip||[]).map(r=>r.toArray?r.toArray():r)}; console.log(Object.keys(K).join(),sc.rip.length,S.nota.join(' '));
+ const K_=(a,b)=>[-14.5+.671*a+.742*b,-14.5+.742*a-.671*b], suolo=[]; for(let a=17;a>-1.5;a-=.05){ const k=K_(a,0); suolo.push([+a.toFixed(2),...[0,.1,-.1].map(b=>+B.giu(...K_(a,b),50).toFixed(3))]); } await SALVA('corsa_fitta.js','window.CORSAD='+JSON.stringify({sc,L,suolo})+';\n'); })().catch(x=>console.log('ERR',x.stack))
