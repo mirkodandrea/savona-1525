@@ -76,9 +76,12 @@ export function panniEroe(s){
  if(aN.w>3.5&&aN.w<21.) vOr=vec2(aF.x*.08,dot(aF.yz,vec2(255.*256.,255.))/32767.5-1.);
 #endif
 `);
+  // la gonna che si ripiega su se stessa in corsa mostra per un attimo il rovescio di qualche triangolo: con la normale girata sembrava uno strappo nero. Qui la faccia si decide da come guarda la stoffa, non dal verso del triangolo
+  cambia('vec3 NN=normalize(vNormal)*(gl_FrontFacing?1.:-1.);','bool gonna=(vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.; vec3 NN=normalize(vNormal)*(gl_FrontFacing||gonna&&dot(vNormal,vViewPosition)>=0.?1.:-1.);');
+  cambia('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n if((vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.){ normal=normalize(vNormal)*(gl_FrontFacing||dot(vNormal,vViewPosition)>=0.?1.:-1.); nonPerturbedNormal=normal; }');
   cambia('vec3 p=vRip*sc, w=pow(abs(vRn),vec3(6.)); w/=w.x+w.y+w.z;','int kE=capoE(t,vTip.y); sc=scalaE(kE); vec3 p=vRip*sc, w=pow(abs(vRn),vec3(6.)); w/=w.x+w.y+w.z;');
   cambia('float lu=q.b*2.; c=col*mix(1.,lu,mat<2?.75:.8);','float lu=q.b*2.; if(kE==4) col*=vec3(1.12,1.,.90); c=col*mix(1.,lu,kE<2?1.15:kE==4?.85:1.);');
-  cambia('float k=vic*(mat==4?.5:1.15);','float k=vic*rilievoE(kE);');
+  if(s.fragmentShader.includes('float k=vic*')) /* da lontano il rilievo non c'e' */ cambia('float k=vic*(mat==4?.5:1.15);','float k=vic*rilievoE(kE);');
   cambia('  diffuseColor.rgb=c; }',`  if(t>=4&&t<=8) usuraE(c,gR,capoE(t,vTip.y),vRip,pow(abs(vRn),vec3(6.))/dot(pow(abs(vRn),vec3(6.)),vec3(1.)),texture(uMat,vec3(vRip.xy*scalaE(capoE(t,vTip.y)),float(t==8?1:t==7?2:0))).b*2.);
   // le finiture, e il loro rilievo
   if(t>=4&&t<=8){ ornaE(c,gR,t,vTip.y,vRip,normalize(vRn)); vec3 vp=-vViewPosition, sx=dFdx(vp), sy=dFdy(vp), R1=cross(sy,NN), R2=cross(NN,sx); float dt=dot(sx,R1), pm=max(length(sx),1e-6); vec2 dh=clamp(vec2(dFdx(gAl),dFdy(gAl)),-.9*pm,.9*pm); gN-=(sign(dt)*(dh.x*R1+dh.y*R2))/max(abs(dt),1e-9); }

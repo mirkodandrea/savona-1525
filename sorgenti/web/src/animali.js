@@ -130,7 +130,7 @@ export async function creaAnimali({S,R,uni,cam,gente,eroe,lancia,compila}){
     else if(a.stato==='fermo'||a.stato==='sosta'){ if(a.clip==='fermo'&&qui&&De<3&&ve<.3) cambia(a,'scodinzola'); if(a.t<0){ if(LIVELLO[a.clip]||a.seq){ fermati(a,'alza','fermo',a.clip==='sdraiato'?7:4); } else sosta(a); } }
     else if(a.stato==='alza'&&(a.t<0||inPiedi(a))) meta(a); }
   function pensaPollo(a,dt){ a.t-=dt; const ex=eroe.pos.x-a.x, ez=eroe.pos.z-a.z, De=Math.hypot(ex,ez), qui=Math.abs(eroe.pos.y-a.y)<1.3, ve=eroe.velo||0;
-    if(qui&&ve>3.3&&De<3.6&&a.stato!=='fuga'){ if(scosta(a,eroe.pos.x,eroe.pos.z,2,tra(2,4))){ a.stato='fuga'; a.ali=tra(.35,.8); a.t+=a.ali; cambia(a,'ali'); } return; }
+    if(qui&&ve>2.6&&De<(a.pavida??=tra(3.6,6))&&a.stato!=='fuga'){ if(scosta(a,eroe.pos.x,eroe.pos.z,tra(2.3,3),tra(3.2,5.5))){ a.stato='fuga'; a.ali=tra(.35,.8); a.t+=a.ali; cambia(a,'ali'); } return; }
     if(a.stato==='salto'){ const u=.6-a.t; if(u>2/30&&u<16/30){ const l=a.lato*dt*.8, x=a.x+Math.cos(a.d)*l, z=a.z-Math.sin(a.d)*l; if(libero(a,x,z,a.d)&&spazio(a,x,z)>0){ a.x=x; a.z=z; } } if(a.t<0) fermati(a,'sosta','ferma',tra(.5,2)); return; }
     if(qui&&De<1.15&&ve>.4&&a.stato!=='fuga'&&a.stato!=='scansa'){ if(Rn()<.25){ fermati(a,'salto','salto_laterale',.6); a.f=0; a.lato=ex*Math.cos(a.d)-ez*Math.sin(a.d)>0?-1:1; } else scosta(a,eroe.pos.x,eroe.pos.z,.9,.9); return; }
     if(a.stato==='fuga'){ a.ali-=dt; if(a.t<0) fermati(a,'sosta','ferma',tra(1,2.5)); return; }

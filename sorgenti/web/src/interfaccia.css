@@ -118,7 +118,7 @@ html:not([data-modo=gioco]){
   .accolto #avviatour{visibility:hidden}
 
   /* ---- avvio: solo l'aspetto */
-  #velo{z-index:9;background:var(--notte);gap:var(--s4)} #velo::after{content:'';position:absolute;inset:auto 0 0;height:36px;background:linear-gradient(var(--marmo) 0 12px,var(--serpentino) 12px 24px,var(--marmo) 24px)} #velo b{font-size:clamp(44px,8vw,96px);letter-spacing:-.015em} #barra{height:4px;background:var(--serpentino)} #stato{color:var(--marmo);font-variant-numeric:tabular-nums} #menopeso{margin-top:var(--s2);padding:0 18px;background:var(--serpentino);color:var(--marmo);font-size:var(--c2);border-radius:var(--angolo)} #menopeso:hover{background:#32453f}
+  #velo{z-index:9;background:var(--notte);gap:var(--s4)} #velo::after{content:'';position:absolute;inset:auto 0 0;height:36px;background:linear-gradient(var(--marmo) 0 12px,var(--serpentino) 12px 24px,var(--marmo) 24px)} #barra{height:4px;background:var(--serpentino)} #stato{color:var(--marmo);font-variant-numeric:tabular-nums} #menopeso{margin-top:var(--s2);padding:0 18px;background:var(--serpentino);color:var(--marmo);font-size:var(--c2);border-radius:var(--angolo)} #menopeso:hover{background:#32453f}
 
   /* ---- tour narrato */
   .intour :is(#sopra,#sotto,#cartelli,#leva,#benvenuto,#esc,#quadro,#gmini){display:none!important} .intour #c{cursor:default}
@@ -141,7 +141,9 @@ html:not([data-modo=gioco]){
   #tlista li button{display:grid;grid-template-columns:1.6em 1fr auto;align-items:baseline;gap:var(--s2);width:100%;text-align:left;padding:var(--s2)} #tlista li span{color:var(--inchiostro2)} #tlista li b{font-weight:400} #tlista li small{font:400 var(--c1) var(--sans);color:var(--inchiostro2);font-variant-numeric:tabular-nums} #tlista [aria-current=true]{background:var(--inchiostro)!important;color:var(--pergamena)!important} #tlista [aria-current=true] *{color:inherit!important}
   /* chiusura: il titolo sull'ultima veduta, il buio, poi le scelte */
   #tfine{position:fixed;inset:0;z-index:4;display:grid;align-content:center;justify-items:center;gap:var(--s5);padding:var(--s4);background:rgb(7 9 10/var(--buio,1));color:var(--marmo);text-align:center;pointer-events:none} #tfine[hidden]{display:none}
-  #tfine h2{font:400 clamp(46px,9vw,124px)/1 var(--serif);opacity:var(--titolo,1);text-shadow:0 2px 34px #000a;outline:none} #tfine>div{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);visibility:hidden;opacity:0}
+  /* quando il titolo arriva sopra la citta' ancora chiara, dietro al filo del profilo si scurisce */
+  #tfine::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 56% at 50% 46%,#07090ad9,#07090a99 55%,#07090a00);opacity:var(--titolo,1)}
+  #tfine h2{margin:0;opacity:var(--titolo,1);outline:none} #tfine .marchio{width:min(720px,calc(100vw - 32px),90vh)} #tfine>div{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);visibility:hidden;opacity:0}
   #tfine.pronto{pointer-events:auto} #tfine.pronto>div{visibility:visible;opacity:1;transition:opacity 1.1s} #tfine button{padding:12px 22px;border-radius:var(--angolo);background:none;color:var(--marmo);border:1px solid #ffffff40} #tfine button:hover{border-color:#ffffffa0} #tfine .primo{background:var(--ocra);color:#17120a;border-color:transparent} #tfine .primo:hover{background:var(--ocra-viva)}
   #tfine.via{opacity:0;transition:opacity 1.4s;pointer-events:none}
 

@@ -1,0 +1,2 @@
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const { chromium }=createRequire(import.meta.url)('playwright-core');      // cosi' vale anche NODE_PATH
+ const [f,o,w,h]=process.argv.slice(2), b=await chromium.launch({channel:'chrome',headless:true}), p=await b.newPage({viewport:{width:+w,height:+h}}); await p.setContent(`<style>body{margin:0;background:transparent}svg{display:block;width:100vw}</style>`+fs.readFileSync(f,'utf8')); await p.screenshot({path:o,omitBackground:true}); await b.close();

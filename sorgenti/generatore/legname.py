@@ -15,7 +15,7 @@ def tubo(M, mat, P, r, col, n=7, tappi=True, R=None, ao=-1.):
 def palo(M, a, b, r, R, col=None, storto=.022):
     """palo di castagno scortecciato: si assottiglia, fa la pancia, ha qualche nodo"""
     a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b-a); u, v = _ass((b-a)/L); f, g = R.uniform(0, 6.3), R.uniform(0, 6.3); m = 6 if L > 1.2 else 4; t = np.linspace(0, 1, m+1); w = storto*min(L, 2.6); col = col or R.choice([(.50, .40, .30), (.44, .35, .27), (.56, .46, .35), (.40, .33, .27)])
-    P = [a+(b-a)*x+u*w*(math.sin(3.1*x+f)-math.sin(f)*(1-x)-math.sin(3.1+f)*x)+v*w*(math.sin(4.7*x+g)-math.sin(g)*(1-x)-math.sin(4.7+g)*x) for x in t]; q = [r*(1.10-.24*x)*R.uniform(.93, 1.10) for x in t]; tubo(M, 'legno', P, q, col, 7, True, R)
+    P = [a+(b-a)*x+u*w*(math.sin(3.1*x+f)-math.sin(f)*(1-x)-math.sin(3.1+f)*x)+v*w*(math.sin(4.7*x+g)-math.sin(g)*(1-x)-math.sin(4.7+g)*x) for x in t]; q = [r*(1.10-.24*x)*R.uniform(.93, 1.10) for x in t]; tubo(M, 'legno', P, q, col, 7, True, R); return np.array(P), np.array(q)
 def legatura(M, p, asse, r, R, capo=True):
     """tre giri di canapa attorno a due pali che si incrociano in p, e un capo che pende"""
     p = np.array(p, float); d = np.array(asse, float); d /= np.linalg.norm(d); u, v = _ass(d); c = tuple(x*R.uniform(.85, 1.1) for x in (.56, .45, .28)); g = 3

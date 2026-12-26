@@ -117,7 +117,7 @@ Le versioni modificate delle foto CC BY-SA restano sotto la stessa licenza.
 
 ## Musica del gioco
 
-Composizione originale, scritta per questo gioco. Strumenti registrati dal vero: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) e [Versilian Community Sample Library](https://github.com/sgossner/VCSL) di Versilian Studios (CC0).
+Composizione originale, scritta per questo gioco. Strumenti registrati dal vero: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) e [Versilian Community Sample Library](https://github.com/sgossner/VCSL) di Versilian Studios (CC0). La musica del filmato di presentazione è invece generata con Google Lyria.
 
 ## Suoni del gioco
 

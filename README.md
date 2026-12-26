@@ -1,5 +1,7 @@
 # Savona, 1525
 
+![Savona 1525: il profilo del Priamàr con la cattedrale, visto dal mare](logo/banner.png)
+
 Ricostruzione 3D di Savona intorno al 1525, prima della distruzione della cattedrale di Santa Maria sul Priamàr, con tour narrato in italiano e in inglese. Presentazione e filmato: https://mirkodandrea.github.io/savona-1525/ · Scena 3D: https://mirkodandrea.github.io/savona-1525/scena.html
 
 È ricavata da documenti storici per quanto possibile; i dettagli mancanti sono immaginati. Fonti storiche, crediti e ipotesi sono in [FONTI.md](FONTI.md) e nel pannello "Fonti" del sito. La voce narrante è sintetica. Le pareti rocciose del Priamàr sono ricavate da scansioni di [Poly Haven](https://polyhaven.com) (CC0) di Dario Barresi e Rico Cilliers.
@@ -22,14 +24,17 @@ La città arriva a pezzi, prima quelli vicini. Alla seconda visita i file già s
 
 Il filmato di sfondo si rigira da solo con `strumenti/gira.mjs` (Chrome, `npm i playwright-core`) e si monta con `strumenti/monta.sh` (ffmpeg).
 
-## Novità della 2.6
+## Novità della 2.7
 
-- Protagonista con un abito nuovo, cinta e materiali rifatti, stoffe con inerzia e sporta a tracolla.
-- Salti, svolte, corsa, scale e nuoto rifatti.
-- Cani da accarezzare e galline per le strade.
-- Dialoghi delle consegne riscritti.
-- Rocca di San Giorgio con più dettaglio.
-- Ottimizzazioni.
+- Un logo: il profilo del Priamàr con la cattedrale, nella pagina iniziale, nel gioco, nell'icona del sito e nell'immagine di condivisione.
+- Volto, collo e palpebre del protagonista rifatti.
+- La sacca ha la sua fisica e la tracolla.
+- Le galline scappano.
+- Tolto il neonato in braccio alla gente.
+- Note del tour tradotte in inglese.
+- Un filmato di presentazione del gioco nella pagina iniziale: girato col motore del gioco, logo disegnato, musica generata con Google Lyria.
+- Banchi e tende: il telo sta sopra il legno, non lo attraversa più.
+- Cappuccio, polsini, gonna in corsa e tracolla corretti.
 
 ## Sorgenti
 
@@ -50,7 +55,7 @@ I ritagli in `riferimenti/derivate/` vengono da foto di Wikimedia Commons: autor
 Servono Node e Python 3. I modelli, le texture, i suoni e il filmato sono quelli già nella radice del repository. Partendo dalla radice:
 
 ```sh
-cp -R data tex suoni film tour sorgenti/web/
+cp -R data tex suoni film tour logo sorgenti/web/
 cd sorgenti
 npm install --no-save three@0.188.0 n8ao@2.1.2 postprocessing@6.39.6 three-mesh-bvh@0.10.1 esbuild@0.28.2
 export NM="$PWD/node_modules" NODE_PATH="$PWD/node_modules"
@@ -93,6 +98,7 @@ Chi contribuisce accetta che il codice sia distribuito con licenza MIT e gli alt
 
 - **Codice**: licenza MIT, testo in [LICENSE](LICENSE). Vale per i programmi in `sorgenti/` e `strumenti/`, per le pagine, i fogli di stile e gli script del sito.
 - **Contenuti nostri**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it), testo in [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt). Vale per testi, copione, voci, musica, immagini, filmato e modelli fatti per questo progetto. Si possono riusare e modificare citando "Savona, 1525 di mirkodandrea", con il collegamento a questa pagina e l'indicazione delle modifiche.
+- **Eccezione, la musica del filmato del gioco** (`film/gioco-*.mp4`): è generata con Google Lyria ed è esclusa dalla CC BY 4.0.
 - **Eccezione, i cani**: `data/animali.*` e `tex/animali/` (in `sorgenti/`, quando ci sono, `web/data/animali.*` e `web/tex/animali/`) derivano da un modello di [FeralMotion](https://feralmotion.itch.io/labrador). Restano sotto la licenza dell'autore, **sono esclusi dalla CC BY 4.0** e non vanno estratti né ridistribuiti.
 - **Materiali di altri**: restano sotto la loro licenza, elencata con gli autori in [FONTI.md](FONTI.md) e nei file `crediti.json` di `sorgenti/riferimenti/`. In particolare le immagini ricavate da foto CC BY-SA (coro, pulpito) restano CC BY-SA, e i dati di OpenStreetMap sono sotto [ODbL](https://www.openstreetmap.org/copyright).
 - **Librerie** dentro `app.js` e `operaio.js`: three.js e three-mesh-bvh (MIT), postprocessing (Zlib), n8ao (CC0).

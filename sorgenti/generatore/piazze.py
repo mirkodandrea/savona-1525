@@ -82,10 +82,10 @@ def banco(s, F, tipo, R, tenda=True, w=2.3, d=.85):
     if tenda:
         a, b0, b1, yd, ya = w/2+.12, -.85, d+.35, 2.62, 2.18
         _ = R.choice(TELE[:3]) if R.random() < .72 else R.choice(TELE[3:])
-        T = random.Random(repr(F(0, 0, 0))); capo = lambda e, y, b: (e*(a+T.uniform(-.07, .05)), y+T.uniform(-.13, .11), b+T.uniform(-.05, .05)); D = [capo(e, yd, b0) for e in (-1, 1)]; A = [capo(e, ya, b1-.08) for e in (-1, 1)]
-        for i_, q in enumerate(D+A): e_ = -1 if q[0] < 0 else 1; r_ = T.uniform(.036, .048); legname.palo(s.m, F(q[0]+e_*T.uniform(.02, .16), -.1, q[2]+(T.uniform(-.16, .02) if i_ < 2 else T.uniform(-.02, .18))), F(q[0], q[1]+T.uniform(.10, .26), q[2]), r_, T); legname.legatura(s.m, F(q[0], q[1], q[2]+.02), np.subtract(F(0, 1, 0), F(0, 0, 0)), r_+.012, T)
-        for q in (D, A): legname.palo(s.m, F(q[0][0]-T.uniform(.10, .24), q[0][1], q[0][2]+.055), F(q[1][0]+T.uniform(.10, .24), q[1][1], q[1][2]+.055), T.uniform(.028, .036), T)
-        telone(s, F, [(q[0], q[1]+.02, q[2]+.03) for q in D], [(q[0], q[1]+.02, q[2]+.03) for q in A], T, T.uniform(.18, .36), T.uniform(.10, .20), .16, T.uniform(.16, .30), .16)
+        T = random.Random(repr(F(0, 0, 0))); capo = lambda e, y, b: (e*(a+T.uniform(-.07, .05)), y+T.uniform(-.13, .11), b+T.uniform(-.05, .05)); D = [capo(e, yd, b0) for e in (-1, 1)]; A = [capo(e, ya, b1-.08) for e in (-1, 1)]; ritti = []
+        for i_, q in enumerate(D+A): e_ = -1 if q[0] < 0 else 1; r_ = T.uniform(.036, .048); ritti.append(legname.palo(s.m, F(q[0]+e_*T.uniform(.02, .16), -.1, q[2]+(T.uniform(-.16, .02) if i_ < 2 else T.uniform(-.02, .18))), F(q[0], q[1]-.005+0*T.uniform(.10, .26), q[2]), r_, T)); legname.legatura(s.m, F(q[0], q[1]-.035, q[2]+.02), np.subtract(F(0, 1, 0), F(0, 0, 0)), r_+.012, T)
+        P = [legname.palo(s.m, F(q[0][0]-.25*T.uniform(.10, .24), q[0][1], q[0][2]+.055), F(q[1][0]+.25*T.uniform(.10, .24), q[1][1], q[1][2]+.055), T.uniform(.028, .036), T) for q in (D, A)]
+        telone(s, F, D, A, P, T, T.uniform(.18, .36), T.uniform(.10, .20), .16, T.uniform(.16, .30), .16, .14, ritti)
     s.conta('banchi')
 def panca(s, F, R, w=1.7, pietra=False):
     if pietra: s.m.box('pietra', F, -w/2, w/2, .36, .47, -.22, .22, (.84, .80, .74), -1, True); [s.m.box('pietra', F, a-.13, a+.13, -.2, .36, -.17, .17, (.76, .72, .66)) for a in (-w/2+.3, w/2-.3)]

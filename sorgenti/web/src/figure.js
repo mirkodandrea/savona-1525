@@ -80,7 +80,13 @@ vec3 volto(vec3 p,vec3 n,int t){ float segni=floor(iVar.x*.5), via=mod(segni,2.)
  float na=exp(-(pow(ax/.020,2.)+pow((p.y-uBo.z-.006)/.017,2.)))*smoothstep(uBo.w-.035,uBo.w-.008,p.z);
  q.x*=1.+na*s.w*.30; q.y+=na*r.y*.0045; q.z+=na*r.z*.0048;
  float bo=exp(-(pow((p.y-uBo.x)/.011,2.)))*davanti*giu(.03,.055,ax); q.x*=1.+bo*r.w*.12;
- if(t==0){ float b=max(0.,iVar.w*uPe.z-.25)*1.4*barba(p)*smoothstep(.014,.034,length(vec2(p.x*.6,p.y-uBo.x))); float c=cranio(p)*smoothstep(uOc.y+.05,uOc.y+.085,p.y)*(uCh.w>1.5?0.:1.); q+=n*(b*.0055+c*.0022); }
+
+#ifdef VESTE
+ const float pelo_=0.;
+#else
+ const float pelo_=1.4;
+#endif
+ if(t==0){ float b=max(0.,iVar.w*uPe.z-.25)*pelo_*barba(p)*smoothstep(.014,.034,length(vec2(p.x*.6,p.y-uBo.x))); float c=cranio(p)*smoothstep(uOc.y+.05,uOc.y+.085,p.y)*(uCh.w>1.5?0.:1.); q+=n*(b*.0055+c*.0022); }
  return q; }`;
 const PONI=`mat3x4 mP=pelle(); vec3 rP=aP.xyz/16000.;
 #ifdef CAPPELLO
@@ -113,11 +119,12 @@ export async function creaFigure({R,uni}){
   // immagini a strati
   const tela=document.createElement('canvas'), cx=tela.getContext('2d',{willReadFrequently:true}), strati=async(nome,n,w,h,srgb)=>{ const d=new Uint8Array(w*h*4*n); tela.width=w; tela.height=h; for(let i=0;i<n;i++){ const b=await createImageBitmap(await (await fetch(vv(`tex/gente/${nome}${i}.webp`))).blob(),{premultiplyAlpha:'none'}); cx.clearRect(0,0,w,h); cx.drawImage(b,0,0,w,h); d.set(cx.getImageData(0,0,w,h).data,w*h*4*i); b.close(); } const t=new THREE.DataArrayTexture(d,w,h,n); t.format=THREE.RGBAFormat; t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace; t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; t.magFilter=THREE.LinearFilter; t.anisotropy=4; t.wrapS=t.wrapT=nome==='materia'?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping; t.needsUpdate=true; R.initTexture(t); t.image={data:null,width:w,height:h,depth:n}; return t; };
   const g=piena?1:.5, tP=await strati('pelle',8,1024*g,1728*g,true), tV=await strati('varie',12,piena?1024:512,piena?1024:512,false), tM=await strati('materia',6,piena?1024:512,piena?1024:512,false);
-  const U={uPel:{value:tP},uVar:{value:tV},uMat:{value:tM},uTe:uni.uTempo,uSD:uni.uSoleDir,uSC2:uni.uSoleCol};
+  const tE=await new THREE.TextureLoader().loadAsync(vv('tex/gente/viso_eroe.webp')); tE.flipY=false; tE.colorSpace=THREE.SRGBColorSpace; tE.anisotropy=8;      // il viso di chi gioca, tutto suo
+  const U={uPel:{value:tP},uVar:{value:tV},uViE:{value:tE},uMat:{value:tM},uTe:uni.uTempo,uSD:uni.uSoleDir,uSC2:uni.uSoleCol};
   function geo(c,l){ const [o,n,i,ni]=c.liv[l], b=new THREE.InterleavedBuffer(new Int16Array(B,o,n*12),12), g=new THREE.InstancedBufferGeometry(), i8=new Int8Array(B,o,n*24), u8=new Uint8Array(B,o,n*24), u16=new Uint16Array(B,o,n*12), N=new Int8Array(n*4), Uv=new Uint16Array(n*2), Jj=new Uint8Array(n*4), W=new Uint8Array(n*4), P=new Int16Array(n*4); for(let k=0;k<n;k++){ P.set(b.array.subarray(k*12,k*12+4),k*4); N.set(i8.subarray(k*24+8,k*24+12),k*4); Uv.set(u16.subarray(k*12+6,k*12+8),k*2); Jj.set(u8.subarray(k*24+16,k*24+20),k*4); W.set(u8.subarray(k*24+20,k*24+24),k*4); sch[c.s].nodi.pesi(P[k*4]/16000,P[k*4+1]/16000,P[k*4+2]/16000,Jj,W,k*4,l>1); }
     g.setAttribute('aP',new THREE.BufferAttribute(P,4)); g.setAttribute('aN',new THREE.BufferAttribute(N,4)); g.setAttribute('aU',new THREE.BufferAttribute(Uv,2,true)); g.setAttribute('aJ',new THREE.BufferAttribute(Jj,4)); g.setAttribute('aW',new THREE.BufferAttribute(W,4,true)); g.setAttribute('position',g.attributes.aP); g.setAttribute('normal',g.attributes.aN); g.setIndex(new THREE.BufferAttribute(new Uint16Array(B,i,ni),1)); if(l<2) visoGeo(g,c,n,l); g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),1e6); return g; }
   // il viso: quanto ogni vertice segue la mandibola e il fondale dietro i denti (viso.js)
-  function visoGeo(g,c,n,l){ const A=g.attributes, {F,nv,tri,fondo,arretra}=maglia(A.aP.array,n,k=>A.aN.array[k*4+3],g.index.array,c.viso,l===0&&!leggera), m=nv.length, lungo=(nome,fai)=>{ const a=A[nome], s=a.itemSize, x=new a.array.constructor((n+m)*s); x.set(a.array); nv.forEach((q,i)=>x.set(fai(q),(n+i)*s)); g.setAttribute(nome,new THREE.BufferAttribute(x,s,a.normalized)); }, testa=IX.head;
+  function visoGeo(g,c,n,l){ const A=g.attributes, {F,nv,tri,fondo,arretra}=maglia(A.aP.array,n,k=>A.aN.array[k*4+3],g.index.array,c.viso,l===0&&!leggera,c.n==='eroe'), m=nv.length, lungo=(nome,fai)=>{ const a=A[nome], s=a.itemSize, x=new a.array.constructor((n+m)*s); x.set(a.array); nv.forEach((q,i)=>x.set(fai(q),(n+i)*s)); g.setAttribute(nome,new THREE.BufferAttribute(x,s,a.normalized)); }, testa=IX.head;
     lungo('aP',q=>[...q.p.map(v=>Math.round(v*16000)),-32768+Math.round(q.ao*255)]); lungo('aN',q=>{ const h=127/Math.hypot(...q.n); return [...q.n.map(v=>Math.round(v*h)),q.t]; }); lungo('aU',()=>[0,0]); lungo('aJ',()=>[testa,0,0,0]); lungo('aW',()=>[255,0,0,0]); for(const k of fondo) g.attributes.aP.array[k*4+2]-=Math.round(arretra*16000); g.setAttribute('position',g.attributes.aP); g.setAttribute('normal',g.attributes.aN); g.setAttribute('aF',new THREE.BufferAttribute(F,4,true)); const I=new Uint16Array(g.index.count+tri.length); I.set(g.index.array); I.set(tri,g.index.count); g.setIndex(new THREE.BufferAttribute(I,1)); }
   const istanze=(g,max)=>{ for(const k of ['iPos','iMov','iCol','iVar','iLuc','iEsp','iEs2']){ const a=new THREE.InstancedBufferAttribute(new Float32Array(max*4),4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k,a); } g.instanceCount=0; return g; };
   // eta' (0 giovane, 1 vecchio), sole preso, taglio (1 tonsura, 2 calvo sopra)
@@ -127,9 +134,13 @@ export async function creaFigure({R,uni}){
   const palpebra=c=>{ const [o,n]=c.liv[0], a=new Int16Array(B,o,n*12), b=new Uint16Array(B,o,n*12), t=new Int8Array(B,o,n*24), v=c.viso; let m=1e9,k0=0; for(let k=0;k<n;k++){ if(t[k*24+11]!==0) continue; const d=Math.hypot(a[k*12]/16000-v[0],a[k*12+1]/16000-v[1]+.026,a[k*12+2]/16000-v[2]-.004); if(d<m){ m=d; k0=k; } } return new THREE.Vector2(b[k0*12+6]/65535,b[k0*12+7]/65535); };
   // chi esce da una porta aperta sta ancora dietro il muro: finche' non ha passato la soglia si vede solo attraverso il vano (intro.js). uPv: acceso, distacco dal piano, luce nella stanza; uPg: quanto e' girato il battente (cerniera a x=+.54); fuori: quanto pesa la sua ombra a terra, che dal di dentro non deve filtrare in strada
   const PORTA={uPm:{value:new THREE.Matrix4()},uPv:{value:new THREE.Vector3(0,0,1)},uPg:{value:0},fuori:1};
-  function materia(c,l,mov,stoffe=[0,0],cappello=false){ const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,metalness:0,side:THREE.DoubleSide}), def=(cappello?'#define CAPPELLO\n':'')+(c.n==='eroe'?'#define VESTE\n':'')+(l<2?'#define SFUMA\n':'')+`#define OSSI ${l<2?4:2}\n`+(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:''), vic=l===0;
+  function materia(c,l,mov,stoffe=[0,0],cappello=false){ const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,metalness:0,side:THREE.DoubleSide}), def=(cappello?'#define CAPPELLO\n':'')+(c.n==='eroe'?'#define VESTE\n#define PALP\n':'')+(l<2?'#define SFUMA\n':'')+`#define OSSI ${l<2?4:2}\n`+(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:''), vic=l===0;
     m.onBeforeCompile=s=>{ Object.assign(s.uniforms,uD,U,{uMov:{value:mov},uGu:GUARDA,uPal:{value:palpebra(c)}},volti(c),c.n==='eroe'?{...PORTA,...VESTI}:{}); s.vertexShader=def+s.vertexShader.replace('#include <common>',`#include <common>\n${VPAR}\n${DEFORMA}\n${BATTITO}\n${VISO_V}\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec4 uGu; uniform vec3 uSD;`)
-        .replace('#include <beginnormal_vertex>',`${PONI.replace('vec3 qP=vec4(rP,1.)*mP;','vec3 nV=aN.xyz/127.; vec3 qV=volto(rP,nV,int(aN.w+.5));\n#ifdef VISO\n qV=espressione(rP,qV,nV,int(aN.w+.5));\n#endif\n vec3 qP=vec4(qV,1.)*mP;')}\nvec3 rN=nV; vec3 objectNormal=volgi(vec4(rN,0.)*mP); vRip=rP; vRn=rN; vUv2=aU; vC=iCol; vVa=vec4(mod(iVar.x,2.),iVar.yzw); vL=iLuc; vSuo=vec4(0.); vSg=vec4(0.,uOc.y,9.,0.); vLm=vec4(0.);
+        .replace('#include <beginnormal_vertex>',`${PONI.replace('vec3 qP=vec4(rP,1.)*mP;','vec3 nV=aN.xyz/127.; vec3 qV=volto(rP,nV,int(aN.w+.5));\n#ifdef VISO\n qV=espressione(rP,qV,nV,int(aN.w+.5));\n#endif\n vec3 qP=vec4(qV,1.)*mP;')}\nvec3 rN=nV;
+#ifdef VESTE
+ if(tS==5&&kS==10) rN=nS;
+#endif
+ vec3 objectNormal=volgi(vec4(rN,0.)*mP); vRip=rP; vRn=rN; vUv2=aU; vC=iCol; vVa=vec4(mod(iVar.x,2.),iVar.yzw); vL=iLuc; vSuo=vec4(0.); vSg=vec4(0.,uOc.y,9.,0.); vLm=vec4(0.);
  if(int(aN.w+.5)==1){ // lo sguardo, nello spazio della testa: verso chi gioca se e' vicino, altrimenti qua e la'; ogni tanto le palpebre battono
   mat3x4 T=osso(${IX.head},iMov.x); float sn=sin(iPos.w),cs=cos(iPos.w); vec4 h=sorte(iCol.w,iVar.y,iVar.z,7.); if(uPe.y<.5&&uCh.y<.5) h=vec4(.31,.62,.17,.5);
   #define TESTA_(v) (T[0].xyz*(v).x+T[1].xyz*(v).y+T[2].xyz*(v).z)
@@ -149,11 +160,16 @@ export async function creaFigure({R,uni}){
   // la vecchia fascia non c'e' piu': via l'ombra che lasciava sul corpetto; ne resta un filo sopra la cintura e sotto l'orlo
   if(vTip.x==4){ float y=aP.y/16000.; vInf.x=max(vInf.x,smoothstep(.98,1.02,y)*(1.-smoothstep(1.15,1.20,y))*mix(.55,.90,smoothstep(1.055,1.10,y))); }
 #endif
- }`).replace('#include <begin_vertex>','');
-      ombreggia(s,'geometryNormal*0.','1.'); s.fragmentShader=(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n`:'')+s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec2 uPal; ${GLSL_TESTA}
+ }`).replace('#include <begin_vertex>','')
+        // la gonna e' fatta di strati vicini, e correndo uno buca l'altro. Chi sta sotto si disegna qualche centimetro piu' lontano, nello stesso punto dello schermo: davanti resta il telo rosso, poi la gonnella, la sua fodera, le cosce
+        .replace('#include <project_vertex>',`#include <project_vertex>
+#ifdef VESTE
+ { float k=0.; if(tS==6) k=.075*smoothstep(.56,.72,rP.y); else if((tS==4||tS==5)&&rP.y<1.) k=(dot(nS.xz,rP.xz-vec2(0.,.02))<-.02*length(rP.xz)?.045:tS==4?.02:0.)*(1.-smoothstep(.93,1.,rP.y)); if(k>0.){ vec4 m=mvPosition; m.xyz*=1.+k/max(.3,length(m.xyz)); gl_Position=projectionMatrix*m; } }
+#endif`);
+      ombreggia(s,'geometryNormal*0.','1.'); s.fragmentShader=(l<2&&!cappello?`#define VISO ${l===0&&!leggera?2:1}\n${c.n==='eroe'?'#define PALP\n':''}`:'')+s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRip,vRn; varying vec2 vUv2; varying vec3 vInf; flat varying ivec2 vTip; flat varying vec4 vC; flat varying vec4 vVa; flat varying vec4 vL; varying vec4 vSuo; flat varying vec4 vSg,vLm; uniform vec2 uPal; ${GLSL_TESTA}
 ${VOLTO}
 ${VISO_F}
-uniform highp sampler2DArray uPel,uVar,uMat; uniform vec3 uSD,uSC2;
+uniform highp sampler2DArray uPel,uVar,uMat; uniform sampler2D uViE; uniform vec3 uSD,uSC2;
 vec3 apri(float f){ vec3 c=vec3(floor(f/65536.),floor(mod(f/256.,256.)),mod(f,256.))/255.; return c*c; }
 float hg(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); vec4 h=vec4(0,157,113,270)+dot(i,vec3(1,157,113)); vec4 a=fract(sin(h)*43758.5453),b=fract(sin(h+1.)*43758.5453); vec4 m=mix(a,b,f.x); vec2 q=mix(m.xz,m.yw,f.y); return mix(q.x,q.y,f.z); }
 float pieghe(vec3 p){ p+=.05*vec3(hg(p*7.),0.,hg(p*7.+9.)); float a=1.-abs(2.*hg(p*vec3(13.,6.,13.))-1.), b=1.-abs(2.*hg(p*vec3(27.,17.,27.)+4.)-1.); a=a*a*(3.-2.*a); b=b*b*(3.-2.*b); return a*.62+b*.2+.35*hg(p*vec3(34.,24.,34.)); }
@@ -161,6 +177,7 @@ vec3 rilP(vec3 N,vec3 vp,vec2 uv,vec2 m){ vec3 q0=dFdx(vp),q1=dFdy(vp); vec2 s0=
 #define PELLE_ ${c.pelle}.
 float gR,gM,gPelle,gOcchio,gRil,gOlio=.3,gFine=0.; vec3 gN,gSole=vec3(0.),gLuc=vec3(0.);
 // la testa: pelle viva, sopracciglia, ciglia, barba e capelli disegnati sul volto
+vec2 gVu=vec2(-1.);
 void testa(inout vec3 c,vec3 p){
 #ifdef VISO
  float chiusi=clamp(vSg.w+max(-vEx.w,0.),0.,1.);
@@ -168,7 +185,7 @@ void testa(inout vec3 c,vec3 p){
  float ax=abs(p.x), y=p.y-uOc.y, z=p.z-uOc.z; float px=length(fwidth(p)), det=giu(.0006,.0022,px), det2=giu(.0015,.006,px);
  float d=step(-.09,y)*step(p.y,uCr.x+.03);
  vec4 s=sorte(vC.w,vVa.y,vVa.z,3.); if(uPe.y<.5) s=vec4(.5,.3,.6,.4);
- vec3 capello=apri(vC.w)*.85+.0015;
+ vec3 capello=apri(vC.w)*.85+.0015; bool foto=gVu.x>0.; vec3 c0=c;      // chi gioca ha una pelle fotografica sua: chiazze, labbra, sopracciglia e barba sono gia' li'
  // carnagione: chiazze, rossori, sole preso
  float m1=hg(p*48.+s.x*9.)-.5, m2=hg(p*150.+3.)-.5, m3=mix(.5,hg(p*620.),det)-.5;
  c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,.84);
@@ -186,7 +203,7 @@ void testa(inout vec3 c,vec3 p){
  float yb=p.y-uBo.x, lb=giu(.75,1.15,length(vec2(ax/.025,(yb+.0005)/.0095)))*smoothstep(-.02,-.004,z);
  c=mix(c,mix(vec3(dot(c,vec3(.35,.55,.1))),c,mix(.78,1.12,uCh.x))*mix(vec3(1.),vec3(1.,.90,.92),.5*uCh.x),lb);
 c=mix(c,c*vec3(.95,.76,.75),lb*smoothstep(-.001,.002,yb)*(1.-.4*uCh.x));
- c*=1.-.40*lb*exp(-pow((yb+.0004+.9*ax*ax)/.0012,2.));
+ c*=1.-.40*lb*exp(-pow((yb+.0004+.9*ax*ax)/.0012,2.)); if(foto) c=mix(vec3(dot(c0,vec3(.3,.6,.1))),c0,.90)*1.10*(1.+m3*.04);
  gOlio=mix(gOlio,.85,lb); gR=mix(.56+.14*m2-.08*exp(-(pow(ax/.022,2.)+pow((y-.045)/.03,2.)))-.08*rossi,.40,lb);
  // rughe della fronte e del contorno occhi
  if(uCh.z>.35&&det2>0.){ float eta=(uCh.z-.35)*1.5; float fr=smoothstep(.026,.034,y)*giu(.054,.062,y)*giu(.028,.05,ax)*smoothstep(-.02,.0,z);
@@ -196,22 +213,25 @@ c=mix(c,c*vec3(.95,.76,.75),lb*smoothstep(-.001,.002,yb)*(1.-.4*uCh.x));
  // sopracciglia
  { float u=clamp((ax-.009)/.043,0.,1.); float yc=.0172+.0040*sin(u*2.35)-.0034*smoothstep(.72,1.,u)+.0018*uCh.x+(s.x-.5)*.0026+(hg(p*170.)-.5)*.0018; float sp=mix(.0056,.0038,max(uCh.x,uCh.y*.6))*(1.-.60*smoothstep(.5,1.,u))*(.8+.5*s.y);
    float m=giu(sp*.15,sp*1.45,abs(y-yc))*smoothstep(.0065,.014,ax)*giu(.045,.055,ax)*smoothstep(-.01,.004,z);
-   if(m>0.){ float pelo=mix(.55,hg(vec3((ax*.75+y*.66)*520.,(y*.75-ax*.66)*2600.,p.z*300.)),det); m*=smoothstep(.10,.78,pelo+.42*m-.12)*(.90-.22*uCh.x*s.z-.22*uCh.y); c=mix(c,capello*.75+c*.06,m); gR=mix(gR,.62,m); } }
+   if(foto) m=0.; if(m>0.){ float pelo=mix(.55,hg(vec3((ax*.75+y*.66)*520.,(y*.75-ax*.66)*2600.,p.z*300.)),det); m*=smoothstep(.10,.78,pelo+.42*m-.12)*(.90-.22*uCh.x*s.z-.22*uCh.y); c=mix(c,capello*.75+c*.06,m); gR=mix(gR,.62,m); } }
  // palpebre: piega di sopra e orlo delle ciglia
  { float u=(ax-uOc.x)/.0150; if(abs(u)<1.25&&z>-.004){ float arco=max(0.,1.-u*u); float su=y-(.0012+.0052*arco), sot=y-(-.0008-.0048*arco);
-   float cig=exp(-pow(su/.00135,2.))*(.80+.15*uCh.x)+exp(-pow(sot/.0010,2.))*(.35+.2*uCh.x); cig*=giu(1.0,1.22,abs(u));
+#ifdef PALP
+   { float v=(ax-.0312)/.0150, a=max(0.,1.-v*v); su=y-(-.0020+.0042*a); sot=y-(-.0022-.0050*a); }
+#endif
+   float cig=exp(-pow(su/.00095,2.))*(.80+.15*uCh.x)+exp(-pow(sot/.0010,2.))*(.35+.2*uCh.x); cig*=giu(1.0,1.22,abs(u));
 #ifdef VISO
      cig*=1.-.8*chiusi*step(0.,su+.002);
 #endif
     
-   c=mix(c,capello*.28+.006,clamp(cig*(.75+.5*fit),0.,.92));
+   c=mix(c,capello*.28+.006,clamp(cig*(.75+.5*fit)*(foto?.7:1.),0.,.92));
    c*=1.-.20*exp(-pow((y-(.0050+.0058*arco))/.0014,2.))*giu(.9,1.2,abs(u));
 #ifdef VISO
      c*=1.-.14*chiusi*arco*smoothstep(-.001,.004,y);
 #endif
    } }
  // barba e ombra di barba
- float bw=vVa.w*uPe.z; if(bw>.02&&uCh.x<.5){ vec3 dp=vec3(hg(p*210.)-.5,hg(p*190.+7.)-.5,0.)*.0042+vec3(hg(p*640.+2.)-.5,hg(p*590.+9.)-.5,0.)*.0030*det2; float g=barba(p+dp*smoothstep(.006,.016,abs(p.y-uBo.x)+abs(p.x)*.5)); if(g>0.){ float n=mix(.5,hg(p*vec3(1100.,330.,1100.)),det), n2=hg(p*vec3(230.,110.,230.)+5.), n3=hg(p*70.+2.);
+ float bw=${c.n==='eroe'?'0.':'foto?0.:vVa.w*uPe.z'}; if(bw>.02&&uCh.x<.5){ vec3 dp=vec3(hg(p*210.)-.5,hg(p*190.+7.)-.5,0.)*.0042+vec3(hg(p*640.+2.)-.5,hg(p*590.+9.)-.5,0.)*.0030*det2; float g=barba(p+dp*smoothstep(.006,.016,abs(p.y-uBo.x)+abs(p.x)*.5)); if(g>0.){ float n=mix(.5,hg(p*vec3(1100.,330.,1100.)),det), n2=hg(p*vec3(230.,110.,230.)+5.), n3=hg(p*70.+2.);
      float omb=g*min(1.,bw*2.6); c=mix(c,c*vec3(.66,.66,.69)+capello*.10,omb*(.62+.45*(n-.5)));
      float folta=smoothstep(.16,.62,bw); float pelo=mix(.5,hg(vec3(p.x*1500.+(hg(p*160.)-.5)*7.+p.y*(hg(p*90.+2.)-.5)*500.,p.y*520.,p.z*1500.)),det);
      float dens=g*(.55+.65*folta)*(1.+(n2-.5)*.35+(n3-.5)*.20); float cop=folta*clamp(smoothstep(.04,.85,dens)*(1.+(pelo-.5)*2.4)+(pelo-.55)*.5*smoothstep(.0,.35,dens),0.,1.)*smoothstep(.0,.16,g);
@@ -222,7 +242,7 @@ c=mix(c,c*vec3(.95,.76,.75),lb*smoothstep(-.001,.002,yb)*(1.-.4*uCh.x));
      float cop=smoothstep(.02,.98,m+(n-.5)*.9*(1.-.3*uCh.x)+(n3-.5)*.45*det2)*(.55+.45*smoothstep(.3,1.,m)); if(uCh.w>1.5) cop*=1.-.82*smoothstep(.052,.085,y)*(.6+.8*n2);
      vec3 cc=capello*(.42+1.35*n2*n2+.9*(n-.5)*(n-.5)*2.); cc*=1.-.55*uCh.x*exp(-pow(p.x/.0022,2.))*smoothstep(.07,.09,y);
      c=mix(c,c*.72+capello*.2,m*.55); c=mix(c,cc,cop*.95); gR=mix(gR,.55,cop); gRil+=cop*(n*.0008+n2*.0012); } }
- gRil+=m3*.00012*det+(hg(p*330.+4.)-.5)*.00022*det2+m2*.00018*det2;
+ gRil+=m3*.00012*det+(hg(p*330.+4.)-.5)*.00022*det2+m2*.00018*det2; if(foto){ const vec3 K=vec3(.3,.6,.1); gRil+=clamp(dot(texture2D(uViE,gVu).rgb-texture2D(uViE,gVu,3.5).rgb,K),-.10,.10)*.0017*det2; }      // pori, labbra e peli danno anche il rilievo
 #ifdef VISO
  pieghe_viso(c,gRil,p);
 #endif
@@ -245,6 +265,10 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
 #ifdef VISO
  { float ch=max(-vEx.w,0.), sq=max(vEx.z,0.), sp=max(vEx.w,0.); su+=sp*.0013-sq*.0007; gi+=sq*.0017-sp*.0004; pl=mix(su,gi+.0001,clamp(vSg.w+ch*(.92+.08*step(.97,ch)),0.,1.)); }
 #endif
+#ifdef PALP
+ // qui le palpebre sono pelle vera: sul bulbo resta solo la loro ombra
+ { float v=(ax-.0318)/.0130, a=max(0.,1.-v*v), K=clamp(.13+max(vSg.w,max(-vEx.w,0.))*.9,0.,1.); su=.05; gi=-.0021-.0043*a; pl=mix(-.0024+.0042*a,gi,K); }
+#endif
  float ombra=smoothstep(pl-.0040,pl,y); c*=1.-.50*ombra; c*=1.-.15*giu(gi,gi+.0018,y);
  float lac=exp(-pow((y-gi-.0005)/.00045,2.))*arco;                                   // il filo umido sulla palpebra di sotto
  float ri=giu(.0010,.0010+max(px,.0005),length((q-lm*.0062)*vec2(1.,.82))), ri2=giu(.0003,.0016,length(q+lm*.0052))*.10;
@@ -252,6 +276,9 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
  float py=max(fwidth(y),1e-5), co=smoothstep(pl-py,pl+py,y);
 #ifdef VISO
  float chiuso=smoothstep(.80,1.,clamp(vSg.w+max(-vEx.w,0.),0.,1.)); co=max(co,chiuso);   // a occhio chiuso, sotto il filo delle ciglia c'e' la palpebra di sotto
+#endif
+#ifdef PALP
+ co=0.;
 #endif
  if(co>0.){ vec3 pe=textureLod(uPel,vec3(uPal,PELLE_),2.).rgb*vVa.x; pe=mix(vec3(dot(pe,vec3(.3,.6,.1))),pe,.84)*mix(vec3(1.),vec3(.87,.79,.73),uPe.x*.6)*vec3(.93,.86,.85)*(.90+.2*hg(p*500.)); 
 #ifdef VISO
@@ -268,7 +295,7 @@ vec3 occhio(vec3 p){ float sg=sign(p.x), ax=abs(p.x), y=p.y-uOc.y; vec4 s=sorte(
   else if(t==0&&vBoc.w>.5){ c=bocca(); gBocca=1.; gR=.5; }
   else
 #endif
-  if(t==0){ c=texture(uPel,vec3(vUv2,${c.pelle}.)).rgb*vVa.x; gR=.52+.16*hg(vRip*260.)*vic; gPelle=1.; c*=mix(vec3(1.),vec3(.80,.68,.58),.55*smoothstep(.35,0.,vRip.y)); gFine=.55*smoothstep(.095,.045,length(vec3(abs(vRip.x),vRip.yz)-vec3(${[...sch[c.s||'uomo'].rip[IX.middle_03_l]].map(q=>q.toFixed(4)).join()})));
+  if(t==0){ c=texture(uPel,vec3(vUv2,${c.pelle}.)).rgb;${c.n==='eroe'?' { vec2 vu=vec2(974.-vUv2.y*1728.,vUv2.x*1024.-225.)/512.; vec2 e=min(vu,1.-vu); if(vUv2.x<.73&&min(e.x,e.y)>.002) { c=texture2D(uViE,vu).rgb; gVu=vu; } /* sotto la mandibola la fotografia finisce: gola e collo continuano con la stessa pelle */ if(vRip.y>1.36&&vRip.y<1.66&&vRip.z<.14){ float gi=smoothstep(.016,-.001,vRip.y-(1.511+(.093-vRip.z)*.92)); if(gi>0.){ vec3 b=textureLod(uViE,vec2(.5+vRip.x*2.4,.86),6.).rgb; b*=.93+.10*hg(vRip*95.)+.07*hg(vRip*vec3(700.,900.,700.)); b=mix(b,b*vec3(.86,.84,.86),.5*smoothstep(1.475,1.52,vRip.y)*smoothstep(.35,.75,hg(vRip*vec3(1500.,700.,1500.)))); c=mix(c,b,gi); if(gi>.5) gVu=vec2(-1.); } } }':''} c*=vVa.x; gR=.52+.16*hg(vRip*260.)*vic; gPelle=1.; c*=mix(vec3(1.),vec3(.80,.68,.58),.55*smoothstep(.35,0.,vRip.y)); gFine=.55*smoothstep(.095,.045,length(vec3(abs(vRip.x),vRip.yz)-vec3(${[...sch[c.s||'uomo'].rip[IX.middle_03_l]].map(q=>q.toFixed(4)).join()})));
    if(vRip.y>uBo.y-.075&&abs(vRip.x)<.16&&length(vViewPosition)<60.){ testa(c,vRip); vec3 vp=-vViewPosition; float h0=gRil; vec3 sx=dFdx(vp),sy=dFdy(vp), R1=cross(sy,NN),R2=cross(NN,sx); float dt=dot(sx,R1); vec2 dh=clamp(vec2(dFdx(h0),dFdy(h0)),-.0006,.0006); gN-=(sign(dt)*(dh.x*R1+dh.y*R2))/max(abs(dt),1e-9)*.9*vic; } }
   else if(t==1){ gR=.20; gOcchio=1.; c=occhio(vRip); }
   else if(t<4){ vec4 h=texture(uVar,vec3(vUv2,float(vTip.y))); if(h.a<${l<2?'.40+(hg(vRip*vec3(1300.,500.,1300.))-.5)*.55':'.3'}) discard; { float ya=vRip.y-uOc.y; if(atan(abs(vRip.x),vRip.z-uCr.y)<1.05&&ya<attacco(vRip)+(hg(vRip*vec3(330.,60.,330.))-.5)*.014+(hg(vRip*vec3(1100.,120.,1100.))-.5)*.009) discard; } float lu=dot(h.rgb,vec3(.3,.6,.1)); float fili=hg(vec3(vRip.x*900.+vRip.z*300.,vRip.y*90.,vRip.z*900.)); c=apri(vC.w)*(.35+1.9*lu)*(.70+.60*fili); gR=.66; }

@@ -95,9 +95,10 @@ class Arredo:
         s.conta('vasi')
     def tenda(s, F, s0, s1, y, spor=1.25):
         c0, c1 = s.R.choice([(TELE[0], TELE[3]), (TELE[1], TELE[4]), (TELE[1], TELE[1]), (TELE[2], TELE[5])]); T = random.Random(repr(F(s0, y, 0))); y += .02; h = T.uniform(.42, .66); D = [(q, y+T.uniform(-.03, .03), .06) for q in (s0, s1)]; A = [(q+T.uniform(-.06, .06), y-h+T.uniform(-.08, .08), spor+T.uniform(-.14, .06)) for q in (s0, s1)]
-        for q in (D, A): legname.palo(s.m, F(q[0][0]-T.uniform(.08, .20), *q[0][1:]), F(q[1][0]+T.uniform(.08, .20), *q[1][1:]), T.uniform(.028, .036), T)
-        telone(s, F, D, A, T, T.uniform(.18, .36), T.uniform(.12, .24), .16, T.uniform(.10, .20), .02)
-        for e, q in ((s0+.05, A[0]), (s1-.05, A[1])): yb = y-T.uniform(1.0, 1.25); a_, b_ = np.array(F(e, yb, .05)), np.array(F(q[0], q[1]-.035, q[2]+.02)); legname.palo(s.m, a_, b_+(b_-a_)*.05, T.uniform(.030, .038), T); s.m.box('legno', F, e-.055, e+.055, yb-.09, yb+.07, -.02, .10, (.42, .34, .27), -1, True); legname.legatura(s.m, b_, np.subtract(F(1, 0, 0), F(0, 0, 0)), .050, T); legname.legatura(s.m, a_+(b_-a_)*.07, b_-a_, .040, T, T.random() < .5)
+        P = [legname.palo(s.m, F(q[0][0]-.25*T.uniform(.08, .20), *q[0][1:]), F(q[1][0]+.25*T.uniform(.08, .20), *q[1][1:]), T.uniform(.028, .036), T) for q in (D, A)]
+        lembi = (T.uniform(.18, .36), T.uniform(.12, .24), .16, T.uniform(.10, .20), .02); ritti = []
+        for e, q in ((s0+.05, A[0]), (s1-.05, A[1])): yb = y-T.uniform(1.0, 1.25); a_, b_ = np.array(F(e, yb, .05)), np.array(F(q[0], q[1]-.065, q[2])); ritti.append(legname.palo(s.m, a_, b_, T.uniform(.030, .038), T)); s.m.box('legno', F, e-.055, e+.055, yb-.09, yb+.07, -.02, .10, (.42, .34, .27), -1, True); legname.legatura(s.m, b_, np.subtract(F(1, 0, 0), F(0, 0, 0)), .050, T); legname.legatura(s.m, a_+(b_-a_)*.07, b_-a_, .040, T, T.random() < .5)
+        telone(s, F, D, A, P, T, *lembi, 0., ritti)
         s.conta('tende')
     def asta(s, a, b, r=.015, mat='ferro', col=F_):
         a, b = np.array(a, float), np.array(b, float); d = b-a; d /= np.linalg.norm(d)+1e-9; u = np.cross(d, (0, 1, 0) if abs(d[1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(d, u); P = [u*r, v*r, -u*r, -v*r]

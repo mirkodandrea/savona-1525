@@ -6,9 +6,16 @@
 
 const sm=(a,b,x)=>{ const k=Math.min(1,Math.max(0,(x-a)/(b-a))); return k*k*(3-2*k); };
 
+// ---------------------------------------------------------------- le palpebre del protagonista
+// orlo di sopra e di sotto misurati sulla maglia (x, y); il centro del bulbo; ogni punto della pelle ruota attorno al bulbo, tanto piu' quanto e' vicino all'orlo
+const PSU=[[.0195,1.6415],[.0222,1.6436],[.0264,1.6449],[.0321,1.6456],[.0379,1.6451],[.0418,1.6439],[.0445,1.6415]], PGI=[[.0195,1.6415],[.0206,1.6406],[.0222,1.6392],[.0272,1.6380],[.0306,1.6379],[.0352,1.6378],[.0385,1.6384],[.0433,1.6401],[.0445,1.6415]], BUL=[1.6441,.1316];
+const lungo=(T,x)=>{ if(x<=T[0][0]) return T[0][1]; for(let i=1;i<T.length;i++) if(x<=T[i][0]){ const [a,b]=T[i-1],[c,d]=T[i]; return b+(d-b)*(x-a)/(c-a); } return T.at(-1)[1]; };
+function palpebra(ax,y,z){ if(z<BUL[1]+.002||Math.abs(ax-.032)>.024) return [0,0]; const ang=q=>Math.atan2(q-BUL[0],.0133), f=Math.atan2(y-BUL[0],z-BUL[1]), u=ang(lungo(PSU,ax)), g=ang(lungo(PGI,ax)), chiude=u-g; if(chiude<=0) return [0,0];
+  const m=(u+g)/2; return f>m?[chiude*.90*(1-sm(u+.045,u+.40,f)),0]:[0,chiude*.14*(1-sm(-g+.045,-g+.45,-f))]; }
+
 // ---------------------------------------------------------------- la maglia
 // P: int16 (x,y,z,w)*n; tipo(k): 0 pelle, 1 occhio, poi capelli e panni; I: indici; v: le misure del viso
-export function maglia(P,n,tipo,I,v,fine){
+export function maglia(P,n,tipo,I,v,fine,palpebre){
   const S=1/16000, b=v[3]-.005 /* dove le labbra si toccano davvero */, mento=v[5], zN=v[7], zO=v[2], F=new Uint8Array((n+640)*4), x=k=>P[k*4]*S, y=k=>P[k*4+1]*S, z=k=>P[k*4+2]*S;
   // le due labbra quasi si toccano: a quale appartiene un vertice lo dice la strada lungo la pelle (da sopra a sotto si passa solo per gli angoli), non la quota
   const dentro=k=>tipo(k)===0&&Math.abs(x(k))<.045&&Math.abs(y(k)-b)<.024&&z(k)>zO-.05, id=new Int32Array(n).fill(-1), nodi=[], chiave=new Map();
@@ -23,6 +30,7 @@ export function maglia(P,n,tipo,I,v,fine){
     if(q){ const giu=q.d[1]<q.d[0]?1:0, m=(1-sm(.021,.031,ax))*(1-sm(.017,.024,Math.abs(py-b))); w+=(giu-w)*m; const mm=(1-sm(.022,.033,ax))*(1-sm(.006,.016,Math.abs(py-b))); sopra=mm*(1-giu); sotto=mm*giu; }
     w*=sm(zO-.095,zO-.04,pz)*sm(mento-.042,mento-.004,py+Math.max(0,zN-.022-pz)*.30)*(1-sm(.056,.085,ax));
     F[k*4]=Math.round(w*255); F[k*4+2]=Math.round(sopra*255); F[k*4+3]=Math.round(sotto*255); if(q&&ax<.028&&Math.abs(py-b)<.019&&coperto(k)) F[k*4+1]=255; }
+  if(palpebre) for(let k=0;k<n;k++){ if(tipo(k)!==0) continue; const [su,giu]=palpebra(Math.abs(x(k)),y(k),z(k)); if(su>0) F[k*4+2]=Math.round(su*255); if(giu>0) F[k*4+3]=Math.round(giu*255); }
   // il fondale: un piccolo schermo dietro tutto, per non vedere mai attraverso la testa. Poi i denti veri (due archi curvi) e la lingua: stanno qui,
   // costruiti al caricamento, cosi' non si toccano i dati dei corpi. Tipi: 22 denti di sopra (fermi col cranio), 23 di sotto e 24 lingua (con la mandibola); da 0 a 13 sono i materiali di corpi.py
   const nv=[], tri=[], sc=(v[1]-v[5])/.118 /* le teste dei bambini sono piu' piccole */, unisci=(a,c,d,e)=>tri.push(a,c,d,c,e,d);
@@ -73,7 +81,7 @@ void visoStato(){
  float fr=t*(.24+.07*h.w+.55*iEs2.z)+h.x*7.+onda(t*.11,h.y+.5)*.35; eResp=sin(6.2832*fr);
  // deglutizione: di rado
  { float T_=13.+17.*h.z, c=t/T_+h.w, i=floor(c), x=(fract(c)*T_-dado(mod(i,4096.)+h.x*711.)*(T_-1.))/.62; eIng=x>0.&&x<1.?sin(3.14159*x):0.; eIng*=1.-min(1.,par+iEs2.z+iEs2.y); }
- eBat=battito(sorte(iCol.w,iVar.y,iVar.z,7.));
+ eBat=battito(uPe.y<.5&&uCh.y<.5?vec4(.31,.62,.17,.5):sorte(iCol.w,iVar.y,iVar.z,7.));
  eSor=clamp(iEsp.x+mS*.14,-1.,1.); eBro=clamp(iEsp.y+mB*.20+acc*.34,-1.,1.); eOcc=iEsp.z;
  float asc=iEs2.w*smoothstep(.35,.9,onda(t*.7,h.y+.71)); eSor=min(1.,eSor+asc*.34); eBro=min(1.,eBro+iEs2.w*smoothstep(.55,.95,onda(t*.9,h.z+.43))*.45);
  eTon=to; eLar=la; ePre=clamp(max(-mL,0.)*.5*(1.-min(1.,par+iEs2.x+iEs2.z))+ch,0.,1.); eDen=iEs2.y; eSqu=clamp(max(eSor,0.)*.75+eDen*.6+mQ*.20,-.2,1.);
@@ -121,8 +129,12 @@ vec3 espressione(vec3 p,vec3 q,inout vec3 n,int t){
   vec3 a=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))), b=cross(n,a); const float E=.0035;
   vec3 m=cross(a*E+moto(p+a*E)-d,b*E+moto(p+b*E)-d); if(dot(m,m)>1e-14) n=normalize(m);
 #endif
+#ifdef PALP
+  // le palpebre: pelle vera che gira attorno al bulbo
+  float pal=0.; if(p.y>uOc.y-.022){ float K=clamp(.13+max(eBat,max(-eOcc,0.))*.90-max(eOcc,0.)*.22+max(eSqu,0.)*.10,-.1,1.); pal=aF.w*(K*.8+.4*max(eSqu,0.))-aF.z*K; if(pal!=0.){ float s=sin(pal), c=cos(pal); vec2 o=vec2(1.6441,.1316), r=q.yz-o; q.yz=o+vec2(c*r.x+s*r.y,-s*r.x+c*r.y); n.yz=vec2(c*n.y+s*n.z,-s*n.y+c*n.z); } }
+#endif
   // labbra: a denti stretti si scostano, strette si premono
-  float ride=max(eSor-.3,0.); d.y+=aF.z*(eDen*.0022+eLar*.0007+ride*.0022)-aF.w*(eDen*.0018-ride*.0014)+(aF.w-aF.z)*ePre*.0007;
+  float ride=max(eSor-.3,0.); if(p.y<uOc.y-.022) d.y+=aF.z*(eDen*.0022+eLar*.0007+ride*.0022)-aF.w*(eDen*.0018-ride*.0014)+(aF.w-aF.z)*ePre*.0007;
   float go=g2(p.x/.020,(p.y-uBo.y+.048)/.020)*smoothstep(uOc.z-.075,uOc.z-.04,p.z); d.y+=go*eIng*.0045; d.z+=go*eIng*.0008;
   q+=d; }
  if(aF.x>0.){ float an=eGiu*aF.x, s=sin(an), c=cos(an); vec2 o=vec2(uOc.y-.030,uOc.z-.095), r=q.yz-o; q.yz=o+vec2(c*r.x-s*r.y,s*r.x+c*r.y); n.yz=vec2(c*n.y-s*n.z,s*n.y+c*n.z); }

@@ -51,11 +51,13 @@ try{
   const varianti=new Set();
   for(const frame of [37,50,62,73]){
     const salto=await misura('salto'+frame);
-    const v=salto[frame+2].stacco;
+    // fra il tasto e lo stacco c'e' il caricamento delle gambe: al massimo 12 fotogrammi
+    const via=salto.findIndex((x,i)=>i>=frame&&x.st==='aria');
+    assert.ok(via>=frame&&via<=frame+12,'Stacco in ritardo');
+    const v=salto[via+2].stacco;
     varianti.add(v.lato+'-'+v.t);
-    assert.ok(v.lato*salto[frame-1].stacco.apertura>0);
-    assert.equal(salto[frame].st,'aria');
-    assert.equal(salto[frame+60].st,'terra');
+    assert.ok(v.lato*salto[via-1].stacco.apertura>0);
+    assert.equal(salto[via+60].st,'terra');
   }
   assert.ok(varianti.size>=3);
   // Uno stacco diverso non basta se i salti convergono alla stessa posa.

@@ -61,7 +61,8 @@ console.log('Velocità (m/s)',velocita.map(v=>v.toFixed(2)).join(' '));
 assert.ok(velocita.every((v,i)=>!i||v>velocita[i-1]));
 pad.axes=[1,1,.5,0];pad.buttons[5].pressed=true;avanza(5);
 assert.ok(Math.abs(Math.hypot(joy.x,joy.y)-1)<1e-6&&camera<0&&prova===1);
-pad.buttons[0].pressed=true;avanza(1);assert.equal(e.stato,'aria');
+// il salto carica le gambe per pochi fotogrammi prima di staccare
+pad.buttons[0].pressed=true;for(let n=0;n<12&&e.stato!=='aria';n++)avanza(1);assert.equal(e.stato,'aria');
 focus=false;avanza(1);assert.equal(joy.x+joy.y+joy.spinta,0);assert.equal(tasti.size,0);
 focus=true;avanza(1);eventi.gamepaddisconnected();
 assert.equal(joy.x+joy.y+joy.spinta,0);assert.equal(tasti.size,0);
