@@ -64,7 +64,18 @@ Elementi documentati da integrare o verificare nella pianta:
 - **Torre del Brandale / La Campanassa**: `https://commons.wikimedia.org/wiki/Category:Torre_del_Brandale_(Savona)`
 - **Palazzo degli Anziani**: `https://commons.wikimedia.org/wiki/Category:Palazzo_degli_Anziani_(Savona)`
 - **Palazzo Della Rovere**: `https://commons.wikimedia.org/wiki/Category:Palazzo_Della_Rovere_(Savona)`
+- **Via Pia** (strada medievale/rinascimentale e portali in ardesia): `https://commons.wikimedia.org/wiki/Category:Via_Pia_(Savona)`
+- **Cattedrale di Nostra Signora Assunta** (facciata, interno, cupola, campanile): `https://commons.wikimedia.org/wiki/Category:Cathedral_(Savona)`
+- **Cappella Sistina di Savona** (mausoleo di Sisto IV e dettagli): `https://commons.wikimedia.org/wiki/Category:Cappella_Sistina_(Savona)`
+- **Darsena Vecchia / Porto**: `https://commons.wikimedia.org/wiki/Category:Darsena_(Savona)`
 - **Mappe storiche di Savona**: `https://commons.wikimedia.org/wiki/Category:Old_maps_of_Savona`
+
+### File specifici su Wikimedia Commons
+- **La Torretta (Torre Leon Pancaldo)**: `https://commons.wikimedia.org/wiki/File:La_torretta_di_Savona.jpg`
+- **Oratorio di Nostra Signora di Castello**: `https://commons.wikimedia.org/wiki/File:Savona-oratorio_di_Nostra_Signora_di_Castello.jpg`
+- **Oratorio del Cristo Risorto**: `https://commons.wikimedia.org/wiki/File:Oratorio_del_Cristo_Risorto,_Savona.jpg`
+- **Oratorio dei Santi Pietro e Caterina**: `https://commons.wikimedia.org/wiki/File:Oratorio_ss_pietro_e_caterina.jpg`
+- **San Domenico il Vecchio** e **Porta Balnei (Porta dei Bagni)**: presenti su Wikimedia Commons con reperti archeologici e foto delle porte storiche.
 
 ### Fonti iconografiche storiche principali
 - **Tarsia lignea di Giuliano della Serra (1504 / 1507)**: eseguita per il convento di San Domenico / conservata nell'antica cattedrale; una delle primissime testimonianze visive del Priamàr, del porto, delle torri e della cattedrale prima della demolizione.
