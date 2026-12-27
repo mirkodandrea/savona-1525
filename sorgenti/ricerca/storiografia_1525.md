@@ -85,3 +85,19 @@ Elementi documentati da integrare o verificare nella pianta:
 - **Gio. Agostino Abate**, *Cronache savonesi dal 1500 al 1570* (ed. G. Assereto, 1897) — disponibile su Wikisource.
 - **Società Savonese di Storia Patria** (`storiapatriasavona.it`) — atti e studi su Priamàr, cattedrale, inventari di Ottobono Giordano e famiglie savonesi.
 - **Istituto Internazionale di Studi Liguri / Museo Archeologico del Priamàr** (`museoarcheosavona.it`) — rilievi archeologici di Nino Lamboglia sulla città medievale sepolta.
+
+---
+
+## 6. Planimetrie, rilievi e fonti cartografiche
+
+### Priamàr e Cattedrale medievale
+- **Piante cinquecentesche della fortezza (Giovanni Maria Olgiati, dal 1542)**: mostrano inizialmente il perimetro e il profilo della cattedrale medievale inglobati nella nuova cittadella prima della spoliazione definitiva.
+- **Scavi stratigrafici (Nino Lamboglia dal 1956–1958, Carlo Varaldo, Rinaldo Massucco)**: planimetrie dei saggi di scavo che ricostruiscono la pianta a tre navate della Cattedrale di Santa Maria Assunta, il **battistero a pianta ottagonale**, il **chiostro** e il **palazzo vescovile**.
+- **Pubblicazioni**: *Società Savonese di Storia Patria* (`storiapatriasavona.it`, es. studi di R. Massucco, E. Ravera, C. Varaldo) e *Museo Archeologico di Savona* (`museoarcheosavona.it`).
+
+### Palazzo Della Rovere (via Pia)
+- **Ricostruzioni del progetto originario di Giuliano da Sangallo**: tavole e piante critiche di **Christoph Luitpold Frommel**; studi di **Maria Di Dio** e **Francesco Paolo Fiore** (*Atti e Memorie della Società Savonese di Storia Patria*).
+- **Rilievi catastali e stato di fatto**: allegati al Decreto di Vincolo della Soprintendenza (Liguria) e ai progetti di restauro del Comune di Savona.
+
+### Torre del Brandale e Palazzo degli Anziani
+- **Rilievi e sezioni**: studi topografici di Carlo Varaldo, pubblicazioni dell'associazione *A Campanassa* (`acampanassa.it`, con schemi distributivi come la Sala dell'Abate del Popolo e le logge) e planimetrie catastali presso l'**Archivio Storico del Comune di Savona** e il **Geoportale del Comune di Savona**.
