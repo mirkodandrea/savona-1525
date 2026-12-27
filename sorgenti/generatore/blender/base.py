@@ -64,12 +64,13 @@ def tornio(mat, c, pr, col=(1, 1, 1), n=24, liscio=42, M=None, uvb=None, ond=0, 
     bm = bmesh.new(); U = bm.loops.layers.uv.new('u'); L = [0]
     for (r0, z0), (r1, z1) in zip(pr, pr[1:]): L.append(L[-1]+math.hypot(r1-r0, z1-z0))
     f_ = [R.uniform(0, 6.28) for _ in range(3)]; g = lambda t: 1+ond*(math.sin(2*t+f_[0])+.6*math.sin(3*t+f_[1])); V = [[bm.verts.new((r*g(2*math.pi*i/n)*math.cos(2*math.pi*i/n), r*g(2*math.pi*i/n)*math.sin(2*math.pi*i/n), z)) for i in range(n)] if r > 1e-5 else [bm.verts.new((0, 0, z))]*n for r, z in pr]; rm = max(r for r, _ in pr); a, b = R.uniform(0, 5), R.uniform(0, 5)
+    piano = [mat in ('legno', 'noce') and abs(r1-r0) > 3*abs(z1-z0) and abs(r1-r0) > .05 for (r0, z0), (r1, z1) in zip(pr, pr[1:])]      # fondi di botte e sedili: tavole parallele, non a raggiera attorno al centro
     for j in range(len(pr)-1):
         for i in range(n):
             q = [V[j][i], V[j][(i+1) % n], V[j+1][(i+1) % n], V[j+1][i]]; t = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]; z = [(v, p) for h, (v, p) in enumerate(zip(q, t)) if v not in q[:h]]
             if len(z) < 3: continue
             f = bm.faces.new([v for v, _ in z])
-            for l, (_, p) in zip(f.loops, z): l[U].uv = ((uvb[3]+uvb[2]*abs(2*p[0]/n-1) if uvb[2] < .31 else p[0]/n*uvb[2]+(uvb[3] if len(uvb) > 3 else 0)), uvb[0]+(uvb[1]-uvb[0])*(L[p[1]]/L[-1])) if uvb else (p[0]/n*2*math.pi*rm+a, L[p[1]]+b)
+            for l, (_, p) in zip(f.loops, z): l[U].uv = ((uvb[3]+uvb[2]*abs(2*p[0]/n-1) if uvb[2] < .31 else p[0]/n*uvb[2]+(uvb[3] if len(uvb) > 3 else 0)), uvb[0]+(uvb[1]-uvb[0])*(L[p[1]]/L[-1])) if uvb else ((l.vert.co.x+a, l.vert.co.y+b) if piano[j] else (p[0]/n*2*math.pi*rm+a, L[p[1]]+b))
     if pr[-1][0]**2 < 1e-9 or True: pass
     return emetti(bm, mat, col, (Matrix.Translation(c) @ M) if M is not None else Matrix.Translation(c), liscio=liscio, uv='dato', **k)
 def tubo(mat, pts, r, col=(1, 1, 1), n=8, chiuso=False, **k):

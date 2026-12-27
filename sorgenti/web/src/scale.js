@@ -65,12 +65,12 @@ export function creaScalata(E){ const {CS,pos,vel,H:h_,J,IX,NB,MANI,giunti,arto,
   function lascia(v,t=.45){ no=t; vel.copy(v); E.stacca(v); E.vai('aria',.30); /* le mani hanno piu' di un metro da fare: sfumatura piu' lunga */ gr=null; }
   // la strada del bacino dal piolo al tetto
   const esci_=(q,k)=>{ const A=bacino(q,stop(q)), B=sul(q).clone(); B.y+=.93; const o=tratto(k,.10,.92), y=1-(1-lim(k/.80,0,1))**1.9; return V(A.x+(B.x-A.x)*o,A.y+(B.y-A.y)*(y*.75+o*.25)+.05*Math.sin(PI*k),A.z+(B.z-A.z)*o); };
-  function passo(dt,ix,iy,cor,salta,giu,mu,m0){ const g=gr, q=g.q; if(g.tieni){ g.tieni[1]??=[ix,iy]; const [x,y]=g.tieni[1]; if(m0<.05||(x*ix+y*iy)/(Math.hypot(x,y)*Math.hypot(ix,iy)||1)<.5) g.tieni=null; }
+  function passo(dt,ix,iy,cor,salta,giu,mu,m0){ const g=gr, q=g.q; if(E.legato) g.tieni=null; /* nella prima salita su e' su da subito: con S tenuto all'arrivo saliva */ if(g.tieni){ g.tieni[1]??=[ix,iy]; const [x,y]=g.tieni[1]; if(m0<.05||(x*ix+y*iy)/(Math.hypot(x,y)*Math.hypot(ix,iy)||1)<.5) g.tieni=null; }
     if(g.esce){ // uscita sul tetto e, all'indietro, entrata dall'alto
       g.t+=dt*(cor?1.3:1); const x=Math.min(1,g.t/g.T), k=g.esce>0?x:1-x; g.k=k; if(giu&&g.esce>0&&k<.5){ lascia(q.n.clone().multiplyScalar(.9)); return; } const p=esci_(q,k); pos.set(p.x,p.y-.93,p.z); if(g.esce<0){ const w=1-tratto(x,0,.42), y=lim(1-x/.30,0,1); pos.addScaledVector(g.resto,w).addScaledVector(g.v0,x*g.T*y*y); } g.esce<0?E.volgi(Math.atan2(q.f.x,q.f.z),dt):E.gira(Math.atan2(q.f.x,q.f.z),dt*14); E.velo=0;
       if(x>=1){ if(g.esce>0){ const T=sul(q); pos.copy(T); no=.5; gr=null; E.velo=m0>.05&&mu.dot(q.f)>.3?(cor?3.2:1.4):0; E.sicuro(); E.vai('terra',.26); return; } g.esce=0; g.X=stop(q); g.v=0; g.h=appoggi(g.X); } return; }
     // il tasto con cui si e' arrivati continua a valere (chi scende dal tetto camminava in avanti); lasciato e ripreso, su e' su
-     const su=g.tieni?g.tieni[0]*m0:Math.abs(iy)>.2?lim(iy,-1,1):0; if(giu){ lascia(q.n.clone().multiplyScalar(.9)); return; }
+     const su=g.tieni?g.tieni[0]*m0:Math.abs(iy)>.2?lim(iy,-1,1):0; if(E.legato){ giu=0; if(salta&&su>.2) g.spinta=.45; salta=false; } /* la prima salita: dalla scala non ci si stacca */ if(giu){ lascia(q.n.clone().multiplyScalar(.9)); return; }
     if(salta){ if(su>.2&&mu.dot(q.n)<.3&&Math.abs(ix)<.4){ g.spinta=.45; } else { let D=m0>.05?mu.clone():q.n.clone(); const d=D.dot(q.n); if(d<.25) D.addScaledVector(q.n,.25-d); D.normalize(); const v=D.clone().multiplyScalar(m0>.05?4.7:3.5); v.y=4.6; lascia(v,.5); E.guida(D); return; } }
     g.spinta=Math.max(0,(g.spinta||0)-dt); const ds=(S_(q,Math.floor(g.X)+1)-S_(q,Math.floor(g.X)))||q.p, s=arco(q,g.X), fine=stop(q);
     // giu' di corsa: piedi e mani ai lati dei montanti, si scivola e si frena prima di terra
@@ -81,7 +81,7 @@ export function creaScalata(E){ const {CS,pos,vel,H:h_,J,IX,NB,MANI,giunti,arto,
     const p=bacino(q,g.X); p.y-=.93; g.w=Math.min(1,g.w+dt/.30); pos.lerpVectors(g.da,p,liscio(g.w)).addScaledVector(g.v0,.30*g.w*(1-g.w)**2); /* si arriva con la velocita' che si aveva: niente fermata di colpo */ E.gira(Math.atan2(q.f.x,q.f.z),dt*12);
     if(g.X>=fine&&su>.2&&g.w>=1&&q.t==='muro'){ if(E.alMuro(q.f)) gr=null; return; }
     if(g.X>=fine&&su>.2&&g.w>=1){ g.esce=1; g.t=0; g.k=0; g.T=1.0; return; }
-    if(g.X<=XT+.02&&(su<-.2||m0>.05&&mu.dot(q.f)<.2&&!g.tieni)&&g.w>=1){ const t=terra(V(pos.x,q.b.y,pos.z),.6,1); if(t) pos.y=t.point.y; no=.35; gr=null; E.velo=0; E.sicuro(); E.vai('terra',.24); } }
+    if(!E.legato&&g.X<=XT+.02&&(su<-.2||m0>.05&&mu.dot(q.f)<.2&&!g.tieni)&&g.w>=1){ const t=terra(V(pos.x,q.b.y,pos.z),.6,1); if(t) pos.y=t.point.y; no=.35; gr=null; E.velo=0; E.sicuro(); E.vai('terra',.24); } }
   // ---- la posa
   const n1=V(), pal=V(), dv=V(), DD=v=>v.applyAxisAngle(SU,-E.yaw);
   // dove sta il polso perche' il palmo chiuda su un piolo o su un montante
@@ -106,4 +106,4 @@ export function creaScalata(E){ const {CS,pos,vel,H:h_,J,IX,NB,MANI,giunti,arto,
     for(const [l,s] of [['l',1],['r',-1]]){ const [a,b,k]=indici(X,s), A=piede(q,a,s), B=k>0?piede(q,b,s):A; const M={T:A.T.clone().lerp(B.T,k),av:A.av.clone().lerp(B.av,k)}; const e=Math.sin(PI*k); if(k>0){ M.T.addScaledVector(DD(q.n.clone()),(b<=0?.05:.165)*Math.pow(e,.75)); M.T.x+=s*.03*e; M.av.y-=.38*e; } if(sc>0){ const c=q.montante(Math.max(.12,media(q,X)-.02+(s>0?.05:-.05)),s).addScaledVector(q.de,s*(q.raggio(0)+.034)).addScaledVector(q.n,.055); c.y+=.05; M.T.lerp(loc(c),sc); M.av.lerp(DD(q.f.clone().addScaledVector(q.de,-s*.05)),sc); }
       if(g.esce){ const Rl=q.bordo, primo=(indici(stop(q),1)[0]<indici(stop(q),-1)[0])===(s>0), t=primo?tratto(esce,.05,.42):tratto(esce,.42,.82); g.p??={}; const F=g.p[l]??=giuY(Rl.clone().addScaledVector(q.f,primo?.30:.46).addScaledVector(q.de,s*.10).add(V(0,.1,0)),.7), G=loc(F); G.y+=.085; const y0=M.T.y, e=Math.sin(PI*t); M.T.lerp(G,t); M.T.y+=.16*e+(G.y-y0)*.35*e; M.T.addScaledVector(DD(q.n.clone()),.07*e); M.av.lerp(DD(q.f.clone().addScaledVector(q.de,s*.14)),t); const w=tratto(esce,.84,1); if(w>0) M.T.lerp(nat['foot_'+l].clone().setY(Math.max(nat['foot_'+l].y,G.y)),w*(primo?1:.6)); if(g.esce<0){ const z=1-tratto(1-esce,.10,.34); M.T.lerp(nat['foot_'+l],z); } }
       arto(o,IX['thigh_'+l],IX['calf_'+l],IX['foot_'+l],M.T,V(s*(.62-.30*esce),.25,1)); orienta(o,IX['foot_'+l],MANI[l].pi,M.av.normalize(),SU,.9); giunti(o); } }
-  return { daTerra, dallAria, daMuro, passo, posa, sali, sul, indici, arco, tempo(dt){ no=Math.max(0,no-dt); }, via(){ gr=null; }, get stato(){return gr}, mano, piede }; }
+  return { metti(q,X){ sali(q,X,'aria'); gr.v0.set(0,0,0); gr.w=1; const p=bacino(q,X); pos.set(p.x,p.y-.93,p.z); }, daTerra, dallAria, daMuro, passo, posa, sali, sul, indici, arco, tempo(dt){ no=Math.max(0,no-dt); }, via(){ gr=null; }, get stato(){return gr}, mano, piede }; }

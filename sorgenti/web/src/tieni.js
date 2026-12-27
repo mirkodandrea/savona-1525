@@ -1,0 +1,18 @@
+// Un tocco breve invece puo' essere un comando della scena (chiudere il diario): E, il tasto X, un tocco o un clic lasciato subito. tocco() lo dice una volta sola.
+// Una scena si salta tenendo premuto: Spazio, Invio, il mouse, il dito o il tasto A. Un tocco qualsiasi mostra solo come si fa; un cerchio si riempie finche' si tiene, e se si lascia prima torna vuoto.
+const QUANTO=.95, MUOVE=/^(Key[WASD]|Arrow|Shift)/, SALTA=new Set(['Space','Enter','NumpadEnter']);
+export function creaTieni({el,dici,molla=()=>{}}){
+  // saltata la scena, i tasti di movimento tenuti fin li' non valgono piu' finche' non si lasciano: con W ancora giu' si cadeva dal tetto
+  const tenuti=new Set(), bloccati=new Set();
+  addEventListener('keydown',e=>{ if(bloccati.has(e.code)){ e.preventDefault(); e.stopImmediatePropagation(); return; } if(MUOVE.test(e.code)) tenuti.add(e.code); },true); addEventListener('keyup',e=>{ tenuti.delete(e.code); bloccati.delete(e.code); },true); addEventListener('blur',()=>{ tenuti.clear(); bloccati.clear(); });
+  const giro=el.querySelector('circle:last-of-type'), testo=el.querySelector('span'), giu=new Set(); let attiva=false, k=0, mostra=0, pad0=0, modo='', breve=false, x0=false, quieto=false; const giuP=new Map();
+  const come=m=>{ if(m===modo) return; modo=m; testo.textContent={dito:dici('Tieni premuto per saltare','Hold to skip'),pad:dici('Tieni premuto A per saltare','Hold A to skip'),tasti:dici('Tieni premuto Spazio per saltare','Hold Space to skip')}[m]; };
+  // chi si muove lo fa gia' per dopo: quei tasti passano, cosi' a scena finita non vanno ripremuti
+  addEventListener('keydown',e=>{ if(!attiva||e.metaKey||e.ctrlKey||e.altKey||e.code==='Escape'||/^(Meta|Control|Alt|Tab|F\d)/.test(e.key||'')) return; if(!e.repeat&&e.code==='KeyE') breve=true; if(!e.repeat&&e.code!=='KeyE'){ mostra=2.6; come('tasti'); if(SALTA.has(e.code)) giu.add(e.code); } if(MUOVE.test(e.code)) return; e.preventDefault(); e.stopImmediatePropagation(); },true);
+  addEventListener('keyup',e=>giu.delete(e.code),true);
+  addEventListener('pointerdown',e=>{ if(!attiva||e.target.closest?.('button,a')) return; mostra=2.6; come(e.pointerType==='touch'?'dito':'tasti'); giu.add('p'+e.pointerId); giuP.set(e.pointerId,performance.now()); e.stopImmediatePropagation(); },true);
+  addEventListener('pointerup',e=>{ const t=giuP.get(e.pointerId); giuP.delete(e.pointerId); if(attiva&&t!==undefined&&performance.now()-t<900) breve=true /* anche un gesto lento: se non ha saltato, e' un tocco */; },true);
+  for(const n of ['pointerup','pointercancel']) addEventListener(n,e=>giu.delete('p'+e.pointerId),true); addEventListener('blur',()=>giu.clear());
+  const premuti=()=>{ let n=0; try{ for(const p of navigator.getGamepads?.()||[]) p?.buttons.forEach((b,i)=>{ if(b.pressed) n|=1<<i; }); }catch{} return n; };
+  return { get quanto(){return k}, quieto(v){ quieto=v; }, tocco(){ const v=breve; breve=false; return v; }, passo(dt,si,salta){ if(!si){ if(attiva){ attiva=false; giu.clear(); k=0; mostra=0; el.classList.remove('su'); } breve=false; return; } const p=premuti(); if(!attiva){ attiva=true; modo=''; giu.clear(); k=0; pad0=p; } pad0&=p; const n=p&~pad0; { const x=!!(n&4); if(x&&!x0) breve=true; x0=x; } if(n&~4){ mostra=2.6; come('pad'); }
+      const tiene=giu.size>0||(n&1); k=Math.max(0,Math.min(1,k+(tiene?dt/QUANTO:-dt*3))); mostra=k>0?Math.max(mostra,1):mostra-dt; el.classList.toggle('su',quieto?k>.3:mostra>0) /* quando il tocco e' un comando, il «tieni per saltare» esce solo se si tiene davvero */; giro.style.strokeDashoffset=100*(1-k); if(k>=1){ k=0; giu.clear(); attiva=false; el.classList.remove('su'); for(const c of tenuti) bloccati.add(c); salta(); molla([...tenuti]); } } }; }

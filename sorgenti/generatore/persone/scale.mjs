@@ -8,5 +8,5 @@ const gira=async(f,prima='')=>{ const pg=await b.newPage({viewport:{width:320,he
 const scrivi=L=>fs.writeFileSync(OUT,JSON.stringify({L})), conta=L=>JSON.stringify(L.reduce((o,q)=>{ const k=q.k.split('|')[0]; o[k]=(o[k]||0)+1; return o; },{}));
 try{ scrivi([]); const g=await gira('scale_cerca.js','window.FIENO='+fs.readFileSync('generatore/persone/fieno.json','utf8')); console.log('scale: posti',g.log.trovati,'scelti',g.L.length,conta(g.L),process.env.VERBOSO?JSON.stringify(g.log):''); scrivi(g.L);
   const E=(await Promise.all([0,1,2].map(k=>gira('scale_prova.js',`window.PARTE=[${k},3]`)))).flatMap(r=>r.E), ok=new Set(E.filter(o=>o.ok).map(o=>o.i)); console.log('non riuscite',JSON.stringify(E.filter(o=>!o.ok)));
-  const L=g.L.filter((q,i)=>ok.has(i)); scrivi(L); console.log('restano',L.length,conta(L),'lunghe',Math.min(...L.map(q=>q.l)),'-',Math.max(...L.map(q=>q.l))); }
+  const L=g.L.filter((q,i)=>ok.has(i)); /* messa a mano: la scala da muratore sulla facciata della cattedrale, dove comincia la prima salita (grado I) */ L.push({"t":"muro","b":[-13.188,27.28,-17.523],"u":[0.1717,0.9667,0.1898],"n":[-0.6708,-0.7417],"l":5.181,"e":5.121,"g":[0,0],"k":"duomo|muratura","h":4.9,"s":603}); scrivi(L); console.log('restano',L.length,conta(L),'lunghe',Math.min(...L.map(q=>q.l)),'-',Math.max(...L.map(q=>q.l))); }
 finally { await b.close(); srv.close(); }

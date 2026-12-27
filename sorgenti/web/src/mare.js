@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Water } from 'three/examples/jsm/objects/Water.js';
 import { uni, FOND, RUMORE } from './materiali.js';
 export function mare(sc, ris){
-  const g=new THREE.PlaneGeometry(130000,130000); const nt=new THREE.TextureLoader().load('data/onde.png'); nt.wrapS=nt.wrapT=THREE.RepeatWrapping; nt.anisotropy=8;
+  const g=new THREE.PlaneGeometry(2,2,32,32); /* maglia fitta al centro: con due soli triangoli di 130 km la profondita' interpolata sbagliava di un metro o due e, col piano vicino a pochi centimetri, l'acqua bassa spariva a scatti sotto il fondale */ { const p=g.attributes.position; for(let i=0;i<p.count;i++) for(const c of [0,1]){ const u=p.getComponent(i,c); p.setComponent(i,c,Math.sign(u)*(Math.abs(u)*1500+63500*Math.abs(u)**6)); } g.computeBoundingSphere(); } const nt=new THREE.TextureLoader().load('data/onde.png'); nt.wrapS=nt.wrapT=THREE.RepeatWrapping; nt.anisotropy=8;
   const w=new Water(g,{textureWidth:ris[0],textureHeight:ris[1],waterNormals:nt,sunColor:0xffffff,waterColor:0x0,distortionScale:1,fog:true,clipBias:.0});
   const m=w.material; Object.assign(m.uniforms,{uTonfi,uFondale:uni.uFondale,uFondBox:uni.uFondBox,uSoleCol:uni.uSoleCol,uAmb:uni.uAmb});
   m.vertexShader=m.vertexShader.replace('#include <fog_vertex>','#ifdef USE_FOG\n vFogW=worldPosition.xyz;\n#endif');
@@ -77,7 +77,7 @@ export function mare(sc, ris){
   w.onAfterRender=()=>{ if(aperta){ gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE); aperta=false; inVolo=true; } };
   function guarda(r,c){ gl??=r.getContext(); if(inVolo&&gl.getQueryParameter(dom,gl.QUERY_RESULT_AVAILABLE)){ vede=!!gl.getQueryParameter(dom,gl.QUERY_RESULT); inVolo=false; } c.getWorldDirection(d2); if(po.distanceToSquared(c.position)>9||di.dot(d2)<.97) freschi=4; else if(freschi) freschi--; po.copy(c.position); di.copy(d2); }
   // si riprende prima di disegnare la scena (primo): cambiare immagine a meta' disegno costa caro alle schede dei telefoni
-  w.primo=(r,s,c)=>{ guarda(r,c); if(w.riflessi&&(vede||freschi||sempre)) specchia(r,s,c); };
+  w.primo=(r,s,c)=>{ guarda(r,c); if(w.riflessi&&(vede||freschi||sempre||w.tieni)) specchia(r,s,c); };   // tieni: nelle scene da vicino il mare entra in quadro con una panoramica, e la risposta della scheda arriverebbe tardi
   w.onBeforeRender=(r,s,c)=>{ if(c.isOrthographicCamera||w.riprende) return; const io=c===w.occhio; if(!io&&w.riflessi) specchia(r,s,c); if(io&&!inVolo&&!aperta){ gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,dom??=gl.createQuery()); aperta=true; } };
   const specchia=(r,s,c)=>{ const h=w.nascondi||[]; const eran=h.filter(o=>o.visible); eran.forEach(o=>o.visible=false); uni.uGrezzo.value=1; w.riprende=true; (w.grezzo||(f=>f()))(()=>onb.call(w,r,s,c)); w.riprende=false; uni.uGrezzo.value=0; eran.forEach(o=>o.visible=true); };
   m.polygonOffset=true; m.polygonOffsetFactor=0; m.polygonOffsetUnits=-10; m.uniforms.sunDirection=uni.uSoleDir; sc.add(w); return w;

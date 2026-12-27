@@ -8,6 +8,7 @@ export function leggiConsegne(testo,file,ruoli){ const Q=[]; let q=null, chi=nul
     else if(m=l.match(/^sporta (vuota|piena|\d+%)$/)) q.sporta=m[1]==='vuota'?0:m[1]==='piena'?1:Math.min(1,parseInt(m[1])/100);
     else if(m=l.match(/^(da|a) (\w+): (.+?), (.+?) \| (.+?), (.+)$/)){ if(ruoli&&!ruoli.has(m[2])) no(`«${m[2]}» non è un tipo di persona del gioco`); chi=q[m[1]]={n:[m[3],m[5]],m:[m[4],m[6]],c:m[2],l:[]}; }
     else if(m=l.match(/^(in tempo|tardi) (.+)$/)){ if(!chi||chi!==q.a) no(`«${m[1]}» lo dice chi riceve, sotto «a …»`); chi[m[1]==='tardi'?'tardi':'ok']=bat(m[2]); }
+    else if(m=l.match(/^chiama (.+)$/)){ if(!chi||chi!==q.da) no('«chiama» lo dice chi affida, sotto «da …»'); (chi.chiama??=[]).push(bat(m[1])); }
     else if(l[0]==='«'){ if(!chi) no('una battuta sta sotto «da …» o «a …»'); chi.l.push(bat(l)); } else no(`non capisco «${l}»`); }
   chiudi(); return Q; }
 if(process.argv[1]===fileURLToPath(import.meta.url)){ const P=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'), ruoli=new Set([...fs.readFileSync(path.join(P,'web/src/gente.js'),'utf8').match(/const TIPI=\[(.*?)\];/s)[1].matchAll(/\['(\w+)'/g)].map(m=>m[1]));

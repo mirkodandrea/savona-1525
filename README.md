@@ -24,17 +24,14 @@ La città arriva a pezzi, prima quelli vicini. Alla seconda visita i file già s
 
 Il filmato di sfondo si rigira da solo con `strumenti/gira.mjs` (Chrome, `npm i playwright-core`) e si monta con `strumenti/monta.sh` (ffmpeg).
 
-## Novità della 2.7
+## Novità della 2.8
 
-- Un logo: il profilo del Priamàr con la cattedrale, nella pagina iniziale, nel gioco, nell'icona del sito e nell'immagine di condivisione.
-- Volto, collo e palpebre del protagonista rifatti.
-- La sacca ha la sua fisica e la tracolla.
-- Le galline scappano.
-- Tolto il neonato in braccio alla gente.
-- Note del tour tradotte in inglese.
-- Un filmato di presentazione del gioco nella pagina iniziale: girato col motore del gioco, logo disegnato, musica generata con Google Lyria.
-- Banchi e tende: il telo sta sopra il legno, non lo attraversa più.
-- Cappuccio, polsini, gonna in corsa e tracolla corretti.
+- Una nuova apertura del gioco: un ragazzo appena arrivato per nave scrive la prima pagina del suo diario, una gazza glielo ruba e un gabbiano glielo fa cadere sul tetto della cattedrale. Si sale a riprenderlo, e così si impara ad arrampicarsi.
+- Il diario si chiude con un tasto, un clic o un tocco. Dentro ci sono gli schizzi del viaggio, e la mappa si disegna sulle sue pagine.
+- Bande nere da cinema in tutte le scene, che spariscono quando torna il controllo.
+- Caterina, la prima persona che chiede una consegna, è rimodellata; i passanti camminano, stanno fermi e parlano in modo più naturale.
+- I suggerimenti compaiono al momento giusto e si adattano a tastiera, gamepad e tocco.
+- Il tuffo nel fieno si spiega con un consiglio sul ciglio, senza più togliere i comandi.
 
 ## Sorgenti
 

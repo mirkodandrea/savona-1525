@@ -44,14 +44,14 @@ export async function creaCelle({S,mats,cam,altezza,avanti}){
     // qualcuno sta aspettando: si scarica solo cio' che lo tiene fermo
     if(io.strette&&!tutto){ const si=vuole.filter(f=>io.strette.some(q=>blocca(f,q,ERR/K()))); vuole.length=0; vuole.push(...si); }
     vuole.sort((a,b)=>a.punti-b.punti); if(st.memoria>TETTO&&!tutto){ const L=F.filter(f=>f.f&&f.stato===2).sort((a,b)=>b.m-a.m); for(const f of L){ if(st.memoria<=TETTO||f.m<18) break; lascia(f); } }
-    for(const f of vuole){ if(st.volo>=VOLI) break; if(!tutto&&st.memoria+f.b*3.8>TETTO*1.1&&f.punti>30) break; scarica(f); } st.mancano=vuole.length; }
+    for(const f of vuole){ if(st.volo>=VOLI) break; if(!tutto&&st.memoria+f.b*3.8>TETTO*1.1&&f.punti-(f.interno?25:0)>30) break; scarica(f); } st.mancano=vuole.length; }
   // ---- livelli
   const metti=(c,n,forza)=>{ if(c.n===n&&!forza) return; c.n=n; let j=n; if(!c.F[c.t[j]]){ while(j>0&&!c.F[c.t[j]]) j--; if(!c.F[c.t[j]]){ j=n; while(!c.F[c.t[j]]) j++; } } const g=c.F[c.t[j]]; if(c.t[j]===0) g.setDrawRange(...c.lb[j-c.t.indexOf(0)]); if(c.m.geometry!==g) c.m.geometry=g; };
   C.forEach(c=>{ c.lb=c.b.lv; });
   function scegli(soglia,Kk){ for(const c of celle){ const lim=Math.min(9,c.d*soglia/Kk); let n=0; while(n+1<c.e.length&&c.e[n+1]<=lim*(n+1>c.n?.88:1)) n++; metti(c,n); } }
   let vecchia=new THREE.Vector3(1e9,0,0), vs=-1, dentroV=null, ultimo=0, primoT=new Map(), era=new Int8Array(0), tOmbra=0;
   // solo le forme che si urtano: gli stampi delle navi stanno nell'origine, cioe' addosso alla cattedrale, e non diventano mai solidi
-  const vicine=(p,r)=>{ for(const c of C) if(!c.solido&&I.urta[c.f]&&F[c.file[c.t[0]]].stato!==4&&(c.v||(c.v=new THREE.Vector3(...c.c))).distanceTo(p)-c.r<r&&(!INTERNI.test(I.forme[c.f].n)||p.distanceTo(DUO)<120)) return false; return true; };
+  const vicine=(p,r,soloMuri)=>{ for(const c of C) if(!c.solido&&I.urta[c.f]&&!(soloMuri&&F[c.file[c.t[0]]].interno)&&F[c.file[c.t[0]]].stato!==4&&(c.v||(c.v=new THREE.Vector3(...c.c))).distanceTo(p)-c.r<r&&(!INTERNI.test(I.forme[c.f].n)||p.distanceTo(DUO)<120)) return false; return true; };
   // i file senza i quali non si puo' stare in p
   const bordo=(f,p)=>{ let d=1e9; for(const c of f.s) d=Math.min(d,Math.hypot(p.x-c[0],p.y-c[1],p.z-c[2])-c[3]); return d; };
   const blocca=(f,p,s)=>f.f&&f.stato!==2&&f.stato!==4&&(!f.interno||p.distanceTo(DUO)<(io.svelto?30:40))&&(piano(f,p)<(io.svelto&&f.f===FINE?-37:-25)||dove(f,p,s)<-(f.f===FINE?25:170)&&bordo(f,p)<(f.f===FINE?35:80));
@@ -61,8 +61,8 @@ export async function creaCelle({S,mats,cam,altezza,avanti}){
     pronta(p){ p=punto(p); const s=ERR/K(); let ok=true; for(const f of F) if(blocca(f,p,s)){ ok=false; break; } const k=`${Math.round(p.x/4)},${Math.round(p.y/4)},${Math.round(p.z/4)}`; if(ok){ primoT.clear(); return true; } const t=performance.now(); if(!primoT.has(k)) primoT.set(k,t); return t-primoT.get(k)>PAZIENZA*2.5; },
     async attendi(...P){ if(!P.every(p=>io.pronta(p))) io.anticipa(P); const era=io.strette; io.strette=[...(era||[]),...P]; try{ for(const p of P) while(!io.pronta(p)){ io.passo(); await new Promise(r=>setTimeout(r,30)); } }finally{ io.strette=era; } },
     async tutte(){ while(F.some(f=>f.f&&f.stato!==2)){ io.passo(true); if(F.some(f=>f.stato===4&&f.detto)) throw new Error('celle mancanti'); await new Promise(r=>setTimeout(r,8)); } },
-    // il suolo e i muri a sei metri sono quelli veri? altrimenti chi cammina aspetta
-    solido(p){ if(vicine(p,6)){ quandoP=0; return true; } const t=performance.now(); quandoP||=t; return t-quandoP>PAZIENZA; },
+    // il suolo e i muri a tre metri sono quelli veri? altrimenti chi cammina aspetta. Affreschi, sculture e arredi della cattedrale no: finche' non arrivano ci si urta con la forma leggera, e fermare il gioco per loro si sentiva come un blocco
+    solido(p){ if(vicine(p,3,true)){ quandoP=0; return true; } const t=performance.now(); quandoP||=t; return t-quandoP>PAZIENZA; },
     passo(subito,poco){ let dose=0; while(arrivi.length&&(dose<DOSE||subito)){ const [f,L]=arrivi[0]; dose+=monta(f,L,poco&&!subito?DOSE-dose:1/0); if(f.stato===2) arrivi.shift(); } const t=performance.now(); if(t-ultimo>150||subito){ ultimo=t; decidi(t); } },
     // ogni cella nella forma piu' fine che c'e' (veduta.js, dopo tutte())
     intere(){ for(const c of C) metti(c,0); vecchia.x=1e9; },

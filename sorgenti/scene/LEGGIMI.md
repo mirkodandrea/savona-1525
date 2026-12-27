@@ -67,6 +67,7 @@ cosa Pane per la taverna | Bread for the tavern
 bottega Fornaio | Baker
 sporta 80%                                             # quanto si gonfia la sporta: vuota, piena o una percentuale
 da popolana: Bianchina, fornaia | Bianchina, baker      # popolana = tipo di figura (TIPI in web/src/gente.js)
+  chiama «…» | “…”                                      # facoltativo, tre righe: quello che grida da lontano. Lo usa solo Caterina: le prime due quando si arriva sul tetto della cattedrale, la terza se poi ci si perde per strada
   «…» | “…”                                             # l'ultima battuta fa la proposta
 a popolano: Oberto, oste | Oberto, innkeeper
   in tempo «…» | “…”

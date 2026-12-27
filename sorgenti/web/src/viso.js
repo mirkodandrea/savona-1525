@@ -16,7 +16,7 @@ function palpebra(ax,y,z){ if(z<BUL[1]+.002||Math.abs(ax-.032)>.024) return [0,0
 // ---------------------------------------------------------------- la maglia
 // P: int16 (x,y,z,w)*n; tipo(k): 0 pelle, 1 occhio, poi capelli e panni; I: indici; v: le misure del viso
 export function maglia(P,n,tipo,I,v,fine,palpebre){
-  const S=1/16000, b=v[3]-.005 /* dove le labbra si toccano davvero */, mento=v[5], zN=v[7], zO=v[2], F=new Uint8Array((n+640)*4), x=k=>P[k*4]*S, y=k=>P[k*4+1]*S, z=k=>P[k*4+2]*S;
+  const S=1/16000, b=v[3]-.005 /* dove le labbra si toccano davvero */, mento=v[5], zN=v[7], zO=v[2], F=new Uint8Array((n+1400)*4), x=k=>P[k*4]*S, y=k=>P[k*4+1]*S, z=k=>P[k*4+2]*S;
   // le due labbra quasi si toccano: a quale appartiene un vertice lo dice la strada lungo la pelle (da sopra a sotto si passa solo per gli angoli), non la quota
   const dentro=k=>tipo(k)===0&&Math.abs(x(k))<.045&&Math.abs(y(k)-b)<.024&&z(k)>zO-.05, id=new Int32Array(n).fill(-1), nodi=[], chiave=new Map();
   for(let k=0;k<n;k++){ if(!dentro(k)) continue; const c=P[k*4]+','+P[k*4+1]+','+P[k*4+2]; let i=chiave.get(c); if(i===undefined){ i=nodi.length; chiave.set(c,i); nodi.push({k,v:new Set(),d:[1e9,1e9]}); } id[k]=i; }
@@ -27,7 +27,7 @@ export function maglia(P,n,tipo,I,v,fine,palpebre){
   const coperto=k=>{ const px=x(k)+1.3e-5, py=y(k)+2.1e-5, pz=z(k); for(const [a,c,d] of vicini){ if(a===k||c===k||d===k) continue; const ax=x(a),ay=y(a),ux=x(c)-ax,uy=y(c)-ay,vx=x(d)-ax,vy=y(d)-ay, det=ux*vy-uy*vx; if(Math.abs(det)<1e-10) continue; const s=((px-ax)*vy-(py-ay)*vx)/det, t=(ux*(py-ay)-uy*(px-ax))/det; if(s<0||t<0||s+t>1) continue; if(z(a)+s*(z(c)-z(a))+t*(z(d)-z(a))>pz+.0022) return true; } return false; };
   for(let k=0;k<n;k++){ const t=tipo(k); if(t===1) continue; const px=x(k), py=y(k), pz=z(k), ax=Math.abs(px); if(py>b+.03||py<mento-.055||ax>.09||pz<zO-.11) continue;
     let w=1-sm(b-.022,b+.022,py), sopra=0, sotto=0; const q=id[k]>=0?nodi[id[k]]:null;
-    if(q){ const giu=q.d[1]<q.d[0]?1:0, m=(1-sm(.021,.031,ax))*(1-sm(.017,.024,Math.abs(py-b))); w+=(giu-w)*m; const mm=(1-sm(.022,.033,ax))*(1-sm(.006,.016,Math.abs(py-b))); sopra=mm*(1-giu); sotto=mm*giu; }
+    if(q){ const giu=q.d[1]<q.d[0]?1:0, m=(1-(palpebre?sm(.007,.028,ax) /* da vicino: la bocca si apre a lente, non a rettangolo */:sm(.021,.031,ax)))*(1-sm(.017,.024,Math.abs(py-b))); w+=(giu-w)*m; const mm=(1-sm(.022,.033,ax))*(1-sm(.006,.016,Math.abs(py-b))); sopra=mm*(1-giu); sotto=mm*giu; }
     w*=sm(zO-.095,zO-.04,pz)*sm(mento-.042,mento-.004,py+Math.max(0,zN-.022-pz)*.30)*(1-sm(.056,.085,ax));
     F[k*4]=Math.round(w*255); F[k*4+2]=Math.round(sopra*255); F[k*4+3]=Math.round(sotto*255); if(q&&ax<.028&&Math.abs(py-b)<.019&&coperto(k)) F[k*4+1]=255; }
   if(palpebre) for(let k=0;k<n;k++){ if(tipo(k)!==0) continue; const [su,giu]=palpebra(Math.abs(x(k)),y(k),z(k)); if(su>0) F[k*4+2]=Math.round(su*255); if(giu>0) F[k*4+3]=Math.round(giu*255); }
@@ -47,7 +47,14 @@ export function maglia(P,n,tipo,I,v,fine,palpebre){
         const om=(dente<2?.80:dente===2?.66:dente===3?.48:.32)*(orlo?.62:1); return {p:[x,y,z],n:[nx,ny,1],w:sotto,t:sotto?23:22,ao:om}; },(sotto?-1:1)*lato); }); }
   const nl=fine?7:4, nf=fine?5:3;      // la lingua: un dorso largo col solco in mezzo, dietro i denti di sotto
   griglia(nl,nf,(c,r)=>{ const a=c/(nl-1)*2-1, h=r/(nf-1), x=a*.0180*(.6+.4*Math.sin(Math.PI*(.25+h*.5))), y=-.0010+.0046*(1-a*a)*Math.sin(Math.PI*(.2+h*.6))-(Math.abs(a)<.1?.0007:0)+h*.001; return {p:[x,y,-.0292-h*.024],n:[a*.5,1,.45-h*.6],w:1,t:24,ao:.90-.55*h}; },1);
-  nv.forEach((q,i)=>{ const k=n+i; F[k*4]=Math.round(q.w*255); if(q.dentro) F[k*4+1]=255; });
+  // le ciglia del protagonista: fili veri, piantati sull'orlo delle palpebre misurato qui sopra; ciascuno porta il peso del punto di pelle su cui sta, e gira con la palpebra
+  if(palpebre) for(const lato of [-1,1]) for(const [orlo,sopra,quante] of [[PSU,true,34],[PGI,false,20]]) for(let j=0;j<quante;j++){ const caso=a=>{ const v=Math.sin(j*91.7+a*37.3+lato*5.1+(sopra?0:11))*43758.5453; return v-Math.floor(v); }, ax=.0215+(.0445-.0215)*(j+caso(1)*.7)/quante, py=lungo(orlo,ax);
+    let kk=-1, zz=-9; for(let k=0;k<n;k++) if(tipo(k)===0&&x(k)*lato>0&&Math.abs(Math.abs(x(k))-ax)<.0026&&Math.abs(y(k)-py)<.0011&&z(k)>zz&&z(k)<BUL[1]+.03){ zz=z(k); kk=k; } if(kk<0) continue;
+    const esterno=(ax-.0215)/.023, lungo_=(sopra?.0042:.0022)*(.65+.55*caso(2))*(.55+.75*Math.sin(Math.PI*Math.min(1,.15+esterno*.8))), dx=lato*(ax-.032)*.55+(caso(3)-.5)*.0012, w=sopra?.00030:.00018, a=n+nv.length;
+    const p=(t,s)=>[lato*ax+dx*t*lungo_/.0042+s*w*(1-t), py+(sopra?1:-1)*lungo_*(t*.25+t*t*.55)*(sopra?.9:.8), zz+.0002+lungo_*(t*.95-t*t*.20)];
+    for(const [t,s] of [[0,-1],[0,1],[.55,-1],[.55,1],[1,0]]) nv.push({p:p(t,s),n:[0,sopra?.5:-.5,1],w:0,t:25,ao:sopra?.9:.6,da:kk});
+    tri.push(a,a+1,a+2,a+2,a+1,a+3,a+2,a+3,a+4); }
+  nv.forEach((q,i)=>{ const k=n+i; F[k*4]=Math.round(q.w*255); if(q.dentro) F[k*4+1]=255; if(q.da!==undefined){ F[k*4+2]=F[q.da*4+2]; F[k*4+3]=F[q.da*4+3]; F[k*4]=F[q.da*4]; } });
   // la sacca della bocca di MakeHuman e' poco profonda e coprirebbe denti e lingua: i suoi vertici di fondo (quelli che toccano solo altro interno) si spingono piu' indietro
   const posto=k=>P[k*4]+','+P[k*4+1]+','+P[k*4+2], dentroBocca=new Set(); for(let k=0;k<n;k++) if(F[k*4+1]) dentroBocca.add(posto(k));
   const fuori=new Set(); for(let q=0;q<I.length;q+=3){ const T=[I[q],I[q+1],I[q+2]].map(posto); if(T.some(x=>!dentroBocca.has(x))) for(const x of T) fuori.add(x); }
@@ -57,8 +64,11 @@ export function maglia(P,n,tipo,I,v,fine,palpebre){
 // ---------------------------------------------------------------- shader: vertici
 // Richiede VOLTO (uOc, uBo, sorte). VISO 2: tutto, con le normali corrette; VISO 1: mandibola, bocca, sopracciglia.
 export const VISO_V=`
+uniform vec4 uOcchi;   // nelle scene recitate: il punto del mondo che il protagonista guarda (w: quanto); li' non batte le palpebre
 #ifdef VISO
-attribute vec4 aF,iEsp,iEs2; flat varying vec4 vEx; varying vec4 vBoc;
+attribute vec4 aF,iEsU; vec4 iEsp,iEs2;
+// i due quartetti dell'umore viaggiano in un attributo solo (due valori per numero, vedi scrivi in figure.js): il posto liberato serve al portamento
+void scompatta(){ vec4 b=floor((iEsU+2048.)/4096.); iEs2=b/1024.; iEsp=(iEsU-b*4096.)/1024.; } flat varying vec4 vEx; varying vec4 vBoc;
 float dado(float n){ n=fract(n*.1031); n*=n+33.33; n*=n+n; return fract(n); }
 float onda(float t,float s){ float i=floor(t),f=fract(t); f=f*f*(3.-2.*f); float k=mod(i,4096.)+floor(s*997.)*7.; return mix(dado(k),dado(k+1.),f)*2.-1.; }
 float tratto(float v){ return sign(v)*smoothstep(.18,.85,abs(v)); }   // lunghe quieti, poi un movimento
@@ -81,13 +91,20 @@ void visoStato(){
  float fr=t*(.24+.07*h.w+.55*iEs2.z)+h.x*7.+onda(t*.11,h.y+.5)*.35; eResp=sin(6.2832*fr);
  // deglutizione: di rado
  { float T_=13.+17.*h.z, c=t/T_+h.w, i=floor(c), x=(fract(c)*T_-dado(mod(i,4096.)+h.x*711.)*(T_-1.))/.62; eIng=x>0.&&x<1.?sin(3.14159*x):0.; eIng*=1.-min(1.,par+iEs2.z+iEs2.y); }
- eBat=battito(uPe.y<.5&&uCh.y<.5?vec4(.31,.62,.17,.5):sorte(iCol.w,iVar.y,iVar.z,7.));
+ eBat=battito(uPe.y<.5&&uCh.y<.5?vec4(.31,.62,.17,.5):sorte(iCol.w,iVar.y,iVar.z,7.))*(1.-uOcchi.w);
  eSor=clamp(iEsp.x+mS*.14,-1.,1.); eBro=clamp(iEsp.y+mB*.20+acc*.34,-1.,1.); eOcc=iEsp.z;
  float asc=iEs2.w*smoothstep(.35,.9,onda(t*.7,h.y+.71)); eSor=min(1.,eSor+asc*.34); eBro=min(1.,eBro+iEs2.w*smoothstep(.55,.95,onda(t*.9,h.z+.43))*.45);
- eTon=to; eLar=la; ePre=clamp(max(-mL,0.)*.5*(1.-min(1.,par+iEs2.x+iEs2.z))+ch,0.,1.); eDen=iEs2.y; eSqu=clamp(max(eSor,0.)*.75+eDen*.6+mQ*.20,-.2,1.);
+ eTon=to;
+#ifdef PALP
+ eTon=max(eTon,clamp(-iEsp.x*2.-1.,0.,1.));   // solo lui: sotto -.5 il «sorriso» arrotonda le labbra (la «o» della sorpresa)
+#endif
+ eLar=la; ePre=clamp(max(-mL,0.)*.5*(1.-min(1.,par+iEs2.x+iEs2.z))+ch,0.,1.); eDen=iEs2.y; eSqu=clamp(max(eSor,0.)*.75+eDen*.6+mQ*.20,-.2,1.);
  eMic=vec2(mS,mB);
  // apertura della mandibola, in radianti
  eGiu=ap*.090+iEs2.x*.135+iEs2.z*(.040+.030*max(0.,eResp))+max(mL,0.)*.010*(1.-par)+max(eSor-.3,0.)*.040;
+#ifdef PALP
+ { float se=clamp(-iEsp.y*2.-1.,0.,1.)*(1.-min(1.,iEs2.x*8.+par+iEs2.z*3.)); eGiu*=1.-se; ePre=max(ePre,se*.8); }   // sopracciglia giu' e bocca a riposo: labbra premute
+#endif
  eGiu*=1.-.34*uCh.x;   // visi piu' piccoli: con la stessa apertura sembrano smorfie
 #if VISO<2
  eGiu*=.62;   // sui telefoni la maglia e' rada: la bocca si apre meno
@@ -97,6 +114,10 @@ void visoStato(){
 // spostamento della pelle, senza la mandibola
 vec3 moto(vec3 p){ float sx=p.x<0.?-1.:1., ax=abs(p.x), lato=p.x<0.?eAsi.x:eAsi.y, mio=p.x<0.?eMio.x:eMio.y; vec3 d=vec3(0.);
  float av=smoothstep(uBo.w-.075,uBo.w-.045,p.z), S=clamp(eSor*lato+mio*.07,-1.,1.), P=max(S,0.), B=clamp(eBro*lato+mio*.10,-1.,1.);
+#ifdef PALP
+ P*=1.45;
+#endif
+
  float c=g2((ax-.027)/.013,(p.y-uBo.x+.004)/.012)*av;                              // angoli della bocca
  d.y+=c*S*(S>0.?.0062:.0030); d.x+=sx*c*(P*.0040+eLar*.0016+eDen*.0022); d.z-=c*(P*.0030+eLar*.0006);
  float gu=g2((ax-.034)/.018,(p.y-uOc.y+.034)/.016)*av;                         // guance
@@ -105,6 +126,10 @@ vec3 moto(vec3 p){ float sx=p.x<0.?-1.:1., ax=abs(p.x), lato=p.x<0.?eAsi.x:eAsi.
  d.x-=p.x*lb*(eTon*.20+ePre*.03); d.z+=lb*(eTon*.0028-ePre*.0012);
  float bs=(1.-smoothstep(.050,.066,ax))*smoothstep(uOc.y+.006,uOc.y+.015,p.y)*smoothstep(uOc.z-.035,uOc.z-.012,p.z)*exp(-pow((p.y-uOc.y-.021)/.015,2.));   // sopracciglia
  float in_=exp(-pow((ax-.012)/.015,2.)), es=exp(-pow((ax-.037)/.016,2.)), su=max(B,0.), ag=max(-B,0.);
+#ifdef PALP
+ su*=1.6; ag*=1.25;   // da vicino le sopracciglia devono dire la sorpresa e la decisione
+#endif
+
  d.y+=bs*(su*(.0058*in_+.0050*es)-ag*(.0042*in_+.0011*es)-eBat*.0009+eDen*.0010*es); d.x-=sx*bs*in_*ag*.0022; d.z+=bs*in_*ag*.0009;
 #if VISO>1
  float pl=g2((ax-uOc.x)/.014,(p.y-uOc.y+.0100)/.0055)*av*smoothstep(uOc.z-.02,uOc.z,p.z);      // palpebra di sotto
@@ -122,8 +147,11 @@ vec3 espressione(vec3 p,vec3 q,inout vec3 n,int t){
 #endif
  if(t==1) return q;
  // a bocca chiusa denti e lingua si raccolgono in un punto dentro la testa: non costano e non possono spuntare
- if(t>21&&eGiu+eDen*.03+eLar*.006+max(eSor-.3,0.)*.03<.008) return vec3(0.,uOc.y,uOc.z-.07);
- if(t==0&&p.z>uOc.z-.08){ vec3 d=moto(p);   // dietro (nuca, orecchie) non si muove nulla: non si calcola
+ if(t>21&&t<25&&eGiu+eDen*.03+eLar*.006+max(eSor-.3,0.)*.03<.008) return vec3(0.,uOc.y,uOc.z-.07);
+ #ifdef PALP
+ if(t==23||t==24) q.y-=.0036; else if(t==22) q.y+=.0008;   // a bocca aperta si vedono i denti di sopra; quelli di sotto stanno dietro il labbro
+#endif
+ if((t==0||t==25)&&p.z>uOc.z-.08){ vec3 d=moto(p);   // dietro (nuca, orecchie) non si muove nulla: non si calcola
 #if VISO>1
   // la normale segue la pelle che si e' mossa
   vec3 a=normalize(cross(n,abs(n.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))), b=cross(n,a); const float E=.0035;
@@ -131,7 +159,7 @@ vec3 espressione(vec3 p,vec3 q,inout vec3 n,int t){
 #endif
 #ifdef PALP
   // le palpebre: pelle vera che gira attorno al bulbo
-  float pal=0.; if(p.y>uOc.y-.022){ float K=clamp(.13+max(eBat,max(-eOcc,0.))*.90-max(eOcc,0.)*.22+max(eSqu,0.)*.10,-.1,1.); pal=aF.w*(K*.8+.4*max(eSqu,0.))-aF.z*K; if(pal!=0.){ float s=sin(pal), c=cos(pal); vec2 o=vec2(1.6441,.1316), r=q.yz-o; q.yz=o+vec2(c*r.x+s*r.y,-s*r.x+c*r.y); n.yz=vec2(c*n.y+s*n.z,-s*n.y+c*n.z); } }
+  float pal=0.; if(p.y>uOc.y-.022){ float K=clamp(.13+max(eBat,max(-eOcc,0.))*.90-max(eOcc,0.)*.46+max(eSqu,0.)*.10,-.48,1.); pal=aF.w*(K*.8+.4*max(eSqu,0.))-aF.z*K; if(pal!=0.){ float s=sin(pal), c=cos(pal); vec2 o=vec2(1.6441,.1316), r=q.yz-o; q.yz=o+vec2(c*r.x+s*r.y,-s*r.x+c*r.y); n.yz=vec2(c*n.y+s*n.z,-s*n.y+c*n.z); } }
 #endif
   // labbra: a denti stretti si scostano, strette si premono
   float ride=max(eSor-.3,0.); if(p.y<uOc.y-.022) d.y+=aF.z*(eDen*.0022+eLar*.0007+ride*.0022)-aF.w*(eDen*.0018-ride*.0014)+(aF.w-aF.z)*ePre*.0007;
@@ -149,11 +177,23 @@ export const VISO_F=`
 #ifdef VISO
 flat varying vec4 vEx; varying vec4 vBoc; float gBocca=0.;
 // l'interno della bocca e' in ombra: rosso scuro vicino alle labbra, quasi nero in fondo
-vec3 bocca(){ float buio=clamp((uBo.w-.024-vBoc.z)/.022,0.,1.); return mix(vec3(.085,.022,.018),vec3(.012,.0036,.0030),buio); }
+#ifdef PALP
+// il protagonista si vede da vicino: dove finisce il labbro lo dice la profondita', non il segno sui vertici (che lasciava un orlo a denti di sega, come un buco nella maglia); fra labbro e interno una striscia umida e scura
+float orloBocca(){ float d=uBo.w-.0182-20.*vRip.x*vRip.x-vRip.z; float u=1.-vRip.x*vRip.x/(.0268*.0268), e=.0098*sqrt(max(u,0.)); /* si assottiglia verso gli angoli: tagliata dritta li faceva neri e quadrati */ return smoothstep(0.,.0030,d)*smoothstep(0.,.22,u)*max(1.-smoothstep(e*.72,e,abs(vRip.y-uBo.x+.005)),step(.95,vBoc.w)); }
+#endif
+vec3 bocca(){ float buio=clamp((uBo.w-.024-vBoc.z)/.022,0.,1.); 
+#ifdef PALP
+ return mix(vec3(.20,.058,.050),vec3(.075,.021,.018),buio);
+#endif
+ return mix(vec3(.085,.022,.018),vec3(.012,.0036,.0030),buio); }
 // denti (22 sopra, 23 sotto) e lingua (24): avorio smorzato con la gengiva alla radice; l'ombra verso il fondo sta nei vertici
 vec4 denti(int t,float n){ if(t==24) return vec4(vec3(.21,.058,.055)*(.82+.36*n),.40);
  float b=uBo.x-.005, sc=(uOc.y-uBo.y)/.107, y=(vRip.y-b)/sc, g=t==22?smoothstep(.0014,.0030,y):smoothstep(-.0040,-.0056,y);
  vec3 avorio=vec3(.52,.385,.245)*mix(vec3(1.),vec3(.90,.80,.62),uCh.z)*(.90+.20*n)*(1.-.10*smoothstep(-.001,.002,t==22?y:-y));
+
+#ifdef PALP
+ avorio*=1.35;
+#endif
  return vec4(mix(avorio,vec3(.17,.055,.050),g),mix(.30,.45,g)); }
 // le pieghe che il movimento scava nella pelle
 void pieghe_viso(inout vec3 c,inout float ril,vec3 p){ float ax=abs(p.x), y=p.y-uOc.y, z=p.z-uOc.z; if(z<-.04||ax>.07) return; float eta=.55+.9*uCh.z, bim=1.-.8*uCh.y, det=1.-smoothstep(.0012,.0045,length(fwidth(p)));

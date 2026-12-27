@@ -77,8 +77,8 @@ export function panniEroe(s){
 #endif
 `);
   // la gonna che si ripiega su se stessa in corsa mostra per un attimo il rovescio di qualche triangolo: con la normale girata sembrava uno strappo nero. Qui la faccia si decide da come guarda la stoffa, non dal verso del triangolo
-  cambia('vec3 NN=normalize(vNormal)*(gl_FrontFacing?1.:-1.);','bool gonna=(vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.; vec3 NN=normalize(vNormal)*(gl_FrontFacing||gonna&&dot(vNormal,vViewPosition)>=0.?1.:-1.);');
-  cambia('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n if((vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.){ normal=normalize(vNormal)*(gl_FrontFacing||dot(vNormal,vViewPosition)>=0.?1.:-1.); nonPerturbedNormal=normal; }');
+  cambia('vec3 NN=normalize(vNormal)*(gl_FrontFacing?1.:-1.);','bool gonna=(vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.; bool piega=vTip.x==8&&vRip.y>1.&&abs(vRip.x)>.22&&abs(vRip.x)<.45; vec3 NN=normalize(vNormal)*(piega?(dot(vNormal,vViewPosition)>=0.?1.:-1.):gl_FrontFacing||gonna&&dot(vNormal,vViewPosition)>=0.?1.:-1.);');
+  cambia('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n if((vTip.x==4||vTip.x==5&&vTip.y!=10)&&vRip.y<1.||(vTip.x==8&&vRip.y>1.&&abs(vRip.x)>.22&&abs(vRip.x)<.45)){ normal=normalize(vNormal)*(!(vTip.x==8&&vRip.y>1.&&abs(vRip.x)>.22&&abs(vRip.x)<.45)&&gl_FrontFacing||dot(vNormal,vViewPosition)>=0.?1.:-1.); nonPerturbedNormal=normal; }');
   cambia('vec3 p=vRip*sc, w=pow(abs(vRn),vec3(6.)); w/=w.x+w.y+w.z;','int kE=capoE(t,vTip.y); sc=scalaE(kE); vec3 p=vRip*sc, w=pow(abs(vRn),vec3(6.)); w/=w.x+w.y+w.z;');
   cambia('float lu=q.b*2.; c=col*mix(1.,lu,mat<2?.75:.8);','float lu=q.b*2.; if(kE==4) col*=vec3(1.12,1.,.90); c=col*mix(1.,lu,kE<2?1.15:kE==4?.85:1.);');
   if(s.fragmentShader.includes('float k=vic*')) /* da lontano il rilievo non c'e' */ cambia('float k=vic*(mat==4?.5:1.15);','float k=vic*rilievoE(kE);');
