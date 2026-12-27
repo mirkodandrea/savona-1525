@@ -55,9 +55,3 @@ python3 rinfresca.py
 - **Tour e copione:** se modifichi `sorgenti/scene/tour.scena`, controlla che resti allineato con `sorgenti/SAVONA_1525_COPIONE.md` (la build avvisa in caso di discrepanze).
 - **Licenze e crediti:** se aggiungi asset esterni (texture, suoni, modelli), aggiorna `FONTI.md` e i rispettivi `crediti.json`.
 - **Modifiche storiche:** ogni dettaglio storico o ipotesi va dichiarato; non inventare fonti.
-
-## Discrepanze topografiche e storiche note (rispetto alla Savona reale del 1525)
-- **Edifici superstiti assenti nel gioco:** Palazzo Della Rovere (Sangallo, via Pia), Cappella Sistina (1483), Palazzo della Giustizia (1303, tra Brandale ed Erbe), Porta del Bagno sulla Chiappinata.
-- **Passaggi coperti:** Archivolto del Brandale e Archivolto dei Berrettai sono presenti come tracciati ma scoperti (manca la copertura sotto le case).
-- **Piazze:** Piazza Colombo e Piazza delle Erbe sono disegnate come strade anziché piazze vere.
-- **Georeferenziazione:** `geo(lat, lon)` in `sorgenti/generatore/lontano.py` ha uno scarto quadratico medio di ~7,0 m su 8 punti di controllo (dettagli in [sorgenti/ricerca/confronto.md](sorgenti/ricerca/confronto.md)).
