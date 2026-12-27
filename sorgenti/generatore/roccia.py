@@ -58,18 +58,60 @@ class Rocca:
         dis = -.36+1.1*gr+.65*me+.19*pi
         sal = s.c(s.T.saldo, x, z)[None]; dis = np.where(dis < 0, dis*(1-.9*sal), dis); dis = np.clip(dis, -3.0, 4.6)      # niente scavi sotto le fondazioni
         return np.minimum(d+dis*w-(1-ls(.02, .12, w))*.7, s.c(s.cima, x, z)[None]-.25+.35*me-Y3)
+    pieni = None
+    def tampona(s, P, superfici):
+        """le scansioni sono gusci aperti posati fino a qualche metro davanti al nucleo (P, i suoi vertici): ci si entrava dietro e si vedeva il vuoto.
+        Si segna da riempire cio' che sta fra le scansioni e il nucleo, solo dove davanti c'e' ancora pietra: non si passa mai davanti alla pelle; superfici = [(vertici, normali, facce)]"""
+        from scipy.spatial import cKDTree
+        from scipy import ndimage as ndi
+        S, Ns = [], []
+        for V, Nv, F in superfici:
+            F = np.asarray(F).reshape(-1, 3); a, b, c = V[F].transpose(1, 0, 2); na, nb, nc = Nv[F].transpose(1, 0, 2); L = np.maximum.reduce([np.linalg.norm(q, axis=1) for q in (b-a, c-a, c-b)]); n = np.clip(np.ceil(L/(.8*VOX)), 1, 16).astype(int)
+            for q in np.unique(n):
+                u, v = (w.ravel()/q for w in np.meshgrid(np.arange(q+1), np.arange(q+1))); k = u+v <= 1+1e-6; u, v = u[k][None, :, None], v[k][None, :, None]
+                for dove, (p0, p1, p2) in ((S, (a, b, c)), (Ns, (na, nb, nc))): dove.append((p0[n == q][:, None]*(1-u-v)+p1[n == q][:, None]*u+p2[n == q][:, None]*v).reshape(-1, 3))
+        S, Ns = np.concatenate(S), np.concatenate(Ns); i = np.unique(np.floor(S/(.6*VOX)).astype(np.int64), axis=0, return_index=True)[1]; S, Ns = S[i], Ns[i]/np.maximum(np.linalg.norm(Ns[i], axis=1), 1e-6)[:, None]
+        d, j = cKDTree(P).query(S, distance_upper_bound=12.); k = np.isfinite(d) & (d > 1.5*VOX); A, B, d = P[j[k]], S[k], d[k]
+        n = int(np.ceil(d.max()/(.5*VOX))); t = np.linspace(0, 1, n)[None, :]*(1-.6*VOX/d)[:, None]; Q = (A[:, None]+(B-A)[:, None]*t[..., None]).reshape(-1, 3)
+        # in una griglia, chiuso dei vuoti rimasti fra un raggio e l'altro (il nucleo fa da parete)
+        Q = np.round(Q/VOX).astype(np.int64); o = Q.min(0)-6; M = np.zeros(Q.max(0)-o+7, bool); M[tuple((Q-o).T)] = True
+        M = ndi.binary_closing(ndi.binary_dilation(M), iterations=3)
+        N_ = np.round(P/VOX).astype(np.int64)-o; N_ = N_[((N_ >= 0) & (N_ < M.shape)).all(1)]; muro = M.copy(); muro[tuple(N_.T)] = True; M |= ndi.binary_fill_holes(muro) & ~muro
+        # pietra in griglia; un voxel resta solo se guardando in fuori (dalla parete, un poco in su) c'e' una scansione davanti, in quasi tutto il cono
+        G = np.zeros(M.shape, bool); g_ = np.round(S/VOX).astype(np.int64)-o; G[tuple(g_[((g_ >= 0) & (g_ < G.shape)).all(1)].T)] = True
+        q = np.argwhere(M); W = (q+o)*VOX; gz, gx = np.gradient(gaussian_filter(s.T.h.astype(np.float32), 5.)); n_ = -np.c_[s.c(gx, W[:, 0], W[:, 2]), np.zeros(len(q)), s.c(gz, W[:, 0], W[:, 2])]; n_ /= np.maximum(np.linalg.norm(n_, axis=1), 1e-6)[:, None]; n_[:, 1] = .4; n_ /= np.linalg.norm(n_, axis=1)[:, None]
+        t1 = np.cross(n_, [0, 1, .013]); t1 /= np.linalg.norm(t1, axis=1)[:, None]; t2 = np.cross(n_, t1); visti = np.zeros(len(q), np.int8)
+        for u, v in ((0, 0), (.55, 0), (-.55, 0), (0, .55), (0, -.55)):
+            dr = n_+u*t1+v*t2; dr /= np.linalg.norm(dr, axis=1)[:, None]; colpo = np.zeros(len(q), bool)
+            for t in np.arange(1.2*VOX, 12., .5*VOX):
+                c = np.round((W+dr*t)/VOX).astype(np.int64)-o; ok = ((c >= 0) & (c < G.shape)).all(1); colpo[ok] |= G[tuple(c[ok].T)]
+            visti += colpo
+        via = (visti < 4) | (cKDTree(S).query(W, distance_upper_bound=.8*VOX)[0] <= .8*VOX) | (W[:, 1] > s.c(s.cima, W[:, 0], W[:, 2])-.25); M[tuple(q[via].T)] = False
+        muro = M.copy(); muro[tuple(N_.T)] = True; M |= ndi.binary_fill_holes(muro) & ~muro
+        s.pieni = (o, M); print('tamponatura: m3', round(M.sum()*VOX**3))
+    def dentro(s, P):
+        """punti finiti dentro il riempimento"""
+        o, M = s.pieni; k = np.round(P/VOX).astype(np.int64)-o; ok = ((k >= 0) & (k < M.shape)).all(1); r = np.zeros(len(P), bool); r[ok] = M[tuple(k[ok].T)]; return r
     def estrai(s, lato=44):
         P_, N_, A_, F_ = [], [], [], []; n0 = 0; T = s.T; J, I = np.nonzero(s.w > .02); xs0, xs1, zs0, zs1 = I.min()+T.x0-9, I.max()+T.x0+9, J.min()+T.z0-9, J.max()+T.z0+9; q = lato
         for ax in np.arange(int(xs0/VOX)-1, xs1/VOX, q):
             for az in np.arange(int(zs0/VOX)-1, zs1/VOX, q):
                 e = 4; ix = np.arange(ax-e, ax+q+e+1); iz = np.arange(az-e, az+q+e+1); x, z = np.meshgrid(ix*VOX, iz*VOX); wl = s.c(s.w, x, z); M_ = s.massi[(np.abs(s.massi[:, 0]-(ax+q/2)*VOX) < q*VOX/2+4) & (np.abs(s.massi[:, 2]-(az+q/2)*VOX) < q*VOX/2+4)]
-                if wl.max() < .03 and not len(M_): continue
-                hl = s.c(s.h, x, z); y0 = np.floor((hl.min()-2)/VOX); y1 = np.ceil((hl.max()+4.5)/VOX); y = np.arange(y0, y1+1)*VOX; D = s.campo(x, y, z).astype(np.float32); Y = y[:, None, None]
+                R_ = None
+                if s.pieni is not None:
+                    o, M = s.pieni; a = np.asarray(ix, int)-o[0]; c = np.asarray(iz, int)-o[2]; ka = (a >= 0) & (a < M.shape[0]); kc = (c >= 0) & (c < M.shape[2])
+                    if ka.any() and kc.any():
+                        sub = M[a[ka]][:, :, c[kc]]; i_, j_, k_ = np.nonzero(sub); R_ = np.c_[a[ka][i_]+o[0], j_+o[1], c[kc][k_]+o[2]] if len(i_) else None
+                if wl.max() < .03 and not len(M_) and R_ is None: continue
+                hl = s.c(s.h, x, z); y0 = np.floor((hl.min()-2)/VOX); y1 = np.ceil((hl.max()+4.5)/VOX)
+                if R_ is not None: y0 = min(y0, R_[:, 1].min()-3); y1 = max(y1, R_[:, 1].max()+3)
+                y = np.arange(y0, y1+1)*VOX; D = s.campo(x, y, z).astype(np.float32); Y = y[:, None, None]
                 for m in M_:
                     u, v = x-m[0], z-m[2]; ca, sa = np.cos(m[6]), np.sin(m[6]); a, b = u*ca+v*sa, v*ca-u*sa; jj = (np.abs(u) < m[3]*2) & (np.abs(v) < m[3]*2)
                     if not jj.any(): continue
                     aa_, bb_, yy_ = np.abs(a/m[4]+.25*b)[None], np.abs(b/m[5]-.2*a)[None], np.abs((Y-m[1])/.74+.22*(a-b)[None]); r = np.maximum(np.maximum(np.maximum(aa_, bb_), yy_)*1.10, (aa_+bb_+yy_)*.66); D = np.maximum(D, np.where(jj[None], m[3]-r+.22*m[3]*n3(*np.broadcast_arrays(x[None], Y, z[None]), max(.9, m[3]*.8), 6), -9))
                 D = gaussian_filter(D, .42, mode='nearest')      # chiude i fori di un solo voxel
+                if R_ is not None: in_ = (R_[:, 1]-int(y0), R_[:, 2]-int(iz[0]), R_[:, 0]-int(ix[0])); D[in_] = np.maximum(D[in_], .3)      # dopo la lisciatura, che cancellerebbe il riempimento sottile
                 occ = gaussian_filter((D > 0).astype(np.float32), 2.4, mode='nearest'); S = D > 0; som = sum(S[a:S.shape[0]-1+a, b:S.shape[1]-1+b, c:S.shape[2]-1+c].astype(np.int8) for a in (0, 1) for b in (0, 1) for c in (0, 1)); att = (som > 0) & (som < 8)
                 cj = np.argwhere(att)
                 if not len(cj): continue
@@ -103,8 +145,11 @@ class Rocca:
         ok = (area > .04*area.max()) | ((gio < -.05) & (area > .5)); print('rocca: corpi', nc, 'sospesi tolti', int((~ok).sum()), 'm2', round(float(area[~ok].sum()), 1)); F = F[ok[l[F[:, 0]]]]; us = np.unique(F); mp = np.full(len(P), -1); mp[us] = np.arange(len(us)); return P[us], N[us], A[us], mp[F]
 def aggiungi(g, R):
     import scogli
-    P, N, A, F = R.estrai(); pareti = scogli.aggiungi(g, R.massi, (P, N, R.c(R.T.saldo, P[:, 0], P[:, 2]))); w = R.c(R.w, P[:, 0], P[:, 2]); ao = A*(.42+.58*np.clip(.5+.5*N[:, 1]+.35, 0, 1)); g.mesh('rocca|roccia', 'roccia', P, N, np.c_[w, np.zeros(len(P)), np.zeros(len(P)), ao], None, F.ravel()); print('rocca', len(P), len(F), 'massi', len(R.massi))
-    r = np.random.default_rng(3); k = (N[:, 1] > .55) & (w > .12) & (P[:, 1] > 3.5) & (r.random(len(P)) < np.where(P[:, 1] > 15, .032, .022)); k2 = (N[:, 1] > .1) & (w > .4) & (P[:, 1] > 6) & (r.random(len(P)) < .005); k |= k2; n = k.sum(); q = r.random(len(P)); e = (N[:, 1] > .42) & (w > .10) & (P[:, 1] > 3); t_ = np.where(q < .045, 1, np.where(q < .125, 0, np.where(q < .165, 2, -1))); e &= t_ >= 0; E_ = np.c_[P[e], r.uniform(.45, 1.5, e.sum()), r.uniform(0, 6.28, e.sum()), t_[e]]; print('erbe sulla rocca', e.sum()); la = .45+1.5*r.random(n)**1.7; C_ = np.c_[P[k, 0], P[k, 1]-.3*la, P[k, 2], la, la*r.uniform(.5, .85, n), np.full(n, 4), r.random(n)]
+    P, N, A, F = R.estrai(); pareti = scogli.aggiungi(g, R.massi, (P, N, R.c(R.T.saldo, P[:, 0], P[:, 2])))
+    # secondo giro: il nucleo riempie il vuoto dietro le scansioni; il verde resta dov'era, salvo dove ora e' sepolto
+    P0, N0 = P, N; R.tampona(P0, pareti); P, N, A, F = R.estrai(); w = R.c(R.w, P[:, 0], P[:, 2]); ao = A*(.42+.58*np.clip(.5+.5*N[:, 1]+.35, 0, 1)); g.mesh('rocca|roccia', 'roccia', P, N, np.c_[w, np.zeros(len(P)), np.zeros(len(P)), ao], None, F.ravel()); print('rocca', len(P), len(F), 'massi', len(R.massi))
+    P, N = P0, N0; w = R.c(R.w, P[:, 0], P[:, 2]); libero = ~R.dentro(P+.3*N)
+    r = np.random.default_rng(3); k = (N[:, 1] > .55) & (w > .12) & (P[:, 1] > 3.5) & (r.random(len(P)) < np.where(P[:, 1] > 15, .032, .022)); k2 = (N[:, 1] > .1) & (w > .4) & (P[:, 1] > 6) & (r.random(len(P)) < .005); k |= k2; k &= libero; n = k.sum(); q = r.random(len(P)); e = (N[:, 1] > .42) & (w > .10) & (P[:, 1] > 3); t_ = np.where(q < .045, 1, np.where(q < .125, 0, np.where(q < .165, 2, -1))); e &= (t_ >= 0) & libero; E_ = np.c_[P[e], r.uniform(.45, 1.5, e.sum()), r.uniform(0, 6.28, e.sum()), t_[e]]; print('erbe sulla rocca', e.sum()); la = .45+1.5*r.random(n)**1.7; C_ = np.c_[P[k, 0], P[k, 1]-.3*la, P[k, 2], la, la*r.uniform(.5, .85, n), np.full(n, 4), r.random(n)]
     # verde nelle fessure delle pareti scolpite: solo dove la roccia fa un gradino o una piega e niente la copre da sopra
     from scipy.spatial import cKDTree
     V, M = (np.concatenate([q[j] for q in pareti]) for j in (0, 1)); r = np.random.default_rng(31); al = cKDTree(V); s = (M[:, 1] > .38) & (V[:, 1] > 3.5) & (V[:, 1] < 25); V1, M1 = V[s], M[s]; piega = ((V[al.query(V1, k=12)[1]].mean(1)-V1)*M1).sum(1); s = piega > .03

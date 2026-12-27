@@ -194,7 +194,7 @@ def scogliera(g, T):
     import roccia as RO; from pathlib import Path; from skimage.measure import find_contours
     class Levante(RO.Rocca):
         def __init__(s, T): super().__init__(T); s.w, s.sassi = pesi(T); s.massi = np.zeros((0, 7)); s.h = s.h-.25*s.w; s.cima = gaussian_filter(cv2.dilate(T.h.astype(np.float32), np.ones((5, 5), np.uint8)), 1.)+.3
-    R = Levante(T); vx = RO.VOX; RO.VOX = .75; P, N, A, F = R.estrai(); RO.VOX = vx; ao = A*(.42+.58*np.clip(.85+.5*N[:, 1], 0, 1)); g.mesh('rocca_levante|roccia', 'roccia', P, N, np.c_[np.ones((len(P), 3)), ao], None, F.ravel())
+    R = Levante(T); vx = RO.VOX; RO.VOX = .75; nucleo = R.estrai()[0]; RO.VOX = vx
     s = gaussian_filter(np.load(os.path.join(TMP, 'dist.npz'))['dc'].astype(np.float32), 2.); L = max(find_contours(s, 3.6), key=len)[:, ::-1]+[T.x0, T.z0]; L = L[(L[:, 0] > 238) & (L[:, 0] < 520) & (L[:, 1] < -585)]; L = L if L[0, 0] < L[-1, 0] else L[::-1]
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]; pt = lambda a: np.array([np.interp(a, d, L[:, 0]), np.interp(a, d, L[:, 1])]); r = np.random.default_rng(1526); tot = 0; blocchi = {}
     def metti(nome, P, N, uv, F, c, zona): blocchi.setdefault((nome, zona), []).append((P, N, np.c_[np.full((len(P), 3), c)*(1, .985, .96), np.ones(len(P))], uv, F))
@@ -215,6 +215,8 @@ def scogliera(g, T):
     for X, Y, Z, q, a, b, t in S_:
         ca, sa, i, j = math.cos(t*2), math.sin(t*2), *r.uniform(-.28, .28, 2); W = np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])@np.array([[1, 0, 0], [0, math.cos(i), -math.sin(i)], [0, math.sin(i), math.cos(i)]])@np.array([[math.cos(j), -math.sin(j), 0], [math.sin(j), math.cos(j), 0], [0, 0, 1]])
         k = q*np.array([1.55*a, 1.45, 1.2*b]); P = ((p-[0, .36, 0])*k)@W+[X, Y, Z]; N = (n/k)@W; metti('boulder_01', P, N/np.linalg.norm(N, axis=1, keepdims=True), uv, I, r.uniform(.62, .98), int(X//75))
+    # come al Priamar: il fondo riempie il vuoto dietro i fronti, che sono gusci aperti
+    RO.VOX = .6; R.tampona(nucleo, [(b[0], b[1], b[4]) for (nome, _), B in blocchi.items() if nome != 'boulder_01' for b in B]); P, N, A, F = R.estrai(); RO.VOX = vx; ao = A*(.42+.58*np.clip(.85+.5*N[:, 1], 0, 1)); g.mesh('rocca_levante|roccia', 'roccia', P, N, np.c_[np.ones((len(P), 3)), ao], None, F.ravel())
     for (nome, zona), B in blocchi.items(): o = np.cumsum([0]+[len(b[0]) for b in B]); g.mesh(f'scoglio_lev{zona}|{nome}', nome, *(np.concatenate([b[k] for b in B]) for k in range(4)), np.concatenate([b[4].ravel()+q for b, q in zip(B, o)]))
     print('scogliera: fondo', len(P), 'fronti', tot, 'massi', len(S_)); return R
 

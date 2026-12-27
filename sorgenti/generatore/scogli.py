@@ -102,7 +102,8 @@ def aggiungi(g,massi,nucleo=None):
     if nucleo is not None: riveste(posate,*nucleo)
     for nome,(blocchi,*_) in posate.items():
         g.mesh('scoglio|'+nome,nome,*(np.concatenate(v) for v in zip(*blocchi)))
-    return [(np.concatenate([b[0] for b in B[0]]),np.concatenate([b[1] for b in B[0]])) for B in posate.values()]
+    # vertici, normali e facce di ogni superficie: per il verde e per riempire il vuoto che resta dietro (roccia.py)
+    return [(np.concatenate([b[0] for b in B[0]]),np.concatenate([b[1] for b in B[0]]),np.concatenate([b[4] for b in B[0]]).reshape(-1,3)) for B in posate.values()]
 
 def passo(x,a,b):
     k = np.clip((x-a)/(b-a),0,1); return k*k*(3-2*k)
