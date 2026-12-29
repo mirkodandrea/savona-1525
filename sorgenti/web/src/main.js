@@ -1,3 +1,4 @@
+import { anteprima, dettaglio, vistaPortale } from "./portali.js";
 import { creaCaterina } from './caterina.js';
 import { creaControfigure } from './riflesso.js';
 import { creaAnimali } from './animali.js'; import { creaBarche } from './barche.js'; import { creaCarezze } from './carezze.js'; import { creaRallenta } from './rallenta.js'; import { opz as opzR } from './partite.js';
@@ -21,7 +22,8 @@ uni.uAmb={value:new THREE.Color()};
 const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:false,powerPreference:'high-performance',stencil:false,preserveDrawingBuffer:Q.has('foto')});
 let dpr=Math.min(devicePixelRatio,+(Q.get('dpr')||PIXEL)); R.setPixelRatio(dpr); coda.R=R; const tela=dpr; let fotoK=0; const px=()=>fotoK||dpr; coda.px=px; R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFShadowMap; R.shadowMap.autoUpdate=false; R.toneMapping=THREE.NoToneMapping;
 const S=new THREE.Scene(); S.fog=new THREE.FogExp2(0xb8cbdc,1.05e-4);
-const cam=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.4,90000); const orb=new OrbitControls(cam,R.domElement); orb.enableDamping=true; orb.dampingFactor=.06; orb.maxDistance=1600; orb.minDistance=2; orb.maxPolarAngle=1.62; orb.zoomToCursor=true;
+if(anteprima) VISTE[0]=vistaPortale();
+const cam=new THREE.PerspectiveCamera(dettaglio?34:anteprima?76:46,innerWidth/innerHeight,.4,90000); const orb=new OrbitControls(cam,R.domElement); orb.enableDamping=true; orb.dampingFactor=.06; orb.maxDistance=1600; orb.minDistance=anteprima?.55:2; orb.maxPolarAngle=1.62; orb.zoomToCursor=true;
 const sole=new THREE.DirectionalLight(0xffffff,4); sole.castShadow=true; const smax=Math.min(OMBRE,R.capabilities.maxTextureSize); sole.shadow.mapSize.set(smax,smax); sole.shadow.bias=-.00022; sole.shadow.normalBias=.2*Math.sqrt(8192/smax); sole.shadow.radius=1.6; S.add(sole,sole.target);
 const riflesso=new THREE.HemisphereLight(0x000000,0xd9b98a,1.1); S.add(riflesso);
 let envk=1;
@@ -74,7 +76,7 @@ function moto(n){ let s=Math.floor(Math.abs(n[1]*7919+n[2]*104729))%2147483646+1
 class Scia extends Effect{ constructor(){ super('Scia',`uniform float uF; void mainImage(const in vec4 i,const in vec2 uv,out vec4 o){ vec2 d=uv-vec2(.5,.48); float r=length(d*vec2(min(aspect,1.8)/1.8,1.)); float k=uF*smoothstep(.24,.72,r); if(k<.002){ o=i; return; } vec4 s=i; float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); for(int j=1;j<8;j++) s+=texture2D(inputBuffer,uv-d*k*.085*(float(j)-1.+n)/7.); o=s/8.; }`,{attributes:EffectAttribute.CONVOLUTION,uniforms:new Map([['uF',new THREE.Uniform(0)]])}); } }
 let scia=null, sciaP=null, sciaPronta=0; function correScia(){ if(!sciaP) return; const tr_=giroTour.attivo, f=gioco&&eroe?eroe.scia:tr_?giroTour.scia:0; scia.uniforms.get('uF').value=f*f; sciaP.enabled=f>.12||((gioco||tr_)&&sciaPronta++<2); }
 let vessillo=null;
-let comp, ao, tm, aria; const cinema=creaCinema(cam), fovBase=()=>innerWidth<innerHeight?62:46;
+let comp, ao, tm, aria; const cinema=creaCinema(cam), fovBase=()=>dettaglio?34:anteprima?76:innerWidth<innerHeight?62:46;
 // Campioni opposti: su un piano inclinato le differenze di profondità si compensano.
 const contatti=`
 float distanzaContatto(vec2 p){

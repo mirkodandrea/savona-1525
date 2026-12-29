@@ -10,7 +10,7 @@ poi http://localhost:8525. Funziona senza rete.
 
 - `web/` pagina, codice (`src/`), texture e modello
 - `generatore/` geometria procedurale in Python; `dati.py` contiene le coordinate ricalcate dalle piante storiche, con le fonti
-- `genera.sh` rigenera tutto (variabili `PY` e `NM`, spiegate nello script); `costruisci.sh` solo il visualizzatore
+- `genera.sh` rigenera tutto (variabili `PY` e `NM`, spiegate nello script); `costruisci.sh` prepara il visualizzatore e aggiorna i portali se necessario
 
 - `deriva.sh` ricava dalla città già costruita tutto il resto: nomi delle vie (`toponimi.py`), griglia dei passi (`persone/griglia.mjs`), consegne (`consegne.py`), scale a pioli (`persone/scale.mjs`), corde e stanghe provate una per una (`persone/corde.mjs`), mappa a penna (`veduta.mjs`, `veduta.py`). Lo chiama `genera.sh`, salvo `SENZA_DERIVATI=1`; `PW` indica `index.mjs` di playwright-core. Dura circa sette minuti
   - ordine: nomi e usura, griglia senza covoni, scelta dei covoni, griglia definitiva, consegne, corde e mappa. `persone/covoni.mjs` cerca attorno a ogni torre i posti dove cade un covone, prova il tuffo col personaggio e controlla che la via resti aperta; scrive `persone/fieno.json`
@@ -48,3 +48,25 @@ Otto capitoli, circa sei minuti, in italiano e in inglese.
 - ancore: ogni lettura ha i suoi tempi; le coppie «secondo vero, secondo di progetto» registrate nei file qui sopra, lette da `web/src/ancore.js`, tengono la camera al passo con la voce
 - musica con `generatore/musica.py`; suoni di mare e legno in `web/suoni/mare/`, con le fonti in `FONTI.md` della stessa cartella
 - `scena.html?prova=1` mostra il tour senza voce; `scena.html?tour=vecchio` fa ripartire quello precedente, di tredici tappe (`generatore/copione.json`, `voce.py`, `web/src/tour.js`)
+
+## Portali scolpiti
+
+- In `generatore/citta.py`, `SEDI` associa il centro di ogni battente a un incasso.
+  `maglia.py` interrompe il paramento e omette la ghiera generica. Cambiare queste
+  coordinate richiede la rigenerazione della città e il riallineamento dei vani in
+  `web/src/portali.js`. I numeri civici non sono coordinate della pianta storica.
+- `generatore/blender/portali.py` costruisce cinque telai con le imbotti in metri
+  e converte le mappe di spostamento in geometria. `costruisci.sh` usa Blender
+  (provato con 5.2, variabile `BLENDER` per il percorso) se la cache è assente
+  o superata. In `generatore/cache` restano il file Blender e il GLB originale.
+  `generatore/portali.mjs` comprime il modello per il visore con Meshopt.
+- Viste di verifica in `scena.html?portale=richermo&v=0&lang=it`.
+  Valori possibili: `richermo`, `undici`, `arco`, `tredici`, `sacco`.
+  Il portale seicentesco `sacco` compare solo nella propria anteprima.
+  `&scorcio` mostra la profondità del vano, `&dettaglio` aggiunge una luce
+  di ispezione per vedere il fregio di lato.
+- Per aggiornare le coordinate moderne scaricare il file [INDIR_LIGU](https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/getds.php?INDIR_LIGU)
+  ed usare il Python del generatore per eseguire `"$PY" strumenti/civici_portali.py percorso/indirizzi.zip`.
+  La tabella di partenza è in `riferimenti/portali.md`.
+  I campi di proiezione usano `lontano.geo` e precedono l’adattamento alla viabilità
+  storica. Verificare sempre posizione, lato della strada e numerazione.

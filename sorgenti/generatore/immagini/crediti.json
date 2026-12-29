@@ -1,0 +1,14 @@
+[
+  {
+    "file": "girali.png",
+    "da": ["IMG_2359.HEIC"],
+    "autore": "Fotografia dell’autore del progetto",
+    "modifiche": "Mappa di spostamento interpretativa di GPT Images per gli stipiti Richermo."
+  },
+  {
+    "file": "fregi.png",
+    "da": ["IMG_2359.HEIC", "IMG_2363.HEIC", "IMG_2370.HEIC", "IMG_2364.HEIC"],
+    "autore": "Fotografie dell’autore del progetto",
+    "modifiche": "Mappe di spostamento interpretative di GPT Images per quattro fregi e lo stipite di via Orefici. Vedi FONTI.md."
+  }
+]

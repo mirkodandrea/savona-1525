@@ -9,6 +9,27 @@ from dati import *
 from maglia import *
 from torri import torre_quadra
 import tetti, strade, infissi, interni
+# Sedi delle mostre scolpite. Le coordinate corrispondono ai battenti di portali.js.
+# Centro XZ, quota soglia, semilarghezza e altezza della sede nel telaio 1.20 x 2.10, calce ipotizzata.
+SEDI = [(159.443,-531.327,5.668,.94,2.77,(1.06,.86,.61)),
+        (111.353,-471.702,5.946,.818,2.77,(1.,.87,.69)),
+        (88.827,-437.483,6.209,.95,3.15,(1.0,.76,.64)),
+        (62.233,-447.797,7.173,.855,2.71,(1.05,.72,.49))]
+
+def incasso(o,A,u,L,ap,yt):
+    if o.get('fondo')!='legno' or o.get('cieco'): return
+    c=(o['s0']+o['s1'])/2
+    for x,z,y,r,h,calce in SEDI:
+        if math.hypot(A[0]+c*u[0]-x,A[1]+c*u[1]-z)>.05: continue
+        sx=(o['s1']-o['s0'])/1.2
+        sy=(o['ys']-y)/2.1
+        a,b=c-r*sx,c+r*sx
+        alto=y+h*sy
+        print('sede portale',x,z,'margini',a,L-b,yt-alto,'vano',o['tipo'],sx,sy,flush=True)
+        assert a>0 and b<L and all(q is o or q.get('cieco') or q['s1']<=a or q['s0']>=b for q in ap)
+        o['sede']=(a,b,min(alto,yt-.012),y-.09)
+        return calce
+
 FRONTI = []; CAMINI = []; PARETI = []      # PARETI: ogni muro all'aperto con le sue aperture, serve a chi ci attacca le corde
 
 R = random.Random(1525)
@@ -187,6 +208,12 @@ def casa(MM, poly, vicini, zona, libero):
                 ap.append(finestra(L*(q+.5)/nf, w, y+(.85 if hf < 2 else .55), hf, tf if not ult else 'retto', nobile and p == 0)); ap[-1]['ricco'] |= nobile; infissi.vetri(ap[-1], R2(L*q+y, A[0]))
             ciechi(A, u_, nn, pg, ap, vicini.ostacoli); f.append((y, min(y+hp, top), mat, col, ap)); y += hp; tutte += [o for o in ap if o['ys']+.3 < top]
             if y >= top-.2: break
+        if strada:
+            for o in ap0:
+                calce=incasso(o,A,u_,L,ap0,y1)
+                if calce:
+                    # Intonaco continuo sul fronte fotografato, fino al marcapiano.
+                    f[0]=(yb,y1,'intonaco',calce,ap0)
         f = [(*z[:4], [o for o in z[4] if not o.get('cieco')]) for z in f]; PARETI.append((A, B, nn, L, [o for z in f for o in z[4]], top)); muro(MM, A, B, yb, f, cima, mat, col, nn); FI = telaio((A[0], 0, A[1]), ((B[0]-A[0])/L, (B[1]-A[1])/L), nn); [infissi.finestra(FI, o, nn) for z in f[1:] for o in z[4]]
         [interni.soglia(MM, FI, o) for o in ap0 if o.get('stanza') and not o.get('cieco')]
         if strada: FRONTI.append((A, B, nn, L, ap0, tutte, y1, min(gronda, top), zona, nobile))

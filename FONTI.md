@@ -130,3 +130,48 @@ Cani: modello di partenza e animazioni di [FeralMotion](https://feralmotion.itch
 ## Materiali
 
 Texture, cieli e modelli degli alberi [Poly Haven](https://polyhaven.com) (CC0). Roccia del Priamàr e della scogliera: [Mountainside](https://polyhaven.com/a/mountainside) (Dario Barresi, fotografia; Rico Cilliers, elaborazione), [Rock Face 02](https://polyhaven.com/a/rock_face_02) (Dario Barresi e Rico Cilliers) e [Boulder 01](https://polyhaven.com/a/boulder_01) (Rico Cilliers), Poly Haven (CC0). Foglie ed erbe: [ambientCG](https://ambientcg.com) (CC0). Rilievo: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Terrarium). Coordinate di riferimento, corso del Letimbro e contorno dell'isola di Bergeggi © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Corpi, capelli, cappuccio, saio e stivali: [MakeHuman](https://static.makehumancommunity.org) (CC0); movimenti: [Quaternius](https://quaternius.com) (CC0) e catture dal vero della [Carnegie Mellon University](https://mocap.cs.cmu.edu) (dati ottenuti da mocap.cs.cmu.edu; archivio creato con fondi NSF EIA-0196217; versione BVH di Bruce Hahne), adattati; gli altri abiti sono modellati per questa scena. Visualizzatore: three.js.
+
+### Portali fotografati il 28 dicembre 2026
+
+Le foto dell'autore documentano lo stato attuale. I civici sono leggibili sugli originali.
+Il GPS localizza la fotocamera e orienta la sequenza. La pianta storica conserva i tracciati
+ma i lotti sono procedurali. Ogni ingresso è adattato a un vano vicino, senza precisione catastale.
+
+| Foto | Riferimento | Uso |
+| --- | --- | --- |
+| 2358–59 | [Palazzo Richermo, Quarda Superiore 26](https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0700109833), portale in pietra nera, targa XVI sec. | Ipotesi per il 1525 |
+| 2363 | Quarda Superiore 11, angeli inginocchiati descritti da [F. Folco, Sabazia 11 (1991), p. 13](https://www.storiapatriasavona.it/storiapatria/wp-content/uploads/2022/03/Sabazia-1991-ns-11.pdf) | Ipotesi per il 1525, accesso moderno da verificare |
+| 2364 | [Palazzo Del Carretto, via Orefici 2](https://iris.polito.it/retrieve/e384c431-1e3b-d4b2-e053-9f05fe0a1d67/conv_finco__officine_tesi__r1.pdf#page=163) | Ipotesi per il 1525 |
+| 2365–66 | Palazzo Sacco-Multedo, civico 1, targa XVII sec. | Solo studio fuori epoca |
+| 2370 | Via Pia 13, casa già Palazzo Giusto e Basso della Rovere | Ipotesi per il 1525, data del portale incerta |
+
+Confronto con [l'elenco della Soprintendenza](https://sabapimsv.cultura.gov.it/wp-content/uploads/2022/09/03_Comune-Savona.pdf)
+per il materiale del 26 e il civico 13. Le proporzioni, i profili, il sopraluce in legno e
+i colori sono stime. Gli ornamenti sono reinterpretazioni di GPT Images tradotte in bassorilievi
+con Blender. Figure, stemmi e medaglioni non sono rilievi documentari. Le superfici PBR
+usano la grana di lavagna e marmo del progetto come approssimazione visiva.
+
+I file girali.png e fregi.png sono mappe di spostamento generate sui dettagli delle foto.
+Blender ne ricava la geometria dei pannelli, con sporgenze massime ipotizzate tra 28 e
+41 mm. Panneggi, volti, disposizione dei trofei e tratti dei monogrammi sono ricostruzioni
+libere. Volute, foglie dei capitelli e modanature seguono profili parametrici.
+
+Per gli indirizzi si veda il [repertorio dei portali](sorgenti/riferimenti/portali.md).
+Le [coordinate degli accessi](sorgenti/riferimenti/portali_civici.csv) provengono
+dall’[indirizzario regionale ANNCSU](https://www.anncsu.gov.it/it/consultazione-dellarchivio/open-data/index.html),
+Liguria, 1° dicembre 2026. La corrispondenza del civico riguarda l’accesso moderno.
+In particolare l’11 rosso della Quarda resta distinto dall’11 descritto da Folco.
+L'intonaco a calce del piano terreno riprende le tonalità delle foto come ipotesi.
+
+Scarti fra la proiezione diretta delle coordinate moderne sul terreno e il centro
+della porta scelta nel tessuto procedurale, in pianta e arrotondati al metro.
+La distanza misura l'adattamento della ricostruzione alla pianta storica.
+Non è una stima dell’errore GPS.
+
+| Ingresso | Scarto | Limite |
+| --- | ---: | --- |
+| Quarda Superiore 26 | 2 m | Posizione prossima al civico moderno |
+| Quarda Superiore 11 | — | Manca una coordinata ufficiale univoca |
+| Orefici 2 | 25 m | Il vano segue l’inizio della via storica |
+| Pia 13 | 18 m | Vano disponibile sul lato orientale, a sud della Maddalena anziché a nord |
+| Dei Sacco 1 | 26 m | Studio seicentesco, solo in anteprima |

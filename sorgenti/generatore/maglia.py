@@ -265,6 +265,23 @@ def muro(M, A, B, y0, file, sommita, mat, col, n, rng=None, prof=0.32, ao=-1.0, 
         for o in sorted(ap, key=lambda o: o['s0']):
             s0, s1, yo, ys, tipo = o['s0'], o['s1'], max(o['y0'], yb), o['ys'], o.get('tipo', 'retto')
             pr = o.get('prof', prof); APERTI.append((*P(s0, 0)[::2], *P(s1, 0)[::2], yo, ys+(s1-s0)*(0 if tipo == 'retto' else .9)))
+            if 'sede' in o:
+                # Taglio nella muratura fino al dorso della mostra. Il telaio Blender
+                # chiude le spallette e il sopraluce, il fondo resta dietro il battente.
+                a,b,h,piede=o['sede']
+                piede=max(piede,yb)
+                def fascia(l,r,y1,y2):
+                    if y2>y1 and r>l: Q(m,P(l,y1),P(r,y1),P(r,y2),P(l,y2),co)
+                fascia(s,a,yb,yt)
+                fascia(a,b,yb,piede)
+                fascia(a,b,h,yt)
+                bordo=[(a,piede),(a,h),(b,h),(b,piede),(a,piede)]
+                for (i,j),(k,l) in zip(bordo,bordo[1:]):
+                    Q(m,P(i,j),P(k,l),P(k,l,.12),P(i,j,.12),co,True,.48)
+                Q('legno',P(a,piede,pr),P(b,piede,pr),P(b,h,pr),P(a,h,pr),
+                  o['col_fondo'],False,.22)
+                s=b
+                continue
             if s0 > s+1e-3: Q(m, P(s, yb), P(s0, yb), P(s0, yt), P(s, yt), co)
             if yo > yb+1e-3: Q(m, P(s0, yb), P(s1, yb), P(s1, yo), P(s0, yo), co)
             porta = m not in ('calce',) and o.get('mostra') == 'pietra' and o.get('fondo') in ('legno', 'porta', 'intonaco2') and not o.get('liscia') and s1-s0 > .7

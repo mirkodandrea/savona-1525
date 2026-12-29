@@ -2,6 +2,19 @@
 # impacchetta il visualizzatore; NM = cartella node_modules con three, n8ao, postprocessing, three-mesh-bvh, esbuild
 set -e
 cd "$(dirname "$0")/web"; node ../generatore/scena.mjs
+# I bassorilievi si rigenerano soltanto se cambiano i profili o le mappe.
+portali=../generatore/cache/portali.glb
+for fonte in ../generatore/blender/{base,portali}.py ../generatore/immagini/{fregi,girali}.png; do
+  if [ ! -f "$portali" ] || [ "$fonte" -nt "$portali" ]; then
+    B=/Applications/Blender.app/Contents/MacOS/Blender
+    [ -x "$B" ] || B=blender
+    "${BLENDER:-$B}" -b --python-exit-code 1 -P ../generatore/blender/portali.py
+    break
+  fi
+done
+if [ "$portali" -nt data/portali.glb ] || [ ../generatore/portali.mjs -nt data/portali.glb ]; then
+  node ../generatore/portali.mjs
+fi
 [ -f data/consegne.json ] || echo "{}" > data/consegne.json   # la prima volta la griglia non c'e' ancora
 node ../generatore/scena_gioco.mjs      # scene scritte in scene/*.scena: tour e consegne
 NODE_PATH="$NM" "$NM/.bin/esbuild" src/operaio.js --bundle --format=esm --minify --outfile=operaio.js --log-level=warning      # il lavoratore che apre le celle

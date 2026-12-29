@@ -1,3 +1,4 @@
+import { portali } from "./portali.js";
 // Arredo delle strade (a riquadri, caricato dopo l'avvio) e fumo dei comignoli.
 import * as THREE from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'; import { vv } from './versione.js'; import { ombraCapi, ombraTelo } from './materiali.js';
 // distanza a cui ogni tipo sparisce (m): gli oggetti piccoli prima
@@ -6,6 +7,7 @@ export async function arredo(S,mats,solidi,pronto){
   const [g,D,LB]=await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('data/arredo.glb'),fetch(vv('data/arredo.bin')).then(r=>r.arrayBuffer()).then(b=>new Float32Array(b)),fetch(vv('data/arredo_lod.bin')).then(r=>r.arrayBuffer())]); g.scene.updateMatrixWorld(true);
   const P=[]; g.scene.traverse(o=>{ if(!o.isMesh) return; const m=/^pr(\d+)_([a-z]+)/.exec(o.name)||/^pr(\d+)_([a-z]+)/.exec(o.parent.name); (P[+m[1]]??={tipo:m[2],ms:[],M:[],p:[],k:[],box:new THREE.Box3()}).ms.push(o); });
   const o=new THREE.Object3D(), v=new THREE.Vector3(); for(let i=0;i<D.length;i+=9){ const q=P[D[i]]; o.position.set(D[i+1],D[i+2],D[i+3]); o.rotation.y=D[i+4]; o.scale.set(D[i+5],D[i+6],D[i+7]); o.updateMatrix(); q.M.push(o.matrix.clone()); q.p.push(o.position.clone()); q.k.push(D[i+8]); }
+  portali(S,P,mats).catch(console.error);
   const oT=ombraTelo(), oC=ombraCapi(), m4=new THREE.Matrix4(), c=new THREE.Color(), V=[], I=[], out=[];
   // ogni pezzo ha fino a tre maglie: una ferma con tutte le copie, che si accende solo mentre si disegnano le ombre (ombre.js), e due a schermo, che contengono solo le copie inquadrate: forma piena da vicino, forma da lontano
   // (altri triangoli sugli stessi vertici, strumenti/arredo_lod.mjs) da dove la differenza sta dentro un punto dello schermo
